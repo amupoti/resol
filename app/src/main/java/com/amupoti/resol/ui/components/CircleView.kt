@@ -53,7 +53,8 @@ private val NODE = 52.dp
 /** The circle in a question. Only to look at: the answers are the usual options below. */
 @Composable
 fun CircleOfFifthsPrompt(prompt: CirclePrompt, solved: Boolean) {
-    Circle { position ->
+    // Smaller than in an explanation, so that the answers fit below it.
+    Circle(Modifier.widthIn(max = 276.dp)) { position ->
         val missing = position == prompt.hidden && !solved
         val lit = position in prompt.lit || (position == prompt.hidden && solved)
         val description = if (missing) {

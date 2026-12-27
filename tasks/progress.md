@@ -317,6 +317,10 @@
 
 - Una prova exigia que l'actualitzador estigués desactivat, i a la versió publicada no ho està.
 
+### Deixar les respostes sempre a la vista — 2026-12-27, verificada
+
+Demanat per Marcel després de provar la 1.0.0: calia massa scroll per respondre. Les opcions i els acords per harmonitzar queden fixos a baix, sobre el botó, i les respostes curtes van de dues en dues. Les progressions i el cercle ocupen menys. Mesurat en les 518 preguntes a 360x720 dp: cap resposta queda fora de la pantalla. Amb lletra molt gran o finestres baixes tornen a anar dins de l'scroll. `AnswersInSightTest` ho comprova. 137 proves unitàries i 35 instrumentades correctes, lint 0 errors.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.

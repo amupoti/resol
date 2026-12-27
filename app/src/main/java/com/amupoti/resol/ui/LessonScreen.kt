@@ -7,7 +7,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,6 +28,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +44,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -68,6 +72,7 @@ import com.amupoti.resol.music.ChordBuilder
 import com.amupoti.resol.ui.components.ChordCard
 import com.amupoti.resol.ui.components.CircleOfFifthsExplorer
 import com.amupoti.resol.ui.components.CircleOfFifthsPrompt
+import com.amupoti.resol.ui.components.HarmonizeOffers
 import com.amupoti.resol.ui.components.HarmonizeView
 import com.amupoti.resol.ui.components.KeyMark
 import com.amupoti.resol.ui.components.ListenButtons
@@ -88,12 +93,18 @@ fun Label.resolve(): String = when (this) {
         .fill(stringResource(id, *args.map { it.resolve() }.toTypedArray()))
 }
 
-/** The activity scrolls; what to do next and the correction stay docked at the bottom. */
+/**
+ * The question scrolls. The answers, what to do next and the correction stay at the bottom,
+ * always in sight and near the thumb.
+ */
 @Composable
 fun LessonScreen(ui: LessonUiState, viewModel: LessonViewModel, onExit: () -> Unit) {
     val session = ui.session
     BoxWithConstraints(Modifier.fillMaxSize().statusBarsPadding()) {
         val messageHeight = maxHeight * 0.38f
+        val answersHeight = maxHeight * 0.45f
+        // With very large text or in a short window the answers would leave no room to read.
+        val docked = maxHeight >= 560.dp && LocalDensity.current.fontScale <= 1.3f
         Column(Modifier.fillMaxSize()) {
             LessonTopBar(session.index, session.lesson.activities.size, onExit)
             val soundBlocked by viewModel.soundBlocked.collectAsStateWithLifecycle()
@@ -109,9 +120,11 @@ fun LessonScreen(ui: LessonUiState, viewModel: LessonViewModel, onExit: () -> Un
             }
             val scroll = rememberScrollState()
             LaunchedEffect(session.index) { scroll.scrollTo(0) }
+            val answers = answers(ui, viewModel)
             Column(
                 modifier = Modifier
                     .weight(1f)
+                    .testTag("question")
                     .verticalScroll(scroll)
                     .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -124,11 +137,34 @@ fun LessonScreen(ui: LessonUiState, viewModel: LessonViewModel, onExit: () -> Un
                     is RealPianoPractice -> RealPianoContent(activity, viewModel)
                     null -> Summary(ui)
                 }
+                if (!docked) answers?.invoke()
+            }
+            if (docked && answers != null) {
+                // The line says that the question goes on below.
+                if (scroll.canScrollForward) HorizontalDivider()
+                Column(
+                    Modifier
+                        .heightIn(max = answersHeight)
+                        .verticalScroll(rememberScrollState())
+                        .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 4.dp),
+                ) { answers() }
             }
             LessonDock(ui, viewModel, onExit, messageHeight)
         }
     }
 }
+
+/** What is touched to answer, when it is not part of the question as the piano is. */
+private fun answers(ui: LessonUiState, viewModel: LessonViewModel): (@Composable () -> Unit)? =
+    when (val activity = ui.session.current) {
+        is ChoiceExercise -> {
+            { ChoiceOptions(activity, ui, viewModel) }
+        }
+        is HarmonizeExercise -> if (ui.session.currentResult.solved) null else {
+            { HarmonizeOffers(activity, ui.harmony[ui.slot], viewModel::placeChord) }
+        }
+        else -> null
+    }
 
 /** One key for each step: played, sounding now, or still to come. */
 @Composable
@@ -203,24 +239,45 @@ private fun ChoiceContent(
         val tones = ChordBuilder.build(chord)
         PianoKeyboard(PianoLayout.rangeFor(tones.map { it.note.midi }), toneMarks(tones))
     }
-    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        exercise.options.forEachIndexed { index, option ->
-            val selected = ui.selectedOption == index
-            OptionRow(
-                text = option.label.resolve(),
-                state = when {
-                    !selected -> OptionState.IDLE
-                    solved -> OptionState.RIGHT
-                    ui.feedback != null -> OptionState.WRONG
-                    else -> OptionState.SELECTED
-                },
-                enabled = !solved,
-                onClick = { viewModel.selectOption(index) },
-                modifier = Modifier.testTag("option_$index"),
-            )
+}
+
+/** Short answers go side by side. */
+@Composable
+private fun ChoiceOptions(exercise: ChoiceExercise, ui: LessonUiState, viewModel: LessonViewModel) {
+    val solved = ui.session.currentResult.solved
+    val texts = exercise.options.map { it.label.resolve() }
+    val columns = when {
+        LocalDensity.current.fontScale > 1.3f || texts.any { it.length > SHORT_ANSWER } -> 1
+        else -> 2
+    }
+    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        texts.withIndex().chunked(columns).forEach { row ->
+            Row(
+                Modifier.height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                row.forEach { (index, text) ->
+                    val selected = ui.selectedOption == index
+                    OptionRow(
+                        text = text,
+                        state = when {
+                            !selected -> OptionState.IDLE
+                            solved -> OptionState.RIGHT
+                            ui.feedback != null -> OptionState.WRONG
+                            else -> OptionState.SELECTED
+                        },
+                        enabled = !solved,
+                        onClick = { viewModel.selectOption(index) },
+                        modifier = Modifier.weight(1f).fillMaxHeight().testTag("option_$index"),
+                    )
+                }
+            }
         }
     }
 }
+
+/** Letters that fit in half a small phone. */
+private const val SHORT_ANSWER = 12
 
 private enum class OptionState { IDLE, SELECTED, RIGHT, WRONG }
 
@@ -250,8 +307,7 @@ private fun OptionRow(
     Surface(
         modifier = modifier
             .bringIntoViewRequester(inView)
-            .fillMaxWidth()
-            .heightIn(min = 60.dp)
+            .heightIn(min = 52.dp)
             .selectable(
                 selected = state != OptionState.IDLE,
                 enabled = enabled,
@@ -267,7 +323,7 @@ private fun OptionRow(
             BorderStroke(2.dp, content)
         },
     ) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(text, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
             when (state) {
                 OptionState.IDLE -> Unit
@@ -394,7 +450,6 @@ private fun HarmonizeContent(exercise: HarmonizeExercise, ui: LessonUiState, vie
         solved = ui.session.currentResult.solved,
         playingStep = playing,
         onSelect = viewModel::selectSlot,
-        onPlace = viewModel::placeChord,
         onPlay = viewModel::play,
         onStop = viewModel::stopSound,
     )

@@ -28,7 +28,7 @@ import com.amupoti.resol.audio.SoundStep
 import com.amupoti.resol.learning.HarmonizeExercise
 import com.amupoti.resol.ui.musicText
 
-/** The notes of a melody with a chord under each, and the chords to choose from. */
+/** The notes of a melody with a chord under each. */
 @Composable
 fun HarmonizeView(
     exercise: HarmonizeExercise,
@@ -38,7 +38,6 @@ fun HarmonizeView(
     solved: Boolean,
     playingStep: Int?,
     onSelect: (Int) -> Unit,
-    onPlace: (Int) -> Unit,
     onPlay: (List<SoundStep>) -> Unit,
     onStop: () -> Unit,
 ) {
@@ -87,15 +86,20 @@ fun HarmonizeView(
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.secondary,
     )
+}
+
+/** The chords to choose from; [chosen] is the one of the note being harmonized. */
+@Composable
+fun HarmonizeOffers(exercise: HarmonizeExercise, chosen: Int?, onPlace: (Int) -> Unit) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        chords.forEachIndexed { index, chord ->
+        exercise.chords.forEachIndexed { index, chord ->
             ChordChip(
                 symbol = musicText(chord.symbol),
                 numeral = exercise.offers[index],
-                selected = harmony[slot] == index,
+                selected = chosen == index,
                 modifier = Modifier.testTag("offer_$index"),
                 onClick = { onPlace(index) },
             )

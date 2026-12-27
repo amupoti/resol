@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -50,12 +51,29 @@ fun ProgressionView(
     val shown = selected.coerceIn(visible.indices)
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(
-            stringResource(
-                if (progression.key.minor) R.string.progression_key_minor else R.string.progression_key,
-                musicText(progression.key.tonic.toString())),
-            style = MaterialTheme.typography.titleMedium,
-        )
+        // Side by side when both fit; with large text the button goes below.
+        FlowRow(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(
+                    if (progression.key.minor) R.string.progression_key_minor else R.string.progression_key,
+                    musicText(progression.key.tonic.toString())),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            PlayButton(
+                text = stringResource(
+                    if (playingStep == null) R.string.progression_play else R.string.progression_stop,
+                ),
+                playing = playingStep != null,
+                onClick = {
+                    if (playingStep == null) onPlay(ProgressionTimeline.steps(visible)) else onStop()
+                },
+                modifier = Modifier.testTag("play_progression"),
+            )
+        }
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -78,7 +96,7 @@ fun ProgressionView(
         }
         val bassFirst = voices[shown]
         val marks = bassFirst.associate { it.midi to MarkedKey(KeyMark.TONE, it.name.toString()) }
-        PianoKeyboard(remember(voices) { Voicing.rangeFor(voices) }, marks)
+        PianoKeyboard(remember(voices) { Voicing.rangeFor(voices) }, marks, keyHeight = SHORT_KEYS)
         Text(
             stringResource(
                 R.string.progression_notes,
@@ -86,16 +104,6 @@ fun ProgressionView(
                 musicText(bassFirst.joinToString(" ") { it.name.toString() }),
             ),
             style = MaterialTheme.typography.bodyLarge,
-        )
-        PlayButton(
-            text = stringResource(
-                if (playingStep == null) R.string.progression_play else R.string.progression_stop,
-            ),
-            playing = playingStep != null,
-            onClick = {
-                if (playingStep == null) onPlay(ProgressionTimeline.steps(visible)) else onStop()
-            },
-            modifier = Modifier.testTag("play_progression"),
         )
     }
 }

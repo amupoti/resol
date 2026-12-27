@@ -57,6 +57,7 @@ fun PianoKeyboard(
     marks: Map<Int, MarkedKey>,
     modifier: Modifier = Modifier,
     onToggle: ((Int) -> Unit)? = null,
+    keyHeight: Dp = KEY_HEIGHT,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val whites = PianoLayout.whiteKeys(range)
@@ -83,15 +84,15 @@ fun PianoKeyboard(
                 Modifier
                     .horizontalScroll(scroll)
                     .width(whiteWidth * whites.size)
-                    .height(KEY_HEIGHT)
+                    .height(keyHeight)
                     .testTag("piano"),
             ) {
                 whites.forEachIndexed { index, midi ->
-                    Key(midi, marks[midi], whiteWidth, KEY_HEIGHT, index * whiteWidth, false, onToggle)
+                    Key(midi, marks[midi], whiteWidth, keyHeight, index * whiteWidth, false, onToggle)
                 }
                 range.filterNot(PianoLayout::isWhite).forEach { midi ->
                     val x = PianoLayout.whitesBefore(midi, range) * whiteWidth - blackWidth / 2
-                    Key(midi, marks[midi], blackWidth, KEY_HEIGHT * 0.62f, x, true, onToggle)
+                    Key(midi, marks[midi], blackWidth, keyHeight * 0.62f, x, true, onToggle)
                 }
             }
         }
@@ -194,3 +195,6 @@ private val WRONG = Color(0xFFC3301C)
 private val BODY = Color(0xFF2B2E37)
 private val ANSWER_KEY = 48.dp
 private val KEY_HEIGHT = 168.dp
+
+/** Shorter keys, to leave room for the question they go with. */
+val SHORT_KEYS = 116.dp
