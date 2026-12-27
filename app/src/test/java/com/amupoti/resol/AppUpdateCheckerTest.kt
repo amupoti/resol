@@ -24,7 +24,6 @@ class AppUpdateCheckerTest {
         assertFalse(isUpdateRepositoryConfigured(""))
         assertFalse(isUpdateRepositoryConfigured("OWNER/REPOSITORY"))
         assertFalse(isUpdateRepositoryConfigured("resol"))
-        assertFalse(AppUpdateChecker.isConfigured)
         assertTrue(isUpdateRepositoryConfigured("someone/resol"))
     }
 

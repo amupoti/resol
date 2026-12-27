@@ -313,6 +313,10 @@
 
 - README: enllaç a l'última versió publicada.
 
+### Fer passar les proves en compilar la versió publicada — 2026-12-27, verificada
+
+- Una prova exigia que l'actualitzador estigués desactivat, i a la versió publicada no ho està.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.
