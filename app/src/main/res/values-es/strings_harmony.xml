@@ -197,4 +197,25 @@
     <string name="ask_ear_pedal">Suena la tónica de %1$s y, tras el silencio, una progresión. ¿Qué hace el bajo?</string>
     <string name="sound_pedal">Pedal: se queda en una nota</string>
     <string name="sound_moving_bass">Cambia con cada acorde</string>
+    <string name="sound_alt_dominant">Muy alterada: V7alt</string>
+    <string name="ask_alt_notes">En %1$s, el bajo ya toca la fundamental de %2$s. ¿Qué notas pones encima?</string>
+    <string name="ask_alt_outsider">En %1$s, ¿cuál de estas notas no va en %2$s?</string>
+    <string name="explain_alt_outsider">%1$s es %2$s natural. En %3$s, la quinta, la novena y la decimotercera siempre van alteradas.</string>
+    <string name="ask_alt_scale">En %1$s, ¿qué nota es la tónica de la menor melódica que puedes tocar sobre %2$s?</string>
+    <string name="explain_alt_scale">%1$s está medio tono por encima de %2$s. La menor melódica de %1$s tiene la tercera, la séptima y todas las alteraciones de %3$s.</string>
+    <string name="ask_chord_scale">En %1$s, suena %2$s. ¿Qué escala usa solo notas de la tonalidad?</string>
+    <string name="ask_scale_chord">En %1$s, ¿sobre qué acorde tocarías %2$s?</string>
+    <string name="explain_chord_scale">%1$s es %2$s en %3$s. Le va bien %4$s: %5$s.</string>
+    <string name="ask_avoid_note">En %1$s, ¿qué nota de la escala choca si la mantienes sobre %2$s?</string>
+    <string name="explain_avoid_note">%1$s está medio tono por encima de %2$s, que es una nota de %3$s. De paso va bien; mantenida, choca.</string>
+    <string name="ask_quick_change">Blues de 12 compases en %1$s con quick change. ¿Qué acorde suena en el compás %2$s?</string>
+    <string name="ask_jazz_blues">Blues de jazz en %1$s. ¿Qué acorde suena en el compás %2$s?</string>
+    <string name="ask_tritone_swap">En un blues en %1$s, ¿qué acorde es la sustitución de tritono de %2$s?</string>
+    <string name="explain_tritone_swap">%1$s y %2$s comparten las notas guía. Los dos van hacia %3$s, y desde %2$s el bajo baja medio tono.</string>
+    <string name="sixth_italian">Italiana</string>
+    <string name="sixth_french">Francesa</string>
+    <string name="sixth_german">Alemana</string>
+    <string name="ask_sixth_notes">En %1$s, ¿qué notas tiene la sexta aumentada de tipo «%2$s»?</string>
+    <string name="ask_sixth_name">En %1$s, %2$s es una sexta aumentada. ¿De qué tipo?</string>
+    <string name="explain_sixth_type">En %1$s, la sexta aumentada de tipo «%2$s» es %3$s.</string>
 </resources>

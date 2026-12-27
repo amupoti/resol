@@ -120,3 +120,68 @@ fun LessonMaker.earScale(scales: List<Scale>) = ask {
         hint = res(R.string.hint_ear_scale),
     )
 }
+
+/** The scale that fits each chord of a major key: the notes of the key, starting on its root. */
+private val CHORD_SCALES = mapOf(
+    "Imaj7" to Scale.MAJOR, "ii7" to Scale.DORIAN, "iii7" to Scale.PHRYGIAN,
+    "IVmaj7" to Scale.LYDIAN, "V7" to Scale.MIXOLYDIAN, "vi7" to Scale.NATURAL_MINOR,
+)
+
+private fun named(tonic: NoteName, scale: Scale): Label = Label.Joined(listOf(raw("$tonic"), scale.label), " ")
+
+private fun LessonMaker.explainChordScale(key: TonalContext, numeral: String): Label {
+    val chord = LessonMaker.chord(key, numeral)
+    val scale = CHORD_SCALES.getValue(numeral)
+    return res(
+        R.string.explain_chord_scale,
+        raw(chord.symbol), LessonMaker.roman(numeral), LessonMaker.name(key),
+        named(chord.root, scale), notes(scale, chord.root),
+    )
+}
+
+/** Every option starts on the root of the chord, but only one uses the notes of the key. */
+fun LessonMaker.chordScale(keys: List<TonalContext>, numerals: List<String>) = ask {
+    val key = key(keys)
+    val numeral = numerals.random(random)
+    val chord = LessonMaker.chord(key, numeral)
+    val right = CHORD_SCALES.getValue(numeral)
+    choice(
+        "chordscale:$numeral:${key.tonic}",
+        prompt = res(R.string.ask_chord_scale, LessonMaker.name(key), raw(chord.symbol)),
+        right = named(chord.root, right),
+        wrong = CHORD_SCALES.values.shuffled(random).map { named(chord.root, it) },
+        explanation = explainChordScale(key, numeral),
+    )
+}
+
+/** The other way round: over which seventh chord of the key does this mode belong? */
+fun LessonMaker.scaleChord(keys: List<TonalContext>) = ask {
+    val key = key(keys)
+    val (numeral, scale) = CHORD_SCALES.entries.filter { it.key != "Imaj7" }.random(random)
+    val chord = LessonMaker.chord(key, numeral)
+    choice(
+        "scalechord:$numeral:${key.tonic}",
+        prompt = res(R.string.ask_scale_chord, LessonMaker.name(key), named(chord.root, scale)),
+        right = raw(chord.symbol),
+        wrong = (CHORD_SCALES.keys - numeral).shuffled(random).map { raw(LessonMaker.chord(key, it).symbol) },
+        explanation = explainChordScale(key, numeral),
+    )
+}
+
+/** The note a semitone above a chord tone. Only chords with exactly one are asked about. */
+fun LessonMaker.avoidNote(keys: List<TonalContext>) = ask {
+    val key = key(keys)
+    val numeral = listOf("Imaj7", "V7", "vi7").random(random)
+    val chord = LessonMaker.chord(key, numeral)
+    val tones = LessonMaker.names(chord)
+    val scale = CHORD_SCALES.getValue(numeral).names(chord.root) - tones.toSet()
+    val right = scale.single { note -> tones.any { (note.pitchClass - it.pitchClass).mod(12) == 1 } }
+    val below = tones.first { (right.pitchClass - it.pitchClass).mod(12) == 1 }
+    choice(
+        "avoid:$numeral:${key.tonic}",
+        prompt = res(R.string.ask_avoid_note, LessonMaker.name(key), raw(chord.symbol)),
+        right = raw("$right"),
+        wrong = (scale - right).map { raw("$it") } + raw("${tones[1]}"),
+        explanation = res(R.string.explain_avoid_note, raw("$right"), raw("$below"), raw(chord.symbol)),
+    )
+}

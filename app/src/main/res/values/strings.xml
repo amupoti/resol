@@ -28,7 +28,7 @@
     <string name="changelog">Registre de canvis</string>
     <string name="close">Tanca</string>
     <string name="changelog_item">- %1$s</string>
-    <string name="changelog_v100_initial_release">62 lliçons, dels primers acords a l\'harmonia cromàtica, amb piano, so, repàs i tres idiomes.</string>
+    <string name="changelog_v100_initial_release">66 lliçons, dels primers acords a l\'harmonia cromàtica, amb piano, so, repàs i tres idiomes.</string>
     <string name="key_in_chord">nota de l\'acord</string>
     <string name="key_selected">seleccionada</string>
     <string name="key_extra">sobra</string>
@@ -167,4 +167,10 @@
     <string name="circle_missing">Aquí falta una tonalitat</string>
     <string name="route_expanded">Obert</string>
     <string name="route_collapsed">Tancat</string>
+    <string name="quality_italian_sixth">Sexta augmentada italiana</string>
+    <string name="quality_french_sixth">Sexta augmentada francesa</string>
+    <string name="quality_altered_dominant">Dominant alterada (7alt)</string>
+    <string name="hint_italian_sixth">És la sexta augmentada més simple: fonamental, tercera i sexta augmentada, sense quinta.</string>
+    <string name="hint_french_sixth">En lloc de la quinta hi ha una quarta augmentada, que és el grau 2 de la tonalitat.</string>
+    <string name="hint_altered_dominant">Tercera i setena de sempre, i totes les altres notes alterades. No hi ha ni quinta ni novena naturals.</string>
 </resources>

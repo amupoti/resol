@@ -42,11 +42,11 @@ class AdvancedLessonsTest {
     @Test
     fun harmonyQuestionsNameTheirKey() {
         // These are about distances, places of the circle, scales, or a blues named by its tonic.
-        val free = setOf(Concept.FIFTHS, Concept.MODES, Concept.MINOR_SCALES, Concept.BLUES)
+        val free = setOf(Concept.FIFTHS, Concept.MODES, Concept.MINOR_SCALES, Concept.BLUES, Concept.BLUES_VARIANTS)
         for ((id, activities) in lessons()) {
             activities.filterIsInstance<Exercise>().filter { it.concept !in free }.forEach {
                 val named = mentions(it.prompt, R.string.key_major, R.string.key_minor) ||
-                    it.key.startsWith("with:") || it.key.startsWith("quartal")
+                    it.key.startsWith("with:") || it.key.startsWith("earscale") || it.key.startsWith("quartal")
                 assertTrue("$id ${it.key}", named)
             }
         }
@@ -192,6 +192,30 @@ class AdvancedLessonsTest {
         assertEquals("C#", right(LessonId.G01, "foreign:V7/ii:C"))
         assertEquals("Ab", right(LessonId.H01, "foreign:iv:C"))
         assertEquals("G#", right(LessonId.E03, "foreign:V:A"))
+    }
+
+    @Test
+    fun handCheckedAnswersOfAltChordsScalesBluesAndSixths() {
+        fun right(id: LessonId, key: String) =
+            choices(id, key.substringBefore(':')).first { it.key == key }.right()
+        assertEquals("B F A# Eb", right(LessonId.J07, "altnotes:C"))
+        assertEquals("Ab", right(LessonId.J07, "altscale:C"))
+        assertEquals("Db", right(LessonId.J07, "altscale:F"))
+        assertEquals("A", right(LessonId.J07, "altoutsider:9:C"))
+        assertTrue(right(LessonId.J08, "chordscale:ii7:C").startsWith("D "))
+        assertEquals("Fmaj7", right(LessonId.J08, "scalechord:IVmaj7:C"))
+        assertEquals("F", right(LessonId.J08, "avoid:Imaj7:C"))
+        assertEquals("C", right(LessonId.J08, "avoid:V7:C"))
+        assertEquals("F", right(LessonId.J08, "avoid:vi7:C"))
+        assertEquals("F7", right(LessonId.J09, "variantfalse:2:C"))
+        assertEquals("F#dim7", right(LessonId.J09, "varianttrue:6:C"))
+        assertEquals("E7", right(LessonId.J09, "varianttrue:8:G"))
+        assertEquals("Eb7", right(LessonId.J09, "swap:/ii:C"))
+        assertEquals("Gb7", right(LessonId.J09, "swap:/IV:C"))
+        assertEquals("Db7", right(LessonId.J09, "swap::C"))
+        assertEquals("F A D#", right(LessonId.K06, "sixthnotes:+6it:A"))
+        assertEquals("F A B D#", right(LessonId.K06, "sixthnotes:+6fr:A"))
+        assertEquals("Ab C D F#", right(LessonId.K06, "sixthnotes:+6fr:C"))
     }
 
     @Test

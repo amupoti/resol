@@ -585,6 +585,34 @@ object AdvancedLessons {
             rootlessNotes(ALL)
             piano(C, "ii9 V9 Imaj9")
         },
+        LessonId.J07 to Script(Concept.ALT_DOMINANTS, R.string.j07_hint) {
+            explain(R.string.j07_intro_title, R.string.j07_intro_body, show(C, "ii7 V7alt Imaj7", focus = 1, showNumerals = true))
+            altNotes(EASY)
+            altOutsider(EASY)
+            explain(R.string.j07_trick_title, R.string.j07_trick_body)
+            altScale(EASY)
+            altNotes(MEDIUM_FLAT)
+            altScale(MEDIUM_FLAT)
+            altOutsider(MEDIUM_FLAT)
+            val sounds = listOf("ii7 V7 Imaj7" to R.string.sound_plain_dominant, "ii7 V7alt Imaj7" to R.string.sound_alt_dominant)
+            classify(EASY, R.string.ask_ear_altered, sounds, listen = true)
+            classify(MEDIUM_FLAT, R.string.ask_ear_altered, sounds, listen = true)
+            piano(C, "ii7 V7alt Imaj7")
+        },
+        LessonId.J08 to Script(Concept.CHORD_SCALES, R.string.j08_hint) {
+            explain(R.string.j08_intro_title, R.string.j08_intro_body, show(C, "ii7 V7 Imaj7", showNumerals = true))
+            chordScale(EASY, listOf("ii7", "V7", "Imaj7"))
+            chordScale(EASY, listOf("ii7", "V7", "Imaj7"))
+            scaleChord(EASY)
+            explain(R.string.j08_avoid_title, R.string.j08_avoid_body, show(C, "Imaj7 IVmaj7", showNumerals = true))
+            avoidNote(EASY)
+            chordScale(ALL, listOf("iii7", "IVmaj7", "vi7"))
+            avoidNote(ALL)
+            scaleChord(ALL)
+            earScale(listOf(Scale.DORIAN, Scale.MIXOLYDIAN))
+            earScale(listOf(Scale.DORIAN, Scale.MIXOLYDIAN, Scale.LYDIAN))
+            piano(C, "ii7 V7 Imaj7")
+        },
         LessonId.J06 to Script(Concept.BLUES, R.string.j06_hint) {
             val lines = listOf("I7 IV7 I7 I7", "IV7 IV7 I7 I7", "V7 IV7 I7 V7", "I7 V7/ii ii7 V7")
             explain(R.string.j06_intro_title, R.string.j06_intro_body, show(C, BLUES, showNumerals = true))
@@ -598,6 +626,21 @@ object AdvancedLessons {
             ear(EASY, lines.drop(1).take(2))
             ear(ALL, lines.drop(1))
             piano(C, "I7 IV7 V7")
+        },
+        LessonId.J09 to Script(Concept.BLUES_VARIANTS, R.string.j09_hint) {
+            val swaps = listOf("I7 subV7/ii ii7 subV7", "I7 V7/ii ii7 V7", "V7 IV7 I7 V7", "ii7 V7 I7 V7")
+            explain(R.string.j09_intro_title, R.string.j09_intro_body, show(C, QUICK_BLUES, focus = 1, showNumerals = true))
+            variantBar(EASY, jazz = false)
+            explain(R.string.j09_jazz_title, R.string.j09_jazz_body, show(C, JAZZ_BLUES, showNumerals = true))
+            variantBar(EASY, jazz = true)
+            variantBar(MEDIUM, jazz = true)
+            explain(R.string.j09_swap_title, R.string.j09_swap_body, show(C, swaps.first(), showNumerals = true))
+            tritoneSwap(EASY)
+            chords(BORROWING, swaps)
+            tritoneSwap(BORROWING)
+            ear(EASY, listOf("I7 IV7 I7 I7", "I7 I7 I7 I7"))
+            ear(BORROWING, listOf("V7 IV7 I7 V7", "ii7 V7 I7 V7", "I7 subV7/ii ii7 subV7"))
+            piano(C, swaps.first())
         },
 
         // K · Chromatic harmony and composition
@@ -626,6 +669,20 @@ object AdvancedLessons {
             ear(EASY_MINOR, listOf("i +6 V i", "i iv V i"))
             ear(ALL_MINOR, listOf("i +6 V i", "i iv V i", "i bII6 V i"))
             piano(A_MINOR, "i +6 V i")
+        },
+        LessonId.K06 to Script(Concept.SIXTH_TYPES, R.string.k06_hint) {
+            val patterns = listOf("i +6it V i", "i +6fr V i", "i bII6 V i", "i iv V i")
+            explain(R.string.k06_intro_title, R.string.k06_intro_body, show(A_MINOR, "i +6fr V i", focus = 1, showNumerals = true))
+            sixthNotes(EASY_MINOR)
+            sixthName(EASY_MINOR)
+            play(EASY_MINOR, listOf("+6it", "+6fr"))
+            numeral(EASY_MINOR, patterns, listOf("+6it", "+6fr", "bII6"))
+            sixthName(ALL_MINOR)
+            sixthNotes(ALL_MINOR)
+            play(ALL_MINOR, listOf("+6it", "+6fr"))
+            ear(EASY_MINOR, listOf("i +6fr V i", "i iv V i"))
+            ear(ALL_MINOR, listOf("i +6fr V i", "i iv V i", "i bII6 V i"))
+            piano(A_MINOR, "i +6fr V i")
         },
         LessonId.K03 to Script(Concept.CHROMATIC_MEDIANTS, R.string.k03_hint) {
             val about = listOf("III", "VI", "bIII", "bVI")
@@ -675,6 +732,8 @@ object AdvancedLessons {
         },
     )
 
+    /** Their altered dominants need no double sharps. */
+    private val MEDIUM_FLAT get() = ALL.filter { "${it.tonic}" != "A" }
     private val LOOPS get() = listOf("I IV V I", "I V vi IV", "vi IV I V", "I vi IV V")
     private val TURNAROUNDS get() = listOf("I vi ii V", "I vi IV V", "iii vi ii V", "I iii IV V")
     private val SEQUENCES get() = listOf("vi ii V I", "iii vi ii V", "I IV vii° iii", "IV vii° iii vi")

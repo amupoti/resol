@@ -3,11 +3,17 @@ package com.amupoti.resol.music
 /**
  * Reads a chord from its numeral, so that one pattern serves every key. Besides the
  * diatonic numerals it knows borrowed ones (bVI, iv), applied ones (V7/ii), inversions
- * (V6, I64), subV7, +6 (a German augmented sixth), a chord shared by two keys (vi=ii, read in the first one) and
+ * (V6, I64), subV7, the augmented sixths (+6 is
+ * the German one, +6it and +6fr the others), a chord shared by two keys (vi=ii, read in the first one) and
  * a pedal (V7^1: the bass holds degree 1). Upper case is major and lower case minor.
  */
 object RomanNumerals {
     private val NAMES = listOf("I", "II", "III", "IV", "V", "VI", "VII")
+    private val SIXTHS = mapOf(
+        "+6" to ChordQuality.AUGMENTED_SIXTH,
+        "+6it" to ChordQuality.ITALIAN_SIXTH,
+        "+6fr" to ChordQuality.FRENCH_SIXTH,
+    )
     private val FORMAT = Regex("([b#]?)([IV]+|[iv]+)(.*)")
 
     fun chords(key: TonalContext, pattern: String): List<Chord> = split(pattern).map { chord(key, it) }
@@ -28,7 +34,7 @@ object RomanNumerals {
             return chord(TonalContext(target), numeral.substringBefore('/'))
         }
         if (numeral == "subV7") return Chord(above(key, 2, 1), ChordQuality.DOMINANT_SEVENTH)
-        if (numeral == "+6") return Chord(above(key, 6, 8), ChordQuality.AUGMENTED_SIXTH)
+        SIXTHS[numeral]?.let { return Chord(above(key, 6, 8), it) }
 
         val (accidental, name, suffix) = checkNotNull(FORMAT.matchEntire(numeral)) { numeral }.destructured
         val number = NAMES.indexOf(name.uppercase()) + 1
@@ -61,6 +67,7 @@ object RomanNumerals {
         "maj9" -> ChordQuality.MAJOR_NINTH
         "13" -> ChordQuality.DOMINANT_THIRTEENTH
         "7b9" -> ChordQuality.DOMINANT_FLAT_NINTH
+        "7alt" -> ChordQuality.ALTERED_DOMINANT
         "°" -> ChordQuality.DIMINISHED
         "°7" -> ChordQuality.DIMINISHED_SEVENTH
         "ø7" -> ChordQuality.HALF_DIMINISHED

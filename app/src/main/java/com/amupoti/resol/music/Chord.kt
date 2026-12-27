@@ -27,6 +27,11 @@ enum class ChordQuality(val suffix: String, vararg val intervals: Interval) {
 
     /** The keys of a dominant seventh, but the top note is written as a sixth and rises. */
     AUGMENTED_SIXTH("(#6)", Interval(1, 0), Interval(3, 4), Interval(5, 7), Interval(6, 10)),
+    ITALIAN_SIXTH("(#6no5)", Interval(1, 0), Interval(3, 4), Interval(6, 10)),
+    FRENCH_SIXTH("(#4#6)", Interval(1, 0), Interval(3, 4), Interval(4, 6), Interval(6, 10)),
+
+    /** One usual way to play it: b9, #11 and the plain fifth are left out. */
+    ALTERED_DOMINANT("7alt", Interval(1, 0), Interval(3, 4), Interval(7, 10), Interval(9, 15), Interval(13, 20)),
     ;
 
     val formula: String get() = intervals.joinToString(" – ") { it.label }

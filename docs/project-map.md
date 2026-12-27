@@ -35,7 +35,7 @@ Paths under `app/src/main/java/com/amupoti/resol/`.
   - `Curriculum`: routes and suggested order; no lesson is ever locked. `Lessons` builds any lesson.
   - `SymbolLessons` + `ExerciseFactory`: route A. `HarmonyLessons` +
     `HarmonyExercises`: route B. The same seed always gives the same questions.
-  - `AdvancedLessons`: the script of every lesson from C01 to K05, written with the question
+  - `AdvancedLessons`: the script of every lesson of routes C to K, written with the question
     types of `LessonMaker` and `Circle-`, `Scale-`, `Voice-` and `ChromaticQuestions`.
   - `LessonSession`: one run, with save and restore. `AnswerEvaluator`: corrections.
   - `LearningProgress`: mastery by concept and modality (theory or ear).

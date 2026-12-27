@@ -28,6 +28,8 @@ object Voicing {
 
     private fun upperVoices(tones: List<NoteName>, chord: Chord): List<NoteName> = when {
         tones.size <= 3 -> tones
+        // Every alteration counts here, so this one has a voice more.
+        chord.quality == ChordQuality.ALTERED_DOMINANT -> tones.drop(1)
         tones.size > 4 -> listOf(tones[1], tones[3], tones.last())
         // Over a pedal nobody else plays the root; the fifth is the one to spare.
         chord.bass != null && chord.bass !in tones -> listOf(tones[0], tones[1], tones[3])
@@ -45,8 +47,11 @@ object Voicing {
     }
 
     /** Without a previous chord, the one nearest to the middle of the register. */
-    private fun distance(voices: List<Note>, previous: List<Note>?): Int =
-        voices.indices.sumOf { abs(voices[it].midi - (previous?.get(it)?.midi ?: CENTER[it])) }
+    private fun distance(voices: List<Note>, previous: List<Note>?): Int {
+        val before = previous?.map { it.midi } ?: CENTER
+        if (before.size == voices.size) return voices.indices.sumOf { abs(voices[it].midi - before[it]) }
+        return voices.sumOf { voice -> before.minOf { abs(voice.midi - it) } }
+    }
 
     private fun inOctaveFrom(name: NoteName, lowest: Int): Note =
         (0..8).map { Note(name, it) }.first { it.midi >= lowest }

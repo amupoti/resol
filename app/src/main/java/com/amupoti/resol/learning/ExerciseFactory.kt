@@ -268,6 +268,9 @@ class ExerciseFactory(private val random: Random) {
                 ChordQuality.DOMINANT_THIRTEENTH -> R.string.quality_dominant_thirteenth
                 ChordQuality.DOMINANT_FLAT_NINTH -> R.string.quality_dominant_flat_ninth
                 ChordQuality.AUGMENTED_SIXTH -> R.string.quality_augmented_sixth
+                ChordQuality.ITALIAN_SIXTH -> R.string.quality_italian_sixth
+                ChordQuality.FRENCH_SIXTH -> R.string.quality_french_sixth
+                ChordQuality.ALTERED_DOMINANT -> R.string.quality_altered_dominant
             }
 
         val ChordQuality.hint: Int
@@ -290,6 +293,9 @@ class ExerciseFactory(private val random: Random) {
                 ChordQuality.DOMINANT_THIRTEENTH -> R.string.hint_dominant_thirteenth
                 ChordQuality.DOMINANT_FLAT_NINTH -> R.string.hint_dominant_flat_ninth
                 ChordQuality.AUGMENTED_SIXTH -> R.string.hint_augmented_sixth
+                ChordQuality.ITALIAN_SIXTH -> R.string.hint_italian_sixth
+                ChordQuality.FRENCH_SIXTH -> R.string.hint_french_sixth
+                ChordQuality.ALTERED_DOMINANT -> R.string.hint_altered_dominant
             }
     }
 }

@@ -246,8 +246,142 @@ fun LessonMaker.rootlessNotes(keys: List<TonalContext>) = ask {
     )
 }
 
+private fun altered(key: TonalContext): Chord = LessonMaker.chord(key, "V7alt")
+
+/** The four notes above the bass; the wrong ones mix in a natural tension or a minor third. */
+fun LessonMaker.altNotes(keys: List<TonalContext>) = ask {
+    val key = key(keys)
+    val chord = altered(key)
+    fun above(vararg intervals: Interval) = notes(intervals.map { above(chord.root, it) })
+    choice(
+        "altnotes:${key.tonic}",
+        prompt = res(R.string.ask_alt_notes, LessonMaker.name(key), raw(chord.symbol)),
+        right = notes(LessonMaker.names(chord).drop(1)),
+        wrong = listOf(
+            above(Interval(3, 4), Interval(7, 10), Interval(9, 14), Interval(13, 21)),
+            above(Interval(3, 4), Interval(7, 11), Interval(9, 15), Interval(13, 20)),
+            above(Interval(3, 4), Interval(7, 10), Interval(9, 14), Interval(13, 20)),
+        ),
+        explanation = ExerciseFactory.explain(chord),
+    )
+}
+
+/** The plain fifth, ninth and thirteenth are the notes that "alt" rules out. */
+fun LessonMaker.altOutsider(keys: List<TonalContext>) = ask {
+    val key = key(keys)
+    val chord = altered(key)
+    val natural = listOf(Interval(5, 7), Interval(9, 14), Interval(13, 21)).random(random)
+    val right = raw("${above(chord.root, natural)}")
+    choice(
+        "altoutsider:${natural.label}:${key.tonic}",
+        prompt = res(R.string.ask_alt_outsider, LessonMaker.name(key), raw(chord.symbol)),
+        right = right,
+        wrong = TENSIONS.filter { !it.label.first().isDigit() }
+            .map { above(chord.root, it) }.filter(::simple).shuffled(random).map { raw("$it") },
+        explanation = res(R.string.explain_alt_outsider, right, raw(natural.label), raw(chord.symbol)),
+    )
+}
+
+/** The altered scale is a melodic minor that starts a semitone below its tonic. */
+fun LessonMaker.altScale(keys: List<TonalContext>) = ask {
+    val key = key(keys)
+    val chord = altered(key)
+    val right = above(chord.root, Interval(2, 1))
+    choice(
+        "altscale:${key.tonic}",
+        prompt = res(R.string.ask_alt_scale, LessonMaker.name(key), raw(chord.symbol)),
+        right = raw("$right"),
+        wrong = listOf(chord.root, key.tonic, key.scale[5], key.scale[1]).map { raw("$it") },
+        explanation = res(R.string.explain_alt_scale, raw("$right"), raw("${chord.root}"), raw(chord.symbol)),
+    )
+}
+
+/** Each kind of augmented sixth, with the numeral it is written with. */
+private val SIXTHS = listOf(
+    "+6it" to R.string.sixth_italian, "+6fr" to R.string.sixth_french, "+6" to R.string.sixth_german,
+)
+
+private fun explainSixth(key: TonalContext, numeral: String): Label = res(
+    R.string.explain_sixth_type,
+    LessonMaker.name(key), res(SIXTHS.toMap().getValue(numeral)), notes(LessonMaker.names(LessonMaker.chord(key, numeral))),
+)
+
+fun LessonMaker.sixthNotes(keys: List<TonalContext>) = ask {
+    val key = key(keys)
+    val (numeral, name) = SIXTHS.random(random)
+    fun written(numeral: String) = notes(LessonMaker.names(LessonMaker.chord(key, numeral)))
+    choice(
+        "sixthnotes:$numeral:${key.tonic}",
+        prompt = res(R.string.ask_sixth_notes, LessonMaker.name(key), res(name)),
+        right = written(numeral),
+        wrong = (SIXTHS.map { it.first } + "VI").map(::written),
+        explanation = explainSixth(key, numeral),
+    )
+}
+
+fun LessonMaker.sixthName(keys: List<TonalContext>) = ask {
+    val key = key(keys)
+    val (numeral, name) = SIXTHS.random(random)
+    choice(
+        "sixthname:$numeral:${key.tonic}",
+        prompt = res(R.string.ask_sixth_name, LessonMaker.name(key), notes(LessonMaker.names(LessonMaker.chord(key, numeral)))),
+        right = res(name),
+        wrong = SIXTHS.map { res(it.second) },
+        explanation = explainSixth(key, numeral),
+    )
+}
+
 /** Three phrases of four bars. */
 const val BLUES = "I7 I7 I7 I7 IV7 IV7 I7 I7 V7 IV7 I7 V7"
+const val QUICK_BLUES = "I7 IV7 I7 I7 IV7 IV7 I7 I7 V7 IV7 I7 V7"
+const val JAZZ_BLUES = "I7 IV7 I7 I7 IV7 #iv°7 I7 V7/ii ii7 V7 I7 V7"
+
+private fun bluesLines(key: TonalContext, form: String): Label = res(
+    R.string.explain_blues,
+    *LessonMaker.split(form).chunked(4)
+        .map { row -> raw(row.joinToString(" – ") { LessonMaker.chord(key, it).symbol }) }.toTypedArray(),
+)
+
+/** Asks about the bars that make each variant different, and a few others. */
+fun LessonMaker.variantBar(keys: List<TonalContext>, jazz: Boolean) = ask {
+    val key = key(keys)
+    val form = if (jazz) JAZZ_BLUES else QUICK_BLUES
+    val bar = (if (jazz) listOf(2, 6, 8, 9, 10) else listOf(1, 2, 3, 5)).random(random)
+    val numeral = LessonMaker.split(form)[bar - 1]
+    val others = if (jazz) listOf("I7", "IV7", "V7", "ii7", "V7/ii", "#iv°7") else listOf("I7", "IV7", "V7", "ii7")
+    fun shown(numeral: String) = raw(LessonMaker.chord(key, numeral).symbol)
+    choice(
+        "variant$jazz:$bar:${key.tonic}",
+        prompt = res(
+            if (jazz) R.string.ask_jazz_blues else R.string.ask_quick_change, raw("${key.tonic}"), raw("$bar"),
+        ),
+        right = shown(numeral),
+        wrong = others.shuffled(random).map(::shown),
+        explanation = bluesLines(key, form),
+    )
+}
+
+/** Any dominant of the blues can be swapped for the one a tritone away. */
+fun LessonMaker.tritoneSwap(keys: List<TonalContext>) = ask {
+    val key = key(keys)
+    val target = listOf("", "/ii", "/IV").filter { simple(LessonMaker.chord(key, "subV7$it").root) }.random(random)
+    val from = LessonMaker.chord(key, "V7$target")
+    val right = LessonMaker.chord(key, "subV7$target")
+    choice(
+        "swap:$target:${key.tonic}",
+        prompt = res(R.string.ask_tritone_swap, raw("${key.tonic}"), raw(from.symbol)),
+        right = raw(right.symbol),
+        wrong = listOf(
+            right.copy(quality = ChordQuality.MINOR_SEVENTH),
+            Chord(above(from.root, Interval(5, 7)), ChordQuality.DOMINANT_SEVENTH),
+            Chord(above(from.root, Interval(2, 2)), ChordQuality.DOMINANT_SEVENTH),
+        ).map { raw(it.symbol) },
+        explanation = res(
+            R.string.explain_tritone_swap,
+            raw(from.symbol), raw(right.symbol), raw(LessonMaker.chord(key, target.drop(1).ifEmpty { "I" }).root.toString()),
+        ),
+    )
+}
 
 fun LessonMaker.bluesBar(keys: List<TonalContext>, askNumeral: Boolean) = ask {
     val key = key(keys)
@@ -263,11 +397,7 @@ fun LessonMaker.bluesBar(keys: List<TonalContext>, askNumeral: Boolean) = ask {
         ),
         right = shown(numeral),
         wrong = listOf("I7", "IV7", "V7", "ii7").map(::shown),
-        explanation = res(
-            R.string.explain_blues,
-            *LessonMaker.split(BLUES).chunked(4)
-                .map { row -> raw(row.joinToString(" – ") { LessonMaker.chord(key, it).symbol }) }.toTypedArray(),
-        ),
+        explanation = bluesLines(key, BLUES),
     )
 }
 

@@ -269,6 +269,13 @@
   queda instal·lada fins que l'usuari la tregui.
 - 118 proves unitàries i 32 instrumentades passen; lint sense errors.
 
+### Lliçons del que faltava del currículum avançat — 2026-12-27, verificada
+
+- Demanat per l'usuari: continuar amb el backlog. Quatre lliçons noves: J07 acords alt,
+  J08 una escala per a cada acord, J09 variants del blues i K06 tipus de sexta augmentada.
+- J07 i J08 van abans del blues i K06 després de K02: l'ordre suggerit és el de `Curriculum`.
+- 119 proves unitàries passen; lint sense errors. Les instrumentades, al final de la tanda.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.

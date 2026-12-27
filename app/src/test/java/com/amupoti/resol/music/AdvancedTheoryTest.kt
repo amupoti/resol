@@ -116,6 +116,9 @@ class AdvancedTheoryTest {
         }
         val dominant = Voicing.progression(RomanNumerals.chords(key("C"), "V13")).single()
         assertEquals(setOf("G", "B", "F", "E"), dominant.map { "${it.name}" }.toSet())
+        val altered = Voicing.progression(RomanNumerals.chords(key("C"), "ii7 V7alt Imaj7"))
+        assertEquals(setOf("G", "B", "F", "A#", "Eb"), altered[1].map { "${it.name}" }.toSet())
+        assertEquals(listOf(4, 5, 4), altered.map { it.size })
         val pedal = Voicing.progression(RomanNumerals.chords(key("C"), "V7^1")).single()
         assertEquals(setOf("C", "G", "B", "F"), pedal.map { "${it.name}" }.toSet())
     }

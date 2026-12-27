@@ -7,7 +7,7 @@ intercanvi modal, modulació, jazz i harmonia cromàtica. És per a ús personal
 
 - **Llegir i construir acords** (A01–A10): de major i menor a inversions.
 - **Entendre progressions** (B01–B06): graus, funcions, cadències i V/V.
-- **Harmonia avançada** (C01–K05): 46 lliçons en nou itineraris, ordenades de menys a
+- **Harmonia avançada** (C01–K06): 50 lliçons en nou itineraris, ordenades de menys a
   més difícil. Cap lliçó es bloqueja.
 - **Tres modes**: sense so (pel carrer), amb so (inclou l'oïda) i al piano (afegeix
   pràctica que valores tu mateix).

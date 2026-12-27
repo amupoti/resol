@@ -197,4 +197,25 @@
     <string name="ask_ear_pedal">You hear the tonic of %1$s and, after the silence, a progression. What does the bass do?</string>
     <string name="sound_pedal">Pedal: it stays on one note</string>
     <string name="sound_moving_bass">It changes with every chord</string>
+    <string name="sound_alt_dominant">Fully altered: V7alt</string>
+    <string name="ask_alt_notes">In %1$s, the bass already plays the root of %2$s. Which notes go on top?</string>
+    <string name="ask_alt_outsider">In %1$s, which of these notes does not belong in %2$s?</string>
+    <string name="explain_alt_outsider">%1$s is the natural %2$s. In %3$s, the fifth, the ninth and the thirteenth are always altered.</string>
+    <string name="ask_alt_scale">In %1$s, which note is the tonic of the melodic minor you can play over %2$s?</string>
+    <string name="explain_alt_scale">%1$s is a semitone above %2$s. The melodic minor of %1$s has the third, the seventh and every alteration of %3$s.</string>
+    <string name="ask_chord_scale">In %1$s, %2$s sounds. Which scale uses only notes of the key?</string>
+    <string name="ask_scale_chord">In %1$s, over which chord would you play %2$s?</string>
+    <string name="explain_chord_scale">%1$s is %2$s in %3$s. It goes with %4$s: %5$s.</string>
+    <string name="ask_avoid_note">In %1$s, which note of the scale clashes if you hold it over %2$s?</string>
+    <string name="explain_avoid_note">%1$s is a semitone above %2$s, which is a note of %3$s. In passing it is fine; held, it clashes.</string>
+    <string name="ask_quick_change">12-bar blues in %1$s with a quick change. Which chord sounds in bar %2$s?</string>
+    <string name="ask_jazz_blues">Jazz blues in %1$s. Which chord sounds in bar %2$s?</string>
+    <string name="ask_tritone_swap">In a blues in %1$s, which chord is the tritone substitute of %2$s?</string>
+    <string name="explain_tritone_swap">%1$s and %2$s share their guide tones. Both go to %3$s, and from %2$s the bass falls a semitone.</string>
+    <string name="sixth_italian">Italian</string>
+    <string name="sixth_french">French</string>
+    <string name="sixth_german">German</string>
+    <string name="ask_sixth_notes">In %1$s, which notes are in the augmented sixth of the type “%2$s”?</string>
+    <string name="ask_sixth_name">In %1$s, %2$s is an augmented sixth. Which type?</string>
+    <string name="explain_sixth_type">In %1$s, the augmented sixth of the type “%2$s” is %3$s.</string>
 </resources>

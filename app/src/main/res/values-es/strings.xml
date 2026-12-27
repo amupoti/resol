@@ -22,7 +22,7 @@
     <string name="changelog">Registro de cambios</string>
     <string name="close">Cerrar</string>
     <string name="changelog_item">- %1$s</string>
-    <string name="changelog_v100_initial_release">62 lecciones, de los primeros acordes a la armonía cromática, con piano, sonido, repaso y tres idiomas.</string>
+    <string name="changelog_v100_initial_release">66 lecciones, de los primeros acordes a la armonía cromática, con piano, sonido, repaso y tres idiomas.</string>
     <string name="key_in_chord">nota del acorde</string>
     <string name="key_selected">seleccionada</string>
     <string name="key_extra">sobra</string>
@@ -160,4 +160,10 @@
     <string name="circle_missing">Aquí falta una tonalidad</string>
     <string name="route_expanded">Abierto</string>
     <string name="route_collapsed">Cerrado</string>
+    <string name="quality_italian_sixth">Sexta aumentada italiana</string>
+    <string name="quality_french_sixth">Sexta aumentada francesa</string>
+    <string name="quality_altered_dominant">Dominante alterada (7alt)</string>
+    <string name="hint_italian_sixth">Es la sexta aumentada más simple: fundamental, tercera y sexta aumentada, sin quinta.</string>
+    <string name="hint_french_sixth">En lugar de la quinta hay una cuarta aumentada, que es el grado 2 de la tonalidad.</string>
+    <string name="hint_altered_dominant">Tercera y séptima de siempre, y todas las demás notas alteradas. No hay ni quinta ni novena naturales.</string>
 </resources>
