@@ -348,7 +348,7 @@
     <string name="j08_goal">Saber qué notas van bien sobre cada acorde</string>
     <string name="j08_hint">Empieza la escala de la tonalidad en la fundamental del acorde y mira qué modo sale.</string>
     <string name="j08_intro_title">Los modos, ahora con acordes</string>
-    <string name="j08_intro_body">En {C} major, {Dm7} es ii7. Si tocas las notas de {C} major empezando en {D}, sale {D} dórico: {D E F G A B C}.\n\nCada grado tiene su modo: Imaj7 mayor, ii7 dórico, iii7 frigio, IVmaj7 lidio, V7 mixolidio y vi7 menor natural.\n\nEn un ii–V–I las notas son siempre las mismas. Lo que cambia es en cuáles reposas.</string>
+    <string name="j08_intro_body">En {C} mayor, {Dm7} es ii7. Si tocas las notas de {C} mayor empezando en {D}, sale {D} dórico: {D E F G A B C}.\n\nCada grado tiene su modo: Imaj7 mayor, ii7 dórico, iii7 frigio, IVmaj7 lidio, V7 mixolidio y vi7 menor natural.\n\nEn un ii–V–I las notas son siempre las mismas. Lo que cambia es en cuáles reposas.</string>
     <string name="j08_avoid_title">Notas de paso</string>
     <string name="j08_avoid_body">Que una nota sea de la escala no quiere decir que puedas reposar en ella. Sobre {Cmaj7}, {F} está medio tono por encima de {E} y choca si la mantienes.\n\nLa regla práctica: vigila las notas que están medio tono por encima de una nota del acorde. Sobre {Fmaj7} no hay ninguna, y por eso el lidio suena tan abierto.</string>
     <string name="j09_name">Variantes del blues</string>
@@ -365,4 +365,11 @@
     <string name="k06_hint">Italiana: tres notas. Francesa: añade el grado 2 de la tonalidad. Alemana: añade el grado 3.</string>
     <string name="k06_intro_title">Una nota de diferencia</string>
     <string name="k06_intro_body">En {A} menor, las tres tienen {F}, {A} y {D#}, y se abren hacia {E}.\n\nItaliana (+6it): {F A D#}.\nFrancesa (+6fr): {F A B D#}. {B} es el grado 2 y ya es una nota de {E}.\nAlemana (+6): {F A C D#}. {C} es el grado 3 y suena como {F7}.\n\nEn la francesa hay dos tritonos, y de ahí viene su color.</string>
+    <string name="k07_name">Armonízala tú</string>
+    <string name="k07_goal">Elegir los acordes de una melodía, con más de una solución</string>
+    <string name="k07_hint">Para cada nota, busca los acordes donde es fundamental, tercera o quinta.</string>
+    <string name="k07_intro_title">Aquí decides tú</string>
+    <string name="k07_intro_body">Tendrás una melodía y unos cuantos acordes. Hay más de una respuesta buena, y todas cuentan.\n\nSolo hay tres reglas:\n1. Cada nota tiene que estar dentro de su acorde.\n2. El acorde cambia en cada nota.\n3. Acaba en I, y justo antes hay V o IV.\n\nPor ejemplo, {E C C G} en {C} mayor puede ser {C}, {Am}, {F}, {C}. Escúchalo mientras eliges: el oído también decide.</string>
+    <string name="k07_borrowed_title">Añade color</string>
+    <string name="k07_borrowed_body">Ahora también tienes iv, bVI y bVII, prestados de la tonalidad menor. Tienes que usar al menos uno, y el iv también puede preparar el final.\n\nEn {C} mayor, bajo {D} puedes poner {Bb} en lugar de {G}. La nota es la misma y el color cambia del todo.</string>
 </resources>

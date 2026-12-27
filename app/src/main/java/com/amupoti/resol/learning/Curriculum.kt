@@ -93,6 +93,7 @@ object Curriculum {
         LessonInfo(LessonId.K03, Route.CHROMATIC, R.string.k03_name, R.string.k03_goal),
         LessonInfo(LessonId.K04, Route.CHROMATIC, R.string.k04_name, R.string.k04_goal),
         LessonInfo(LessonId.K05, Route.CHROMATIC, R.string.k05_name, R.string.k05_goal),
+        LessonInfo(LessonId.K07, Route.CHROMATIC, R.string.k07_name, R.string.k07_goal),
     )
 
     private fun symbols(id: LessonId, name: Int, goal: Int) =

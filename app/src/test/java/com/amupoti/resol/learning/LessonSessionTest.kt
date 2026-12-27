@@ -97,4 +97,5 @@ class LessonSessionTest {
 fun rightAnswer(exercise: Exercise): Answer = when (exercise) {
     is ChoiceExercise -> Answer.Choice(exercise.correct)
     is KeysExercise -> Answer.Keys(ChordBuilder.build(exercise.chord).map { it.note.midi }.toSet())
+    is HarmonizeExercise -> Answer.Harmony(Harmonization.solutions(exercise).first())
 }

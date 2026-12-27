@@ -365,4 +365,11 @@
     <string name="k06_hint">Italiana: tres notes. Francesa: hi afegeix el grau 2 de la tonalitat. Alemanya: hi afegeix el grau 3.</string>
     <string name="k06_intro_title">Una nota de diferència</string>
     <string name="k06_intro_body">En {A} menor, totes tres tenen {F}, {A} i {D#}, i s\'obren cap a {E}.\n\nItaliana (+6it): {F A D#}.\nFrancesa (+6fr): {F A B D#}. {B} és el grau 2 i ja és una nota de {E}.\nAlemanya (+6): {F A C D#}. {C} és el grau 3 i sona com {F7}.\n\nA la francesa hi ha dos trítons, i d\'aquí ve el seu color.</string>
+    <string name="k07_name">Harmonitza-la tu</string>
+    <string name="k07_goal">Triar els acords d\'una melodia, amb més d\'una solució</string>
+    <string name="k07_hint">Per a cada nota, busca els acords on fa de fonamental, tercera o quinta.</string>
+    <string name="k07_intro_title">Aquí decideixes tu</string>
+    <string name="k07_intro_body">Tindràs una melodia i uns quants acords. Hi ha més d\'una resposta bona, i totes compten.\n\nNomés hi ha tres regles:\n1. Cada nota ha de ser dins del seu acord.\n2. L\'acord canvia a cada nota.\n3. Acaba a I, i just abans hi ha V o IV.\n\nPer exemple, {E C C G} en {C} major pot ser {C}, {Am}, {F}, {C}. Escolta-ho mentre tries: l\'oïda també decideix.</string>
+    <string name="k07_borrowed_title">Afegeix-hi color</string>
+    <string name="k07_borrowed_body">Ara també tens iv, bVI i bVII, prestats de la tonalitat menor. N\'has de fer servir almenys un, i el iv també pot preparar el final.\n\nEn {C} major, sota {D} pots posar {Bb} en lloc de {G}. La nota és la mateixa i el color canvia del tot.</string>
 </resources>

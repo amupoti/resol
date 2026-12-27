@@ -101,7 +101,7 @@ fun ProgressionView(
 }
 
 @Composable
-private fun ChordChip(
+internal fun ChordChip(
     symbol: String,
     numeral: String?,
     selected: Boolean,

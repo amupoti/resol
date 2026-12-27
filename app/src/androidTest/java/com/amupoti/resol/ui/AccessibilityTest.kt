@@ -39,6 +39,7 @@ import com.amupoti.resol.learning.Activity
 import com.amupoti.resol.learning.ChoiceExercise
 import com.amupoti.resol.learning.Concept
 import com.amupoti.resol.learning.Explanation
+import com.amupoti.resol.learning.HarmonizeExercise
 import com.amupoti.resol.learning.KeysExercise
 import com.amupoti.resol.learning.LearningProgress
 import com.amupoti.resol.learning.LessonId
@@ -98,6 +99,7 @@ class AccessibilityTest {
             at(LessonId.C02) { it is Explanation },
             at(LessonId.C02) { it is ChoiceExercise },
             at(LessonId.J06) { it is Explanation },
+            at(LessonId.K07) { it is HarmonizeExercise }.apply { listOf(0, 3, 1, 1).forEach(::placeChord); check() },
             at(LessonId.K02) { it is ChoiceExercise && it.progression != null },
         )
         var scene by mutableIntStateOf(0)

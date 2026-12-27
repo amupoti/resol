@@ -10,6 +10,7 @@ object AnswerEvaluator {
             Feedback(option == exercise.correct, exercise.options[option].whyWrong)
         }
         is KeysExercise -> keys(exercise, (answer as Answer.Keys).midis)
+        is HarmonizeExercise -> Harmonization.evaluate(exercise, (answer as Answer.Harmony).offers)
     }
 
     /**

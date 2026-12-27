@@ -218,4 +218,16 @@
     <string name="ask_sixth_notes">En %1$s, ¿qué notas tiene la sexta aumentada de tipo «%2$s»?</string>
     <string name="ask_sixth_name">En %1$s, %2$s es una sexta aumentada. ¿De qué tipo?</string>
     <string name="explain_sixth_type">En %1$s, la sexta aumentada de tipo «%2$s» es %3$s.</string>
+    <string name="ask_harmonize">En %1$s, pon un acorde bajo cada nota</string>
+    <string name="ask_harmonize_borrowed">En %1$s, pon un acorde bajo cada nota y usa al menos uno prestado</string>
+    <string name="explain_harmonize">Esta melodía tiene %1$s respuestas buenas. Una es %2$s. Escucha la tuya y prueba a cambiar un acorde otro día.</string>
+    <string name="harmonize_help">Toca una nota y elígele un acorde. Puedes escucharlo siempre que quieras.</string>
+    <string name="harmonize_play">Escúchalo</string>
+    <string name="harmonize_slot">Nota %1$s: %2$s, con el acorde %3$s</string>
+    <string name="harmonize_slot_empty">Nota %1$s: %2$s, sin acorde</string>
+    <string name="harmonize_foreign">%1$s no es una nota de %2$s.</string>
+    <string name="harmonize_repeated">Cambia de acorde en cada nota.</string>
+    <string name="harmonize_ending">Acaba en la tónica, %1$s.</string>
+    <string name="harmonize_cadence">Antes del final, prepáralo con uno de estos: %1$s.</string>
+    <string name="harmonize_borrowed">Falta un acorde prestado: %1$s.</string>
 </resources>

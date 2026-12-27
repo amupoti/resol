@@ -7,6 +7,9 @@ sealed interface Answer {
 
     /** Midi numbers of the pressed keys. */
     data class Keys(val midis: Set<Int>) : Answer
+
+    /** For each note of the melody, the position of its chord among the ones on offer. */
+    data class Harmony(val offers: List<Int>) : Answer
 }
 
 data class Feedback(
@@ -14,6 +17,8 @@ data class Feedback(
     val detail: Label?,
     /** Pressed keys that do not belong to the chord. */
     val extraKeys: Set<Int> = emptySet(),
+    /** Notes of a melody whose chord has to change. */
+    val wrongSlots: Set<Int> = emptySet(),
 )
 
 /** The first answer is kept apart: finishing an activity is not mastering it. */

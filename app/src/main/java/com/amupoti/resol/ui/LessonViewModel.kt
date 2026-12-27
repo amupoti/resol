@@ -7,6 +7,7 @@ import com.amupoti.resol.data.LearningProgressRepository
 import com.amupoti.resol.learning.Answer
 import com.amupoti.resol.learning.Exercise
 import com.amupoti.resol.learning.Feedback
+import com.amupoti.resol.learning.HarmonizeExercise
 import com.amupoti.resol.learning.KeysExercise
 import com.amupoti.resol.learning.LessonId
 import com.amupoti.resol.learning.LessonSession
@@ -22,13 +23,18 @@ data class LessonUiState(
     val session: LessonSession,
     val selectedOption: Int? = null,
     val selectedKeys: Set<Int> = emptySet(),
+    /** The chord chosen for each note of a melody, and the note that gets the next one. */
+    val harmony: Map<Int, Int> = emptyMap(),
+    val slot: Int = 0,
     val feedback: Feedback? = null,
     val hintShown: Boolean = false,
     /** Buttons with note names instead of piano keys; kept for the whole lesson. */
     val notesAsButtons: Boolean = false,
 ) {
     val answer: Answer?
-        get() = when (session.current) {
+        get() = when (val activity = session.current) {
+            is HarmonizeExercise -> activity.melody.indices.mapNotNull(harmony::get)
+                .takeIf { it.size == activity.melody.size }?.let(Answer::Harmony)
             is KeysExercise -> selectedKeys.takeIf { it.isNotEmpty() }?.let(Answer::Keys)
             else -> selectedOption?.let(Answer::Choice)
         }
@@ -101,6 +107,18 @@ class LessonViewModel(
         ui.copy(selectedKeys = if (midi in keys) keys - midi else keys + midi, feedback = null)
     }
 
+    fun selectSlot(slot: Int) = update { it.copy(slot = slot) }
+
+    /** Gives the chord to the selected note and goes on to the next one without any. */
+    fun placeChord(offer: Int) = update { ui ->
+        val exercise = ui.session.current as? HarmonizeExercise ?: return@update ui
+        if (ui.session.currentResult.solved) return@update ui
+        val harmony = ui.harmony + (ui.slot to offer)
+        val slots = exercise.melody.indices
+        val next = slots.map { (ui.slot + it) % slots.count() }.firstOrNull { it !in harmony }
+        ui.copy(harmony = harmony, slot = next ?: ui.slot, feedback = null)
+    }
+
     fun switchKeyboard() = update { it.copy(notesAsButtons = !it.notesAsButtons) }
 
     fun check() = update { ui ->
@@ -116,12 +134,14 @@ class LessonViewModel(
         ui.copy(session = session, feedback = feedback)
     }
 
-    /** Clears what was wrong and keeps the keys that do belong to the chord. */
+    /** Clears what was wrong and keeps the keys and the chords that were right. */
     fun retry() = update { ui ->
         val wrong = ui.feedback?.takeIf { !it.correct } ?: return@update ui
         ui.copy(
             selectedOption = null,
             selectedKeys = ui.selectedKeys - wrong.extraKeys,
+            harmony = ui.harmony - wrong.wrongSlots,
+            slot = wrong.wrongSlots.minOrNull() ?: ui.slot,
             feedback = null,
         )
     }

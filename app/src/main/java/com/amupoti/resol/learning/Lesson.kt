@@ -3,6 +3,8 @@ package com.amupoti.resol.learning
 import androidx.annotation.StringRes
 import com.amupoti.resol.audio.SoundStep
 import com.amupoti.resol.music.Chord
+import com.amupoti.resol.music.Note
+import com.amupoti.resol.music.RomanNumerals
 import com.amupoti.resol.music.TonalContext
 
 /** Stable identifiers: they are stored with the progress, so never rename them. */
@@ -17,7 +19,7 @@ enum class LessonId {
     H01, H02, H03, H04, H05,
     I01, I02, I03, I04,
     J01, J02, J03, J04, J05, J06, J07, J08, J09,
-    K01, K02, K03, K04, K05, K06,
+    K01, K02, K03, K04, K05, K06, K07,
 }
 
 /** What is being mastered, independently of the lesson that practises it. */
@@ -34,7 +36,7 @@ enum class Concept {
     TONICIZATION, PIVOT_CHORDS, DISTANT_KEYS, ENHARMONIC,
     TENSIONS, ALTERED_DOMINANTS, TRITONE_SUBSTITUTION, BACKDOOR, ROOTLESS, BLUES,
     NEAPOLITAN, AUGMENTED_SIXTH, CHROMATIC_MEDIANTS, PEDAL_AND_QUARTAL, HARMONIZATION,
-    ALT_DOMINANTS, CHORD_SCALES, BLUES_VARIANTS, SIXTH_TYPES,
+    ALT_DOMINANTS, CHORD_SCALES, BLUES_VARIANTS, SIXTH_TYPES, FREE_HARMONIZATION,
 }
 
 /**
@@ -139,6 +141,24 @@ data class KeysExercise(
     override val explanation: Label,
     override val key: String,
 ) : Exercise
+
+/** Choose a chord for every note of a melody. Any choice that follows the rules is right. */
+data class HarmonizeExercise(
+    override val id: String,
+    override val concept: Concept,
+    override val prompt: Label,
+    val tonality: TonalContext,
+    val melody: List<Note>,
+    /** Numerals of the chords on offer. */
+    val offers: List<String>,
+    /** Whether at least one chord must come from the parallel minor key. */
+    val needsBorrowed: Boolean,
+    override val hint: Label,
+    override val explanation: Label,
+    override val key: String,
+) : Exercise {
+    val chords: List<Chord> get() = offers.map { RomanNumerals.chord(tonality, it) }
+}
 
 enum class SessionKind {
     LESSON,

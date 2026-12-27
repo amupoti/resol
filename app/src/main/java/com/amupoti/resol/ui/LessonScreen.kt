@@ -55,6 +55,7 @@ import com.amupoti.resol.R
 import com.amupoti.resol.audio.NoteSynthesizer
 import com.amupoti.resol.learning.ChoiceExercise
 import com.amupoti.resol.learning.Explanation
+import com.amupoti.resol.learning.HarmonizeExercise
 import com.amupoti.resol.learning.KeysExercise
 import com.amupoti.resol.learning.Label
 import com.amupoti.resol.learning.Progression
@@ -65,6 +66,7 @@ import com.amupoti.resol.music.ChordBuilder
 import com.amupoti.resol.ui.components.ChordCard
 import com.amupoti.resol.ui.components.CircleOfFifthsExplorer
 import com.amupoti.resol.ui.components.CircleOfFifthsPrompt
+import com.amupoti.resol.ui.components.HarmonizeView
 import com.amupoti.resol.ui.components.KeyMark
 import com.amupoti.resol.ui.components.ListenButtons
 import com.amupoti.resol.ui.components.MarkedKey
@@ -105,6 +107,7 @@ fun LessonScreen(ui: LessonUiState, viewModel: LessonViewModel, onExit: () -> Un
                     is Explanation -> ExplanationContent(activity, viewModel)
                     is ChoiceExercise -> ChoiceContent(activity, ui, viewModel)
                     is KeysExercise -> KeysContent(activity, ui, viewModel)
+                    is HarmonizeExercise -> HarmonizeContent(activity, ui, viewModel)
                     is RealPianoPractice -> RealPianoContent(activity, viewModel)
                     null -> Summary(ui)
                 }
@@ -364,6 +367,24 @@ private fun KeysContent(exercise: KeysExercise, ui: LessonUiState, viewModel: Le
             ),
         )
     }
+}
+
+@Composable
+private fun HarmonizeContent(exercise: HarmonizeExercise, ui: LessonUiState, viewModel: LessonViewModel) {
+    Heading(exercise.prompt.highlighted())
+    val playing by viewModel.playingStep.collectAsStateWithLifecycle()
+    HarmonizeView(
+        exercise = exercise,
+        harmony = ui.harmony,
+        slot = ui.slot,
+        wrong = ui.feedback?.wrongSlots.orEmpty(),
+        solved = ui.session.currentResult.solved,
+        playingStep = playing,
+        onSelect = viewModel::selectSlot,
+        onPlace = viewModel::placeChord,
+        onPlay = viewModel::play,
+        onStop = viewModel::stopSound,
+    )
 }
 
 /** Two octaves from middle C: enough for every chord in any octave. */

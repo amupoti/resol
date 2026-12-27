@@ -276,6 +276,14 @@
 - J07 i J08 van abans del blues i K06 després de K02: l'ordre suggerit és el de `Curriculum`.
 - 119 proves unitàries passen; lint sense errors. Les instrumentades, al final de la tanda.
 
+### Harmonitzar una melodia amb més d'una resposta bona — 2026-12-27, verificada
+
+- K07: es tria un acord per a cada nota i s'escolta mentre es fa. Regles: cada nota és dins
+  del seu acord, l'acord canvia sempre i s'acaba a I després de V, IV o iv.
+- `HarmonizeExercise` és un tipus d'exercici nou; `Harmonization` en té les regles.
+- Una prova compara totes les combinacions possibles amb les solucions calculades.
+- 124 proves unitàries passen; lint sense errors. Les instrumentades, al final de la tanda.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.

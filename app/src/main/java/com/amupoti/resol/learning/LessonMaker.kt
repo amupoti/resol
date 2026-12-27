@@ -6,6 +6,7 @@ import com.amupoti.resol.audio.SoundStep
 import com.amupoti.resol.music.Chord
 import com.amupoti.resol.music.ChordBuilder
 import com.amupoti.resol.music.ChordQuality
+import com.amupoti.resol.music.Note
 import com.amupoti.resol.music.NoteName
 import com.amupoti.resol.music.RomanNumerals
 import com.amupoti.resol.music.TonalContext
@@ -87,6 +88,26 @@ class LessonMaker(
         explanation = ExerciseFactory.explain(chord),
         key = key,
     )
+
+    fun harmony(key: TonalContext, melody: List<Note>, borrowed: Boolean, example: String): HarmonizeExercise {
+        val names = melody.joinToString(" ") { "${it.name}" }
+        val exercise = HarmonizeExercise(
+            id = "a${items.size + 1}",
+            concept = concept,
+            prompt = res(if (borrowed) R.string.ask_harmonize_borrowed else R.string.ask_harmonize, name(key)),
+            tonality = key,
+            melody = melody,
+            offers = Harmonization.offers(borrowed),
+            needsBorrowed = borrowed,
+            hint = hint,
+            explanation = raw(""),
+            key = "harmonize$borrowed:$names:${key.tonic}",
+        )
+        val count = Harmonization.solutions(exercise).size
+        return exercise.copy(
+            explanation = res(R.string.explain_harmonize, raw("$count"), raw(symbols(key, example))),
+        )
+    }
 
     // Questions about patterns
 

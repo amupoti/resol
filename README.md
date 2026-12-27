@@ -7,7 +7,7 @@ intercanvi modal, modulació, jazz i harmonia cromàtica. És per a ús personal
 
 - **Llegir i construir acords** (A01–A10): de major i menor a inversions.
 - **Entendre progressions** (B01–B06): graus, funcions, cadències i V/V.
-- **Harmonia avançada** (C01–K06): 50 lliçons en nou itineraris, ordenades de menys a
+- **Harmonia avançada** (C01–K07): 51 lliçons en nou itineraris, ordenades de menys a
   més difícil. Cap lliçó es bloqueja.
 - **Tres modes**: sense so (pel carrer), amb so (inclou l'oïda) i al piano (afegeix
   pràctica que valores tu mateix).
@@ -58,8 +58,8 @@ només amb un emulador, mai amb el mòbil on practiques.
 
 - El so és sintètic, no és un piano gravat.
 - L'app no escolta el piano real: la pràctica al piano la valores tu.
-- Compondre, improvisar i harmonitzar lliurement no es corregeix: les lliçons només
-  pregunten coses amb una única resposta.
+- A K07 pots harmonitzar una melodia com vulguis i totes les respostes bones compten.
+  Compondre i improvisar lliurement no es corregeix.
 - El progrés no es passa d'un dispositiu a un altre.
 - Les actualitzacions des de l'app estan desactivades fins que hi hagi un repositori
   publicat (`appGithubRepository` a `gradle.properties`).

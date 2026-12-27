@@ -28,7 +28,7 @@
     <string name="changelog">Registre de canvis</string>
     <string name="close">Tanca</string>
     <string name="changelog_item">- %1$s</string>
-    <string name="changelog_v100_initial_release">66 lliçons, dels primers acords a l\'harmonia cromàtica, amb piano, so, repàs i tres idiomes.</string>
+    <string name="changelog_v100_initial_release">67 lliçons, dels primers acords a l\'harmonia cromàtica, amb piano, so, repàs i tres idiomes.</string>
     <string name="key_in_chord">nota de l\'acord</string>
     <string name="key_selected">seleccionada</string>
     <string name="key_extra">sobra</string>

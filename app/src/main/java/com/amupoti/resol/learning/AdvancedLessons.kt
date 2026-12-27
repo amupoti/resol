@@ -39,6 +39,7 @@ object AdvancedLessons {
             when (it) {
                 is ChoiceExercise -> it.copy(id = id)
                 is KeysExercise -> it.copy(id = id)
+                is HarmonizeExercise -> it.copy(id = id)
             }
         }
     }
@@ -729,6 +730,16 @@ object AdvancedLessons {
             explain(R.string.k05_compose_title, R.string.k05_compose_body)
             piano(C, "I IV V I")
             piano(C, "I iv V I")
+        },
+        LessonId.K07 to Script(Concept.FREE_HARMONIZATION, R.string.k07_hint) {
+            explain(R.string.k07_intro_title, R.string.k07_intro_body, show(C, "I vi IV I", showNumerals = true))
+            harmonize(listOf(C))
+            harmonize(EASY)
+            harmonize(MEDIUM, long = true)
+            explain(R.string.k07_borrowed_title, R.string.k07_borrowed_body, show(C, "I bVII IV I", focus = 1, showNumerals = true))
+            harmonize(EASY, borrowed = true)
+            harmonize(BORROWING, borrowed = true)
+            harmonize(BORROWING, long = true, borrowed = true)
         },
     )
 

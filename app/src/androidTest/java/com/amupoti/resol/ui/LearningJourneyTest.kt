@@ -19,6 +19,8 @@ import com.amupoti.resol.data.LearningProgressRepository
 import com.amupoti.resol.learning.ChoiceExercise
 import com.amupoti.resol.learning.Concept
 import com.amupoti.resol.learning.Curriculum
+import com.amupoti.resol.learning.Harmonization
+import com.amupoti.resol.learning.HarmonizeExercise
 import com.amupoti.resol.learning.KeysExercise
 import com.amupoti.resol.learning.LessonId
 import com.amupoti.resol.learning.Modality
@@ -93,6 +95,12 @@ class LearningJourneyTest {
                     }
                     tapPrimary()
                 }
+                is HarmonizeExercise -> {
+                    Harmonization.solutions(activity).last().forEach {
+                        rule.onNodeWithTag("offer_$it").performScrollTo().performClick()
+                    }
+                    tapPrimary()
+                }
                 else -> Unit
             }
             assertTrue("$session", session().canContinue)
@@ -132,7 +140,7 @@ class LearningJourneyTest {
         start("en", PracticeMode.SOUND)
         val route = listOf(
             LessonId.C03, LessonId.D03, LessonId.E03, LessonId.F02, LessonId.G03,
-            LessonId.H05, LessonId.I02, LessonId.J01, LessonId.K04,
+            LessonId.H05, LessonId.I02, LessonId.J01, LessonId.K04, LessonId.J09, LessonId.K07,
         )
         for (id in route) {
             openLesson(id)

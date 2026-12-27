@@ -218,4 +218,16 @@
     <string name="ask_sixth_notes">In %1$s, which notes are in the augmented sixth of the type “%2$s”?</string>
     <string name="ask_sixth_name">In %1$s, %2$s is an augmented sixth. Which type?</string>
     <string name="explain_sixth_type">In %1$s, the augmented sixth of the type “%2$s” is %3$s.</string>
+    <string name="ask_harmonize">In %1$s, put a chord under each note</string>
+    <string name="ask_harmonize_borrowed">In %1$s, put a chord under each note and use at least one borrowed chord</string>
+    <string name="explain_harmonize">This melody has %1$s right answers. One is %2$s. Listen to yours and try changing a chord another day.</string>
+    <string name="harmonize_help">Tap a note and choose its chord. You can listen whenever you want.</string>
+    <string name="harmonize_play">Listen</string>
+    <string name="harmonize_slot">Note %1$s: %2$s, with the chord %3$s</string>
+    <string name="harmonize_slot_empty">Note %1$s: %2$s, no chord yet</string>
+    <string name="harmonize_foreign">%1$s is not a note of %2$s.</string>
+    <string name="harmonize_repeated">Change the chord with every note.</string>
+    <string name="harmonize_ending">End on the tonic, %1$s.</string>
+    <string name="harmonize_cadence">Before the end, prepare it with one of these: %1$s.</string>
+    <string name="harmonize_borrowed">A borrowed chord is missing: %1$s.</string>
 </resources>

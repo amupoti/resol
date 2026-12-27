@@ -365,4 +365,11 @@
     <string name="k06_hint">Italian: three notes. French: adds degree 2 of the key. German: adds degree 3.</string>
     <string name="k06_intro_title">One note apart</string>
     <string name="k06_intro_body">In {A} minor, all three have {F}, {A} and {D#}, and open towards {E}.\n\nItalian (+6it): {F A D#}.\nFrench (+6fr): {F A B D#}. {B} is degree 2 and is already a note of {E}.\nGerman (+6): {F A C D#}. {C} is degree 3 and it sounds like {F7}.\n\nThe French one has two tritones, and that is where its colour comes from.</string>
+    <string name="k07_name">Harmonize it yourself</string>
+    <string name="k07_goal">Choose the chords for a melody, with more than one answer</string>
+    <string name="k07_hint">For each note, look for the chords where it is the root, the third or the fifth.</string>
+    <string name="k07_intro_title">Here you decide</string>
+    <string name="k07_intro_body">You will get a melody and a few chords. There is more than one right answer, and they all count.\n\nThere are only three rules:\n1. Each note must be in its chord.\n2. The chord changes with every note.\n3. End on I, with V or IV just before.\n\nFor example, {E C C G} in {C} major can be {C}, {Am}, {F}, {C}. Listen while you choose: your ear decides too.</string>
+    <string name="k07_borrowed_title">Add some colour</string>
+    <string name="k07_borrowed_body">Now you also have iv, bVI and bVII, borrowed from the minor key. Use at least one of them, and iv can also prepare the ending.\n\nIn {C} major, under {D} you can place {Bb} instead of {G}. The note is the same and the colour changes completely.</string>
 </resources>
