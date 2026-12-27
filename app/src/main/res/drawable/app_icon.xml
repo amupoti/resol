@@ -1,0 +1,41 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Placeholder icon: replace it for each new app. -->
+
+    <!-- Teal rounded background (theme primary) -->
+    <path
+        android:fillColor="#006B5F"
+        android:pathData="
+            M24,4
+            L84,4
+            Q104,4 104,24
+            L104,84
+            Q104,104 84,104
+            L24,104
+            Q4,104 4,84
+            L4,24
+            Q4,4 24,4
+            Z" />
+
+    <!-- Four white tiles -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="
+            M30,26 L44,26 Q50,26 50,32 L50,44 Q50,50 44,50 L32,50 Q26,50 26,44 L26,30 Q26,26 30,26 Z
+            M64,26 L76,26 Q82,26 82,32 L82,44 Q82,50 76,50 L64,50 Q58,50 58,44 L58,32 Q58,26 64,26 Z
+            M32,58 L44,58 Q50,58 50,64 L50,76 Q50,82 44,82 L32,82 Q26,82 26,76 L26,64 Q26,58 32,58 Z" />
+
+    <!-- Fourth tile as a circle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="
+            M70,58
+            A12,12 0 1,1 70,82
+            A12,12 0 1,1 70,58
+            Z" />
+
+</vector>
