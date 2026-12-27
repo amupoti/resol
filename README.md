@@ -82,5 +82,5 @@ with an emulator, never with the phone you practise on.
   and improvisation are not corrected.
 - Checking for updates inside the app only works with the published APK, not with local builds.
 
-More detail: [project map](docs/project-map.md) and, in Catalan, the
+More detail: [project map](docs/project-map.md) and the
 [backlog](docs/backlog.md) with ideas and what is still to be tested.
