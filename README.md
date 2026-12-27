@@ -1,4 +1,4 @@
-# Harmoningo
+# ReSol - Aprèn harmonia
 
 App Android per aprendre a llegir i entendre acords: què vol dir cada símbol
 (maj7, m7b5, sus4, C/E…) i què fa cada acord dins d'una tonalitat, fins a la dominant

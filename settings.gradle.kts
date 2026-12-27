@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Harmoningo"
+rootProject.name = "ReSol"
 include(":app")

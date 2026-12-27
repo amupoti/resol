@@ -261,6 +261,14 @@
 - 118 proves unitàries i 32 instrumentades passen; lint sense errors. Pantalles mirades en
   clar i fosc, amb text al 100 i 200 %. Falta escoltar-ho en un mòbil real.
 
+### Canviar el nom a ReSol - Aprèn harmonia i els packages a com.amupoti.resol — 2026-12-27, verificada
+
+- Demanat per l'usuari. Sota la icona es veu "ReSol"; el nom sencer, a l'inici i als
+  ajustos d'Android. La carpeta del projecte conserva el nom.
+- Per a Android és una app nova: no hereta el progrés de `com.marcel.harmoningo`, que
+  queda instal·lada fins que l'usuari la tregui.
+- 118 proves unitàries i 32 instrumentades passen; lint sense errors.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.

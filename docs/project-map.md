@@ -2,9 +2,10 @@
 
 ## Purpose
 
-Harmoningo is an offline Android app that teaches chord symbols and harmonic
-function with guided lessons, an on-screen piano, ear training and spaced review.
-Personal use, V1. Package and application id: `com.marcel.harmoningo`. It started
+"ReSol - Aprèn harmonia" is an offline Android app that teaches chord symbols and harmonic
+function with guided lessons, an on-screen piano, ear training and spaced review. It was
+called Harmoningo until 2026-12-27; this folder keeps that name. The launcher shows "ReSol".
+Personal use, V1. Package and application id: `com.amupoti.resol`. It started
 from `android-app-template`, whose settings and updater it keeps.
 
 ## Stack
@@ -24,7 +25,7 @@ from `android-app-template`, whose settings and updater it keeps.
 
 ## Main Structure
 
-Paths under `app/src/main/java/com/marcel/harmoningo/`.
+Paths under `app/src/main/java/com/amupoti/resol/`.
 
 - `music/`: pure theory, no Android. `Note`, `Chord` (`ChordQuality` is the list of
   supported chords), `ChordBuilder`, `TonalContext` (scale, numerals, functions, V7/V),
@@ -46,7 +47,7 @@ Paths under `app/src/main/java/com/marcel/harmoningo/`.
 - `ui/`: `Theme` (colours and what each one means), home, `LessonScreen` (the activity) and
   `LessonDock` (hint, correction and main button), view models, language. `ui/components/`
   has the piano, `LessonKey` (a lesson as a key of the path), note buttons, progressions and the circle of fifths.
-- `MainActivity.kt`: navigation between home, settings and lesson. `HarmoningoApplication.kt`: the single player
+- `MainActivity.kt`: navigation between home, settings and lesson. `ReSolApplication.kt`: the single player
   and the single progress repository.
 - `SettingsScreen.kt`, `AppUpdateChecker.kt`,
   `ApkUpdateInstaller.kt`: from the template. The updater is hidden while

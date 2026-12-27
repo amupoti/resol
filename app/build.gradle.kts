@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.marcel.harmoningo"
+    namespace = "com.amupoti.resol"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.marcel.harmoningo"
+        applicationId = "com.amupoti.resol"
         minSdk = 26
         targetSdk = 36
         versionCode = System.getenv("RELEASE_VERSION_CODE")?.toIntOrNull() ?: 1

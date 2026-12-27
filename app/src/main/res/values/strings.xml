@@ -1,5 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ca">
-    <string name="app_name" translatable="false">Harmoningo</string>
+    <string name="app_name" translatable="false">ReSol - Aprèn harmonia</string>
+    <string name="app_short_name" translatable="false">ReSol</string>
+    <string name="app_tagline" translatable="false">Aprèn harmonia</string>
     <string name="language_ca" translatable="false">Català</string>
     <string name="language_es" translatable="false">Español</string>
     <string name="language_en" translatable="false">English</string>

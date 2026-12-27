@@ -1,4 +1,4 @@
-# Harmoningo advanced harmony curriculum
+# ReSol advanced harmony curriculum
 
 This is a proposal for a future implementation agent. Only routes A and B exist today. C–K are working labels for teaching stages. The number of routes, lesson IDs and final lesson count remain open.
 
@@ -6,7 +6,7 @@ Read [the project map](project-map.md) first. Check the current curriculum and [
 
 ## Starting point
 
-Harmoningo teaches chord symbols and harmonic function offline through guided lessons, ear training, an on-screen piano and spaced review.
+ReSol teaches chord symbols and harmonic function offline through guided lessons, ear training, an on-screen piano and spaced review.
 
 - **Route A (A01–A10)** covers major and minor chords, sevenths, diminished and augmented chords, suspended chords, add9, slash chords and inversions.
 - **Route B (B01–B06)** covers tonic, roots and scale degrees, diatonic chords, harmonic functions, V–I and ii–V–I, V/V and contextual review.
@@ -149,7 +149,7 @@ Explore the Neapolitan sixth, augmented sixth chords, chromatic mediants, quarta
 
 ### Repository checklist
 
-- Inspect the Kotlin packages under `app/src/main/java/com/marcel/harmoningo/`. Start with `music/` for theory and `learning/` for `Curriculum`, `Lessons`, `HarmonyLessons` and `HarmonyExercises`.
+- Inspect the Kotlin packages under `app/src/main/java/com/amupoti/resol/`. Start with `music/` for theory and `learning/` for `Curriculum`, `Lessons`, `HarmonyLessons` and `HarmonyExercises`.
 - Treat the sequence as a recommendation. Keep lessons unlocked. Preserve stored `LessonId` and `Concept` names. Bump `CONTENT_VERSION` when changing existing activities.
 - Keep generated questions deterministic for a given seed. Add review questions for new concepts and track theory and ear mastery separately.
 - Support silent, sound and piano practice where appropriate. Provide a visual equivalent for tasks that otherwise depend on audio.
