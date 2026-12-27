@@ -28,6 +28,29 @@ an estimate from reading the code.
   can move up; if not, it is not worth doing. Listening through the microphone is a
   possible alternative, but recognising chords that way is harder and can lag.
 
+## Reasons to come back
+
+In order of priority; the first two go well together. They reward practising and learning,
+not time spent in the app.
+
+- [ ] **1. Weekly goal and weekly streak** (medium). Choose how many days a week to practise,
+  for example 3. Home shows the days done and the weeks in a row, and a weak week uses up a
+  joker instead of breaking the streak. The app does not store practice days yet, so the
+  count can only start when this is added.
+- [ ] **2. Levels per concept** (small). Show each concept going from new to learned to
+  consolidated, and what went up at the end of a lesson. The app already calculates these
+  levels but does not show them.
+- [ ] **3. Musical milestones** (small). Things you can now do, such as "You can read all the
+  sevenths" or "You have analysed 10 songs", instead of generic badges.
+- [ ] **4. Smart reminder** (medium). Off by default. At most one a day, at a time you choose,
+  only when a review is due and you have not practised that day. It says what is due ("Today:
+  m7b5, 4 questions") and goes quiet after three ignored ones, until the app is opened again.
+  The old fixed reminders were removed on purpose: do not bring those back.
+- [ ] **5. Home screen widget** (medium). The days of the week and the next review, without
+  notifications. It can do a similar job to the reminder.
+
+Not planned: points, lives and leaderboards.
+
 ## Other ideas
 
 - [ ] Recorded piano sound, if the synthetic one is not convincing.
