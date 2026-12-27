@@ -36,9 +36,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.marcel.harmoningo.model.AppLanguage
+import com.marcel.harmoningo.model.NoteNaming
 import com.marcel.harmoningo.model.ReminderSettings
 import com.marcel.harmoningo.model.ThemePreference
 import java.time.LocalTime
@@ -51,6 +53,8 @@ fun SettingsScreen(
     themePreference: ThemePreference,
     language: AppLanguage,
     onLanguageChange: (AppLanguage) -> Unit,
+    noteNaming: NoteNaming,
+    onNoteNamingChange: (NoteNaming) -> Unit,
     onEnabledChange: (Boolean) -> Unit,
     onTimeChange: (Int, LocalTime) -> Unit,
     onThemePreferenceChange: (ThemePreference) -> Unit,
@@ -134,6 +138,7 @@ fun SettingsScreen(
                 }
             }
         }
+        item { NoteNamingCard(noteNaming, onNoteNamingChange) }
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -404,6 +409,42 @@ fun SettingsScreen(
 
     if (showingChangelog) {
         ChangelogDialog(onDismiss = { showingChangelog = false })
+    }
+}
+
+@Composable
+private fun NoteNamingCard(selected: NoteNaming, onChange: (NoteNaming) -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+    ) {
+        Column(modifier = Modifier.padding(18.dp)) {
+            Text(
+                text = stringResource(R.string.note_naming),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = selected.fill(stringResource(R.string.note_naming_example)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            Spacer(Modifier.height(12.dp))
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                NoteNaming.entries.forEachIndexed { index, option ->
+                    SegmentedButton(
+                        selected = selected == option,
+                        onClick = { onChange(option) },
+                        shape = SegmentedButtonDefaults.itemShape(index, NoteNaming.entries.size),
+                        label = { Text(option.write("C, D, E")) },
+                        icon = {},
+                        modifier = Modifier.testTag("naming_$option"),
+                    )
+                }
+            }
+        }
     }
 }
 

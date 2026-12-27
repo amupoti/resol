@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.times
 import com.marcel.harmoningo.R
+import com.marcel.harmoningo.ui.musicText
 
 enum class KeyMark { TONE, SELECTED, EXTRA, MISSING }
 
@@ -98,7 +99,7 @@ private fun Key(
     black: Boolean,
     onToggle: ((Int) -> Unit)?,
 ) {
-    val name = marked?.name ?: PianoLayout.neutralName(midi)
+    val name = musicText(marked?.name ?: PianoLayout.neutralName(midi))
     val state = when (marked?.mark) {
         KeyMark.TONE -> stringResource(R.string.key_in_chord)
         KeyMark.SELECTED -> stringResource(R.string.key_selected)
@@ -152,9 +153,14 @@ private fun Mark(marked: MarkedKey, size: Dp) {
         else -> ""
     }
     // Neutral names such as A#/Bb do not fit in one line of a key.
-    val label = marked.name.replace("/", "\n")
+    val label = musicText(marked.name).replace("/", "\n")
     val fontSize = with(LocalDensity.current) {
-        (size * (if ((prefix + label).lines().maxOf { it.length } > 2) 0.32f else 0.42f)).toSp()
+                val factor = when ((prefix + label).lines().maxOf { it.length }) {
+            0, 1, 2 -> 0.42f
+            3 -> 0.34f
+            else -> 0.26f
+        }
+        (size * factor).toSp()
     }
     Box(
         Modifier

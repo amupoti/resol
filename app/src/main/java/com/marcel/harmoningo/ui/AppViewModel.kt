@@ -5,6 +5,7 @@ import com.marcel.harmoningo.ReminderScheduler
 import com.marcel.harmoningo.data.SettingsRepository
 import com.marcel.harmoningo.learning.PracticeMode
 import com.marcel.harmoningo.model.AppLanguage
+import com.marcel.harmoningo.model.NoteNaming
 import com.marcel.harmoningo.model.ReminderSettings
 import com.marcel.harmoningo.model.ThemePreference
 import java.time.LocalTime
@@ -14,6 +15,7 @@ data class AppUiState(
     val themePreference: ThemePreference = ThemePreference.SYSTEM,
     val language: AppLanguage = AppLanguage.CATALAN,
     val practiceMode: PracticeMode = PracticeMode.SOUND,
+    val noteNaming: NoteNaming = NoteNaming.LETTERS,
 )
 
 class AppViewModel(
@@ -26,6 +28,7 @@ class AppViewModel(
             themePreference = repository.themePreference(),
             language = repository.language(),
             practiceMode = repository.practiceMode(),
+            noteNaming = repository.noteNaming(),
         ),
     )
     val uiState: kotlinx.coroutines.flow.StateFlow<AppUiState> = _uiState
@@ -57,6 +60,11 @@ class AppViewModel(
     fun setPracticeMode(mode: PracticeMode) {
         repository.savePracticeMode(mode)
         _uiState.value = _uiState.value.copy(practiceMode = mode)
+    }
+
+    fun setNoteNaming(naming: NoteNaming) {
+        repository.saveNoteNaming(naming)
+        _uiState.value = _uiState.value.copy(noteNaming = naming)
     }
 
     fun setLanguage(language: AppLanguage) {

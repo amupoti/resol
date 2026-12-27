@@ -143,4 +143,6 @@
     <string name="keys_as_piano">Volver al piano</string>
     <string name="keys_help_buttons">Puedes elegir cada nota en cualquier octava.</string>
     <string name="keys_help_bass_buttons">Aquí importa cuál es la nota más grave.</string>
+    <string name="note_naming">Nombre de las notas</string>
+    <string name="note_naming_example">Así se verán las notas y los acordes: {G}, {Bb}, {Am}, {C7}.</string>
 </resources>

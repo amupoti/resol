@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -45,6 +46,7 @@ import com.marcel.harmoningo.learning.LessonSession
 import com.marcel.harmoningo.learning.Modality
 import com.marcel.harmoningo.learning.Outcome
 import com.marcel.harmoningo.learning.PracticeMode
+import com.marcel.harmoningo.model.NoteNaming
 import com.marcel.harmoningo.model.ThemePreference
 import com.marcel.harmoningo.music.ChordBuilder
 import java.io.File
@@ -65,7 +67,12 @@ class AccessibilityTest {
         return LessonViewModel(SilentPlayer(), repository).apply { open(id) }
     }
 
-    private fun check(language: String, dark: Boolean, fontScale: Float) {
+    private fun check(
+        language: String,
+        dark: Boolean,
+        fontScale: Float,
+        naming: NoteNaming = NoteNaming.LETTERS,
+    ) {
         val home = temporaryRepository(
             LearningProgress().recordAnswer(
                 Concept.TRIADS, Modality.THEORY, Outcome.WRONG, LocalDate.now().minusDays(1),
@@ -96,6 +103,7 @@ class AccessibilityTest {
                     DeviceConfigurationOverride.DarkMode(dark) then
                     DeviceConfigurationOverride.Locales(LocaleList(language)),
             ) {
+                CompositionLocalProvider(LocalNoteNaming provides naming) {
                 AppTheme(ThemePreference.SYSTEM) {
                     Surface(
                         Modifier.fillMaxSize().testTag("screen"),
@@ -111,6 +119,7 @@ class AccessibilityTest {
                             }
                         }
                     }
+                }
                 }
             }
         }
@@ -159,7 +168,7 @@ class AccessibilityTest {
     fun spanishInDarkModeWithLargeText() = check("es", dark = true, fontScale = 1.5f)
 
     @Test
-    fun englishInDarkMode() = check("en", dark = true, fontScale = 1f)
+    fun englishInDarkMode() = check("en", dark = true, fontScale = 1f, NoteNaming.SOLFEGE)
 
     @Test
     fun aChordCanBeAnsweredWithButtonsOnly() {

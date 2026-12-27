@@ -15,7 +15,10 @@ enum class Concept {
     FUNCTIONS, CADENCES, SECONDARY_DOMINANT,
 }
 
-/** Text that the screen translates; symbols and note names stay raw. */
+/**
+ * Text that the screen translates. Raw is only for symbols, note names, numerals and
+ * formulas: always in letters here, and written on screen with the chosen naming.
+ */
 sealed interface Label {
     data class Raw(val text: String) : Label
     data class Res(@param:StringRes val id: Int, val args: List<Label> = emptyList()) : Label

@@ -3,6 +3,7 @@ package com.marcel.harmoningo.data
 import android.content.Context
 import com.marcel.harmoningo.learning.PracticeMode
 import com.marcel.harmoningo.model.AppLanguage
+import com.marcel.harmoningo.model.NoteNaming
 import com.marcel.harmoningo.model.ReminderSettings
 import com.marcel.harmoningo.model.ThemePreference
 import java.time.LocalTime
@@ -46,6 +47,13 @@ class SettingsRepository(context: Context) {
         preferences.edit().putString(PRACTICE_MODE_KEY, mode.name).apply()
     }
 
+    fun noteNaming(): NoteNaming =
+        NoteNaming.fromStoredValue(preferences.getString(NOTE_NAMING_KEY, null))
+
+    fun saveNoteNaming(naming: NoteNaming) {
+        preferences.edit().putString(NOTE_NAMING_KEY, naming.name).apply()
+    }
+
     private fun storedTime(key: String, default: LocalTime): LocalTime =
         preferences.getString(key, null)
             ?.let { value -> runCatching { LocalTime.parse(value) }.getOrNull() }
@@ -56,6 +64,7 @@ class SettingsRepository(context: Context) {
         const val FIRST_REMINDER_TIME_KEY = "first_reminder_time"
         const val SECOND_REMINDER_TIME_KEY = "second_reminder_time"
         const val PRACTICE_MODE_KEY = "practice_mode"
+        const val NOTE_NAMING_KEY = "note_naming"
         const val LANGUAGE_KEY = "language"
         const val THEME_PREFERENCE_KEY = "theme_preference"
     }

@@ -33,6 +33,7 @@ import com.marcel.harmoningo.audio.ProgressionTimeline
 import com.marcel.harmoningo.audio.SoundStep
 import com.marcel.harmoningo.learning.Progression
 import com.marcel.harmoningo.music.Voicing
+import com.marcel.harmoningo.ui.musicText
 
 /**
  * Chords of a key in order. The keyboard shows the chord that is sounding or, in
@@ -55,7 +56,7 @@ fun ProgressionView(
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            stringResource(R.string.progression_key, progression.key.tonic.toString()),
+            stringResource(R.string.progression_key, musicText(progression.key.tonic.toString())),
             style = MaterialTheme.typography.titleMedium,
         )
         FlowRow(
@@ -66,7 +67,7 @@ fun ProgressionView(
                 val numeral = progression.key.roman(chord)
                     .takeIf { solved || progression.showNumerals }
                 ChordChip(
-                    symbol = chord.symbol,
+                    symbol = musicText(chord.symbol),
                     numeral = numeral,
                     selected = index == shown,
                     modifier = Modifier.testTag("chord_$index"),
@@ -84,8 +85,8 @@ fun ProgressionView(
         Text(
             stringResource(
                 R.string.progression_notes,
-                visible[shown].symbol,
-                bassFirst.joinToString(" ") { it.name.toString() },
+                musicText(visible[shown].symbol),
+                musicText(bassFirst.joinToString(" ") { it.name.toString() }),
             ),
             style = MaterialTheme.typography.bodyLarge,
         )

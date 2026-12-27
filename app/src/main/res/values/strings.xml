@@ -147,4 +147,6 @@
     <string name="keys_as_piano">Torna al piano</string>
     <string name="keys_help_buttons">Pots triar cada nota a qualsevol octava.</string>
     <string name="keys_help_bass_buttons">Aquí compta quina és la nota més greu.</string>
+    <string name="note_naming">Nom de les notes</string>
+    <string name="note_naming_example">Així es veuran les notes i els acords: {G}, {Bb}, {Am}, {C7}.</string>
 </resources>

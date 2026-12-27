@@ -69,9 +69,10 @@ import com.marcel.harmoningo.ui.components.toneMarks
 
 @Composable
 fun Label.resolve(): String = when (this) {
-    is Label.Raw -> text
+    is Label.Raw -> musicText(text)
     is Label.Joined -> parts.map { it.resolve() }.joinToString(separator)
-    is Label.Res -> stringResource(id, *args.map { it.resolve() }.toTypedArray())
+    is Label.Res -> LocalNoteNaming.current
+        .fill(stringResource(id, *args.map { it.resolve() }.toTypedArray()))
 }
 
 @Composable
@@ -232,7 +233,7 @@ private fun LessonProgression(
 private fun RealPianoContent(activity: RealPianoPractice, viewModel: LessonViewModel) {
     Heading(stringResource(R.string.real_piano_title))
     Text(
-        stringResource(R.string.real_piano_body, activity.chords.joinToString(", ") { it.symbol }),
+        stringResource(R.string.real_piano_body, musicText(activity.chords.joinToString(", ") { it.symbol })),
         style = MaterialTheme.typography.bodyLarge,
     )
     OutlinedButton(

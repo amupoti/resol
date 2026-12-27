@@ -216,6 +216,13 @@
 - Actualitzar amb `adb install -r` conserva el fitxer de progrés, idèntic byte a byte.
 - Sense push ni publicació; `android-app-template` sense canvis.
 
+### Notes en lletres o en síl·labes — 2026-12-27, verificada
+
+- Demanat després de T22. Ajustos permet triar entre C, D, E i Do, Re, Mi; per defecte, lletres.
+- El codi i el progrés desat continuen en lletres: `NoteNaming` només canvia el text en pantalla.
+- 96 proves unitàries i 27 instrumentades passen; lint sense errors. Captura en anglès,
+  fosca i amb Do-Re-Mi revisada.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.

@@ -10,7 +10,8 @@ de la dominant (V/V). És per a ús personal i funciona sense connexió.
 - **Tres modes**: sense so (pel carrer), amb so (inclou l'oïda) i al piano (afegeix
   pràctica que valores tu mateix).
 - **Repàs**: els conceptes tornen al cap d'1, 3 i 7 dies; els errors, l'endemà.
-- **Català, castellà i anglès**, amb selector a Ajustos. Les notes sempre són A–G.
+- **Català, castellà i anglès**, amb selector a Ajustos.
+- **Notes en lletres o en síl·labes**: C, D, E o Do, Re, Mi, també a Ajustos.
 
 Tot el progrés es desa al dispositiu. No hi ha comptes ni servidor.
 

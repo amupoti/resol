@@ -143,8 +143,8 @@ private fun Recommended(info: LessonInfo, resuming: Boolean, onOpen: () -> Unit)
     ) {
         Column(Modifier.padding(20.dp)) {
             Text(stringResource(R.string.next_lesson), style = MaterialTheme.typography.labelLarge)
-            Text(stringResource(info.name), style = MaterialTheme.typography.headlineSmall)
-            Text(stringResource(info.goal), style = MaterialTheme.typography.bodyLarge)
+            Text(musicResource(info.name), style = MaterialTheme.typography.headlineSmall)
+            Text(musicResource(info.goal), style = MaterialTheme.typography.bodyLarge)
             Spacer(Modifier.height(12.dp))
             Button(onClick = onOpen, modifier = Modifier.testTag("recommended")) {
                 Text(stringResource(if (resuming) R.string.lesson_resume else R.string.lesson_start))
@@ -199,7 +199,7 @@ private fun LessonCard(
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    stringResource(info.name),
+                    musicResource(info.name),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                 )
@@ -215,10 +215,10 @@ private fun LessonCard(
             }
             Text(
                 if (locked) {
-                    val names = missing.map { stringResource(Curriculum.info(it).name) }
+                    val names = missing.map { musicResource(Curriculum.info(it).name) }
                     stringResource(R.string.lesson_requires, names.joinToString(", "))
                 } else {
-                    stringResource(info.goal)
+                    musicResource(info.goal)
                 },
                 style = MaterialTheme.typography.bodyMedium,
             )

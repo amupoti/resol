@@ -33,6 +33,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,6 +54,7 @@ import com.marcel.harmoningo.data.LearningProgressRepository
 import com.marcel.harmoningo.data.SettingsRepository
 import com.marcel.harmoningo.learning.PracticeMode
 import com.marcel.harmoningo.model.AppLanguage
+import com.marcel.harmoningo.model.NoteNaming
 import com.marcel.harmoningo.model.ThemePreference
 import com.marcel.harmoningo.ui.AppLanguageController
 import com.marcel.harmoningo.ui.AppUiState
@@ -61,6 +63,7 @@ import com.marcel.harmoningo.ui.AppViewModelFactory
 import com.marcel.harmoningo.ui.LearningHomeScreen
 import com.marcel.harmoningo.ui.LessonScreen
 import com.marcel.harmoningo.ui.LessonViewModel
+import com.marcel.harmoningo.ui.LocalNoteNaming
 import java.time.LocalTime
 
 class MainActivity : ComponentActivity() {
@@ -100,36 +103,39 @@ class MainActivity : ComponentActivity() {
                         viewModel.setRemindersEnabled(true)
                     }
                 }
-                HarmoningoApp(
-                    state = state,
-                    onLanguageChange = { language ->
-                        if (language != state.language) {
-                            viewModel.setLanguage(language)
-                            recreate()
-                        }
-                    },
-                    onPracticeModeChange = viewModel::setPracticeMode,
-                    lessonViewModel = lessonViewModel,
-                    progress = progressRepository,
-                    onRemindersEnabledChange = { enabled ->
-                        if (
-                            !enabled ||
-                            android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU ||
-                            ContextCompat.checkSelfPermission(
-                                this,
-                                Manifest.permission.POST_NOTIFICATIONS,
-                            ) == PackageManager.PERMISSION_GRANTED
-                        ) {
-                            viewModel.setRemindersEnabled(enabled)
-                        } else {
-                            notificationPermissionLauncher.launch(
-                                Manifest.permission.POST_NOTIFICATIONS,
-                            )
-                        }
-                    },
-                    onReminderTimeChange = viewModel::setReminderTime,
-                    onThemePreferenceChange = viewModel::setThemePreference,
-                )
+                CompositionLocalProvider(LocalNoteNaming provides state.noteNaming) {
+                    HarmoningoApp(
+                        state = state,
+                        onNoteNamingChange = viewModel::setNoteNaming,
+                        onLanguageChange = { language ->
+                            if (language != state.language) {
+                                viewModel.setLanguage(language)
+                                recreate()
+                            }
+                        },
+                        onPracticeModeChange = viewModel::setPracticeMode,
+                        lessonViewModel = lessonViewModel,
+                        progress = progressRepository,
+                        onRemindersEnabledChange = { enabled ->
+                            if (
+                                !enabled ||
+                                android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU ||
+                                ContextCompat.checkSelfPermission(
+                                    this,
+                                    Manifest.permission.POST_NOTIFICATIONS,
+                                ) == PackageManager.PERMISSION_GRANTED
+                            ) {
+                                viewModel.setRemindersEnabled(enabled)
+                            } else {
+                                notificationPermissionLauncher.launch(
+                                    Manifest.permission.POST_NOTIFICATIONS,
+                                )
+                            }
+                        },
+                        onReminderTimeChange = viewModel::setReminderTime,
+                        onThemePreferenceChange = viewModel::setThemePreference,
+                    )
+                }
             }
         }
     }
@@ -224,6 +230,7 @@ private enum class Tab { LEARN, SETTINGS }
 @Composable
 private fun HarmoningoApp(
     state: AppUiState,
+    onNoteNamingChange: (NoteNaming) -> Unit,
     onLanguageChange: (AppLanguage) -> Unit,
     onPracticeModeChange: (PracticeMode) -> Unit,
     lessonViewModel: LessonViewModel,
@@ -278,6 +285,8 @@ private fun HarmoningoApp(
                     themePreference = state.themePreference,
                     language = state.language,
                     onLanguageChange = onLanguageChange,
+                    noteNaming = state.noteNaming,
+                    onNoteNamingChange = onNoteNamingChange,
                     onEnabledChange = onRemindersEnabledChange,
                     onTimeChange = onReminderTimeChange,
                     onThemePreferenceChange = onThemePreferenceChange,

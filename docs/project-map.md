@@ -54,6 +54,8 @@ route B questions. A test checks that the three languages have the same keys.
 
 ## Notes For Future Changes
 
+- Code and stored data always use note letters. `NoteNaming` writes them as Do, Re, Mi on
+  screen: use `musicText` for symbols, and `{C7}` in texts read with `musicResource`.
 - `LessonId` and `Concept` names are stored with the progress: never rename them.
 - Changing the activities of a lesson: raise `CONTENT_VERSION` in its lessons file.
 - New fields in `LearningProgress` need a default value.

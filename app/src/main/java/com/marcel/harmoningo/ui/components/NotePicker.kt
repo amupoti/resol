@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.marcel.harmoningo.R
+import com.marcel.harmoningo.ui.musicText
 
 /** The same answer as the keyboard, with large buttons and without scrolling sideways. */
 @Composable
@@ -32,7 +33,7 @@ fun NotePicker(range: IntRange, marks: Map<Int, MarkedKey>, onToggle: (Int) -> U
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 midis.forEach { midi ->
                     val marked = marks[midi]
-                    val name = marked?.name ?: PianoLayout.neutralName(midi)
+                    val name = musicText(marked?.name ?: PianoLayout.neutralName(midi))
                     val description = stringResource(R.string.key_description, name, octave)
                     val prefix = if (marked?.mark == KeyMark.EXTRA) "✕ " else ""
                     FilterChip(

@@ -14,6 +14,7 @@ import com.marcel.harmoningo.HarmoningoApplication
 import com.marcel.harmoningo.MainActivity
 import com.marcel.harmoningo.learning.LearningProgress
 import com.marcel.harmoningo.model.AppLanguage
+import com.marcel.harmoningo.model.NoteNaming
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -55,6 +56,22 @@ class LearningProgressPersistenceTest {
             }
         } finally {
             settings.saveLanguage(AppLanguage.CATALAN)
+        }
+    }
+
+    @Test
+    fun theNoteNamesChangeAtOnce() {
+        val settings = SettingsRepository(app)
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use {
+                rule.onNodeWithText("Ajustos").performClick()
+                rule.onNodeWithTag("naming_SOLFEGE").performScrollTo().performClick()
+                rule.onNodeWithText("Aprendre").performClick()
+                rule.onNodeWithText("Do7 i Domaj7").assertExists()
+                assertEquals(NoteNaming.SOLFEGE, settings.noteNaming())
+            }
+        } finally {
+            settings.saveNoteNaming(NoteNaming.LETTERS)
         }
     }
 

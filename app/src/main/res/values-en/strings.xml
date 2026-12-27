@@ -143,4 +143,6 @@
     <string name="keys_as_piano">Back to the piano</string>
     <string name="keys_help_buttons">You can choose each note in any octave.</string>
     <string name="keys_help_bass_buttons">Here the lowest note matters.</string>
+    <string name="note_naming">Note names</string>
+    <string name="note_naming_example">Notes and chords will look like this: {G}, {Bb}, {Am}, {C7}.</string>
 </resources>

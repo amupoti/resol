@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.marcel.harmoningo.music.Chord
 import com.marcel.harmoningo.music.ChordBuilder
 import com.marcel.harmoningo.music.ChordTone
+import com.marcel.harmoningo.ui.musicText
 
 fun toneMarks(tones: List<ChordTone>): Map<Int, MarkedKey> =
     tones.associate { it.note.midi to MarkedKey(KeyMark.TONE, it.note.name.toString()) }
@@ -37,7 +38,7 @@ fun ChordCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(chord.symbol, style = MaterialTheme.typography.headlineMedium)
+            Text(musicText(chord.symbol), style = MaterialTheme.typography.headlineMedium)
             PianoKeyboard(PianoLayout.rangeFor(tones.map { it.note.midi }), toneMarks(tones))
             ToneRow(tones)
             actions()
@@ -50,7 +51,7 @@ fun ToneRow(tones: List<ChordTone>, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
         tones.forEach { tone ->
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(tone.note.name.toString(), style = MaterialTheme.typography.titleMedium)
+                Text(musicText(tone.note.name.toString()), style = MaterialTheme.typography.titleMedium)
                 Text(
                     tone.interval.label,
                     style = MaterialTheme.typography.bodyMedium,
