@@ -74,5 +74,5 @@ route B questions. A test checks that the three languages have the same keys.
 - Source of the advanced lessons: `docs/advanced-harmony-curriculum.md`. What it asks for and
   the app does not do is in `docs/backlog.md`.
 - Changing the signing key loses the progress on the phone: warn Marcel first.
-- Tasks done and evidence: `tasks/`. Ideas and what is still to be tested: `docs/backlog.md`.
-  The V1 plan was deleted once finished; it is in the git history (`tasks/plan.md`).
+- Ideas and what is still to be tested: `docs/backlog.md`. The plan, tasks and evidence of V1
+  were deleted once finished; they are in the git history (`tasks/`).
