@@ -292,6 +292,12 @@
 - 126 proves unitàries i 34 instrumentades passen (inclouen les dues tasques anteriors);
   lint sense errors.
 
+### Preparar la publicació a GitHub — 2026-12-27, verificada
+
+- Clau de signatura pròpia, fora del repositori. L'APK de release compila i la signatura
+  es verifica en local. El README explica com es publica una versió.
+- Historial i fitxers revisats: cap secret. Fora les rutes locals dels documents.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.

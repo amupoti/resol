@@ -40,6 +40,15 @@ L'opció `-r` conserva el progrés. Va signat amb la clau debug d'aquest Mac
 (`~/.android/debug.keystore`). Un APK compilat en un altre ordinador, o amb una altra
 clau, obliga a desinstal·lar l'app, i això n'esborra el progrés.
 
+## Publicar una versió
+
+En pujar una etiqueta `vX.Y.Z`, `.github/workflows/release-apk.yml` passa les proves,
+compila l'APK signat i el publica a GitHub Releases. Llegeix la clau i les contrasenyes
+dels secrets `RELEASE_*` del repositori; no són mai al codi.
+
+Totes les versions han d'anar signades amb la mateixa clau. L'APK publicat no es pot
+instal·lar sobre un de prova: exporta el progrés, desinstal·la l'app i torna'l a importar.
+
 ## Proves
 
 Per cridar `gradlew` directament, `JAVA_HOME` ha d'apuntar a un JDK 17 o 21.
