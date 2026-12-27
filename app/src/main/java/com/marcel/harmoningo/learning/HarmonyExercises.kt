@@ -447,11 +447,12 @@ class HarmonyExercises(private val random: Random) {
     companion object {
         val KEYS = listOf("C", "G", "D", "A", "F", "Bb", "Eb").map { TonalContext(NoteName.parse(it)) }
 
-        fun name(key: TonalContext): Label = res(R.string.key_major, raw("${key.tonic}"))
+        fun name(key: TonalContext): Label =
+            res(if (key.minor) R.string.key_minor else R.string.key_major, raw("${key.tonic}"))
 
         private fun roman(key: TonalContext, chord: Chord): Label = raw(checkNotNull(key.roman(chord)))
 
-        private fun scale(key: TonalContext): Label =
+        fun scale(key: TonalContext): Label =
             res(R.string.hint_scale, name(key), raw(key.scale.joinToString(" ")))
 
         /** Patterns whose numerals and chords are all different from each other. */

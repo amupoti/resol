@@ -95,6 +95,10 @@ class AccessibilityTest {
         val lessons = listOf(
             at(LessonId.B02) { it is Explanation }, wrong, keys, buttons,
             at(LessonId.A02) { it is ChoiceExercise && it.sound != null },
+            at(LessonId.C02) { it is Explanation },
+            at(LessonId.C02) { it is ChoiceExercise },
+            at(LessonId.J06) { it is Explanation },
+            at(LessonId.K02) { it is ChoiceExercise && it.progression != null },
         )
         var scene by mutableIntStateOf(0)
         rule.setContent {

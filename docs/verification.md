@@ -6,8 +6,8 @@
 
 | Comprovació | Resultat |
 | --- | --- |
-| Tests unitaris (`./gradlew test`) | 95 passats |
-| Tests d'instrumentació | 29 passats (els 26 d'abans del redisseny, també sense xarxa) |
+| Tests unitaris (`./gradlew test`) | 118 passats |
+| Tests d'instrumentació | 32 passats (els 26 primers, també sense xarxa) |
 | Lint | 0 errors, 18 avisos (sobretot versions noves disponibles) |
 
 Dispositiu: emulador API 37, 360 dp d'ample.
@@ -15,6 +15,7 @@ Dispositiu: emulador API 37, 360 dp d'ample.
 Què cobreixen els d'instrumentació:
 
 - Recorregut A01–A06 i B01–B05 tocant la pantalla, sense so, amb un error a V/V.
+- Una lliçó de cada itinerari avançat, amb so, i el cercle de quintes interactiu.
 - Lliçó, error corregit i repàs de l'endemà en català, castellà i anglès.
 - Rotació, canvi d'idioma amb una lliçó a mitges, fitxer malmès i escriptura a mitges.
 - So: s'atura en sortir de l'app i quan una altra app demana l'àudio.
@@ -25,6 +26,7 @@ Què cobreixen els d'instrumentació:
 - Idioma: primera obertura en català, canvi i persistència.
 - Reprendre una lliçó després de tancar el procés.
 - Progressió: l'acord que sona és el que s'il·lumina.
+- Lliçons C01–K05: llegida una mostra de preguntes i respostes de cada una.
 
 ## Pendent
 

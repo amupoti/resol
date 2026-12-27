@@ -10,6 +10,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.text.intl.LocaleList
@@ -17,6 +18,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.marcel.harmoningo.data.LearningProgressRepository
 import com.marcel.harmoningo.learning.ChoiceExercise
 import com.marcel.harmoningo.learning.Concept
+import com.marcel.harmoningo.learning.Curriculum
 import com.marcel.harmoningo.learning.KeysExercise
 import com.marcel.harmoningo.learning.LessonId
 import com.marcel.harmoningo.learning.Modality
@@ -86,7 +88,8 @@ class LearningJourneyTest {
                     ChordBuilder.build(activity.chord).forEach { tone ->
                         val midi = (lowest..83).first { it % 12 == tone.note.pitchClass }
                         rule.onNodeWithTag("key_$midi").performScrollTo().performClick()
-                        lowest = midi
+                        // Large chords do not fit in order; their octaves do not matter.
+                        lowest = if (activity.chord.quality.intervals.size > 4) 60 else midi
                     }
                     tapPrimary()
                 }
@@ -99,6 +102,10 @@ class LearningJourneyTest {
     }
 
     private fun openLesson(id: LessonId) {
+        val header = "route_${Curriculum.info(id).route}"
+        rule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(header))
+        val state = rule.onNodeWithTag(header).fetchSemanticsNode().config[SemanticsProperties.StateDescription]
+        if (state in setOf("Tancat", "Cerrado", "Collapsed")) rule.onNodeWithTag(header).performClick()
         rule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("open_$id"))
         rule.onNodeWithTag("open_$id").performClick()
         assertEquals(id, session().lesson.id)
@@ -117,6 +124,23 @@ class LearningJourneyTest {
         assertTrue(progress.skill(Concept.SECONDARY_DOMINANT, Modality.THEORY)!!.pendingMistake)
         assertTrue(progress.lesson(LessonId.B05)!!.earPending)
         assertTrue(progress.skills.keys.none { it.endsWith("EAR") })
+    }
+
+    /** The most varied lesson of each route: circle, inversions, pedals, ninths, changes of key. */
+    @Test
+    fun oneLessonOfEachAdvancedRoute() {
+        start("en", PracticeMode.SOUND)
+        val route = listOf(
+            LessonId.C03, LessonId.D03, LessonId.E03, LessonId.F02, LessonId.G03,
+            LessonId.H05, LessonId.I02, LessonId.J01, LessonId.K04,
+        )
+        for (id in route) {
+            openLesson(id)
+            answerEverything()
+        }
+        val progress = repository.progress.value
+        assertEquals(route.map { it.name }.toSet(), progress.lessons.keys)
+        assertTrue(progress.lessons.values.all { it.lastFirstTry == it.lastExercises && !it.earPending })
     }
 
     @Test

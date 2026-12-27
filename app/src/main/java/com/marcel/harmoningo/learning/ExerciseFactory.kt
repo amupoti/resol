@@ -241,8 +241,10 @@ class ExerciseFactory(private val random: Random) {
             3 -> R.string.degree_third
             4 -> R.string.degree_fourth
             5 -> R.string.degree_fifth
+            6 -> R.string.degree_sixth
             7 -> R.string.degree_seventh
             9 -> R.string.degree_ninth
+            13 -> R.string.degree_thirteenth
             else -> error("No name for degree $number")
         }
 
@@ -260,6 +262,12 @@ class ExerciseFactory(private val random: Random) {
                 ChordQuality.SUSPENDED_SECOND -> R.string.quality_sus2
                 ChordQuality.SUSPENDED_FOURTH -> R.string.quality_sus4
                 ChordQuality.ADDED_NINTH -> R.string.quality_add9
+                ChordQuality.DOMINANT_NINTH -> R.string.quality_dominant_ninth
+                ChordQuality.MAJOR_NINTH -> R.string.quality_major_ninth
+                ChordQuality.MINOR_NINTH -> R.string.quality_minor_ninth
+                ChordQuality.DOMINANT_THIRTEENTH -> R.string.quality_dominant_thirteenth
+                ChordQuality.DOMINANT_FLAT_NINTH -> R.string.quality_dominant_flat_ninth
+                ChordQuality.AUGMENTED_SIXTH -> R.string.quality_augmented_sixth
             }
 
         val ChordQuality.hint: Int
@@ -276,6 +284,12 @@ class ExerciseFactory(private val random: Random) {
                 ChordQuality.SUSPENDED_SECOND -> R.string.hint_sus2
                 ChordQuality.SUSPENDED_FOURTH -> R.string.hint_sus4
                 ChordQuality.ADDED_NINTH -> R.string.hint_add9
+                ChordQuality.DOMINANT_NINTH -> R.string.hint_dominant_ninth
+                ChordQuality.MAJOR_NINTH -> R.string.hint_major_ninth
+                ChordQuality.MINOR_NINTH -> R.string.hint_minor_ninth
+                ChordQuality.DOMINANT_THIRTEENTH -> R.string.hint_dominant_thirteenth
+                ChordQuality.DOMINANT_FLAT_NINTH -> R.string.hint_dominant_flat_ninth
+                ChordQuality.AUGMENTED_SIXTH -> R.string.hint_augmented_sixth
             }
     }
 }

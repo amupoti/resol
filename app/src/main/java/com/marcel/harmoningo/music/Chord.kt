@@ -14,6 +14,19 @@ enum class ChordQuality(val suffix: String, vararg val intervals: Interval) {
     SUSPENDED_SECOND("sus2", Interval(1, 0), Interval(2, 2), Interval(5, 7)),
     SUSPENDED_FOURTH("sus4", Interval(1, 0), Interval(4, 5), Interval(5, 7)),
     ADDED_NINTH("add9", Interval(1, 0), Interval(3, 4), Interval(5, 7), Interval(9, 14)),
+    DOMINANT_NINTH("9", Interval(1, 0), Interval(3, 4), Interval(5, 7), Interval(7, 10), Interval(9, 14)),
+    MAJOR_NINTH("maj9", Interval(1, 0), Interval(3, 4), Interval(5, 7), Interval(7, 11), Interval(9, 14)),
+    MINOR_NINTH("m9", Interval(1, 0), Interval(3, 3), Interval(5, 7), Interval(7, 10), Interval(9, 14)),
+    DOMINANT_THIRTEENTH(
+        "13",
+        Interval(1, 0), Interval(3, 4), Interval(5, 7), Interval(7, 10), Interval(9, 14), Interval(13, 21),
+    ),
+    DOMINANT_FLAT_NINTH(
+        "7b9", Interval(1, 0), Interval(3, 4), Interval(5, 7), Interval(7, 10), Interval(9, 13),
+    ),
+
+    /** The keys of a dominant seventh, but the top note is written as a sixth and rises. */
+    AUGMENTED_SIXTH("(#6)", Interval(1, 0), Interval(3, 4), Interval(5, 7), Interval(6, 10)),
     ;
 
     val formula: String get() = intervals.joinToString(" – ") { it.label }

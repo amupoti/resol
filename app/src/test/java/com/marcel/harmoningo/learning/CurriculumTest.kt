@@ -23,9 +23,10 @@ class CurriculumTest {
 
     @Test
     fun skippedLessonsAreNotSuggestedUntilTheEnd() {
+        assertEquals(LessonId.C01, recommendedAfter(LessonId.B06))
         assertEquals(LessonId.A06, recommendedAfter(LessonId.A05))
         assertEquals(LessonId.B02, recommendedAfter(LessonId.B01, LessonId.A02))
-        assertEquals(LessonId.A01, recommendedAfter(LessonId.B06))
+        assertEquals(LessonId.A01, recommendedAfter(LessonId.K05))
     }
 
     @Test

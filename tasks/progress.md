@@ -250,6 +250,17 @@
   tornen a suggerir només al final.
 - 95 proves unitàries i 29 instrumentades passen; lint sense errors. Comprovat a l'emulador.
 
+### Harmonia avançada: 46 lliçons noves, de C01 a K05 — 2026-12-27, verificada
+
+- Demanat per l'usuari: integrar `docs/advanced-harmony-curriculum.md` amb dificultat
+  progressiva. Abast: totes les etapes, C a K, en nou itineraris. Cap lliçó es bloqueja.
+- Cada itinerari és més difícil que l'anterior, i dins de cada lliçó primer es llegeix,
+  després es construeix i al final s'escolta.
+- Els itineraris de l'inici s'obren i es tanquen; només surt obert el de la lliçó suggerida.
+- El que només s'explica o no hi és, a `docs/backlog.md`.
+- 118 proves unitàries i 32 instrumentades passen; lint sense errors. Pantalles mirades en
+  clar i fosc, amb text al 100 i 200 %. Falta escoltar-ho en un mòbil real.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.

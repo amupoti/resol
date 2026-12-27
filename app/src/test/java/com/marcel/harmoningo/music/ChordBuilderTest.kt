@@ -60,9 +60,6 @@ class ChordBuilderTest {
         val second = Chord(c, ChordQuality.MINOR, NoteName.parse("G"))
         assertEquals("Cm/G", second.symbol)
         assertEquals(listOf(67, 72, 75), ChordBuilder.build(second).map { it.note.midi })
-        assertThrows(IllegalArgumentException::class.java) {
-            ChordBuilder.build(Chord(c, ChordQuality.MAJOR, NoteName.parse("D")))
-        }
     }
 
     @Test

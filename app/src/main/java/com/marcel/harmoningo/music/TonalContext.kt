@@ -3,15 +3,18 @@ package com.marcel.harmoningo.music
 /** What a chord does inside a key. The same chord does something else in another key. */
 enum class HarmonicFunction { TONIC, PREDOMINANT, DOMINANT, SECONDARY_DOMINANT }
 
-/** A major key: its scale, the chords made only of its notes, and their degrees. */
-data class TonalContext(val tonic: NoteName) {
-    val scale: List<NoteName> = Interval.MAJOR_SCALE.mapIndexed { index, semitones ->
+/**
+ * A key: its scale, the chords made only of its notes, and their degrees. The scale of a
+ * minor key is the natural one; the raised leading tone belongs to the chords that use it.
+ */
+data class TonalContext(val tonic: NoteName, val minor: Boolean = false) {
+    val scale: List<NoteName> = (if (minor) MINOR_SCALE else Interval.MAJOR_SCALE).mapIndexed { index, semitones ->
         Note(tonic, 4).up(Interval(index + 1, semitones)).name
     }
 
-    val triads: List<Chord> = scale.zip(TRIADS, ::Chord)
+    val triads: List<Chord> = scale.zip(if (minor) MINOR_TRIADS else TRIADS, ::Chord)
 
-    val sevenths: List<Chord> = scale.zip(SEVENTHS, ::Chord)
+    val sevenths: List<Chord> = scale.zip(if (minor) MINOR_SEVENTHS else SEVENTHS, ::Chord)
 
     fun triad(degree: Int): Chord = triads[degree - 1]
 
@@ -53,16 +56,25 @@ data class TonalContext(val tonic: NoteName) {
         }
     }
 
-    private companion object {
-        val NUMERALS = listOf("I", "II", "III", "IV", "V", "VI", "VII")
-        val TRIADS = listOf(
+    /** The major key with the same notes as this minor one, or the other way round. */
+    val relative: TonalContext get() = TonalContext(scale[if (minor) 2 else 5], !minor)
+
+    /** The same tonic with the other mode. */
+    val parallel: TonalContext get() = copy(minor = !minor)
+
+    companion object {
+        val MINOR_SCALE = listOf(0, 2, 3, 5, 7, 8, 10)
+        private val NUMERALS = listOf("I", "II", "III", "IV", "V", "VI", "VII")
+        private val TRIADS = listOf(
             ChordQuality.MAJOR, ChordQuality.MINOR, ChordQuality.MINOR, ChordQuality.MAJOR,
             ChordQuality.MAJOR, ChordQuality.MINOR, ChordQuality.DIMINISHED,
         )
-        val SEVENTHS = listOf(
+        private val SEVENTHS = listOf(
             ChordQuality.MAJOR_SEVENTH, ChordQuality.MINOR_SEVENTH, ChordQuality.MINOR_SEVENTH,
             ChordQuality.MAJOR_SEVENTH, ChordQuality.DOMINANT_SEVENTH, ChordQuality.MINOR_SEVENTH,
             ChordQuality.HALF_DIMINISHED,
         )
+        private val MINOR_TRIADS = List(7) { TRIADS[(it + 5) % 7] }
+        private val MINOR_SEVENTHS = List(7) { SEVENTHS[(it + 5) % 7] }
     }
 }

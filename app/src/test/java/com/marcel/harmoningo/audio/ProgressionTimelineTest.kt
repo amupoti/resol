@@ -25,6 +25,8 @@ class ProgressionTimelineTest {
             assertTrue(chord.symbol, notes.all { it.midi in Voicing.RANGE })
             assertEquals(chord.symbol, notes.sortedBy { it.midi }, notes)
             assertEquals(chord.root, notes.first().name)
+            // Larger chords leave out notes on purpose; see AdvancedTheoryTest.
+            if (quality.intervals.size > 4) continue
             assertEquals(chord.symbol, ChordBuilder.names(chord).toSet(), notes.map { "${it.name}" }.toSet())
         }
     }

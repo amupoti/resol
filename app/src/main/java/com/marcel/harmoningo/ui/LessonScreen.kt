@@ -52,6 +52,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.marcel.harmoningo.R
+import com.marcel.harmoningo.audio.NoteSynthesizer
 import com.marcel.harmoningo.learning.ChoiceExercise
 import com.marcel.harmoningo.learning.Explanation
 import com.marcel.harmoningo.learning.KeysExercise
@@ -62,6 +63,8 @@ import com.marcel.harmoningo.learning.SessionKind
 import com.marcel.harmoningo.learning.SoundPrompt
 import com.marcel.harmoningo.music.ChordBuilder
 import com.marcel.harmoningo.ui.components.ChordCard
+import com.marcel.harmoningo.ui.components.CircleOfFifthsExplorer
+import com.marcel.harmoningo.ui.components.CircleOfFifthsPrompt
 import com.marcel.harmoningo.ui.components.KeyMark
 import com.marcel.harmoningo.ui.components.ListenButtons
 import com.marcel.harmoningo.ui.components.MarkedKey
@@ -154,6 +157,7 @@ private fun LessonTopBar(index: Int, total: Int, onExit: () -> Unit) {
 private fun ExplanationContent(activity: Explanation, viewModel: LessonViewModel) {
     Heading(AnnotatedString(activity.title.resolve()))
     Text(activity.body.resolve(), style = MaterialTheme.typography.bodyLarge)
+    if (activity.circle) CircleOfFifthsExplorer { viewModel.play(NoteSynthesizer.chord(it)) }
     activity.progression?.let { LessonProgression(it, solved = true, viewModel) }
     activity.chords.forEach { chord ->
         ChordCard(chord) {
@@ -172,11 +176,12 @@ private fun ChoiceContent(
     val solved = ui.session.currentResult.solved
     // Once solved, the progression takes over: it plays the same chords and shows them.
     if (!solved || exercise.progression == null) {
-        exercise.sound?.let { sound -> EarPrompt(sound, viewModel) }
+        exercise.sound?.let { sound -> EarPrompt(sound, exercise.progression != null, viewModel) }
     }
     // What an ear exercise is about appears only after it has been solved.
     val revealed = exercise.sound == null || solved
     if (revealed) exercise.progression?.let { LessonProgression(it, solved, viewModel) }
+    if (revealed) exercise.circle?.let { CircleOfFifthsPrompt(it, solved) }
     val chord = exercise.shownChord.takeIf { revealed }
     if (chord != null) {
         val tones = ChordBuilder.build(chord)
@@ -261,7 +266,7 @@ private fun OptionRow(
 }
 
 @Composable
-private fun EarPrompt(sound: SoundPrompt, viewModel: LessonViewModel) {
+private fun EarPrompt(sound: SoundPrompt, isProgression: Boolean, viewModel: LessonViewModel) {
     val single = sound.steps.singleOrNull()
     if (single != null) {
         ListenButtons(single.notes, viewModel::play)
@@ -270,7 +275,11 @@ private fun EarPrompt(sound: SoundPrompt, viewModel: LessonViewModel) {
     val playing by viewModel.playingStep.collectAsStateWithLifecycle()
     PlayButton(
         text = stringResource(
-            if (playing == null) R.string.progression_play else R.string.progression_stop,
+            when {
+                playing != null -> R.string.progression_stop
+                isProgression -> R.string.progression_play
+                else -> R.string.listen_question
+            },
         ),
         playing = playing != null,
         onClick = { if (playing == null) viewModel.play(sound.steps) else viewModel.stopSound() },

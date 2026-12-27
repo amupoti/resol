@@ -28,11 +28,14 @@ Paths under `app/src/main/java/com/marcel/harmoningo/`.
 
 - `music/`: pure theory, no Android. `Note`, `Chord` (`ChordQuality` is the list of
   supported chords), `ChordBuilder`, `TonalContext` (scale, numerals, functions, V7/V),
-  `Voicing` (smooth progressions between C3 and B4).
+  `Voicing` (smooth progressions between C3 and B4), `RomanNumerals` (text such as
+  `iiø7/ii V7/ii ii` to chords in a key), `CircleOfFifths`, `Scales`, `VoiceLeading`.
 - `learning/`: content and rules, tested without a device.
   - `Curriculum`: routes and suggested order; no lesson is ever locked. `Lessons` builds any lesson.
   - `SymbolLessons` + `ExerciseFactory`: route A. `HarmonyLessons` +
     `HarmonyExercises`: route B. The same seed always gives the same questions.
+  - `AdvancedLessons`: the script of every lesson from C01 to K05, written with the question
+    types of `LessonMaker` and `Circle-`, `Scale-`, `Voice-` and `ChromaticQuestions`.
   - `LessonSession`: one run, with save and restore. `AnswerEvaluator`: corrections.
   - `LearningProgress`: mastery by concept and modality (theory or ear).
     `ReviewScheduler`: what is due, and the review lesson.
@@ -42,7 +45,7 @@ Paths under `app/src/main/java/com/marcel/harmoningo/`.
 - `audio/`: `NoteSynthesizer`, `ProgressionTimeline` and `ChordPlayer` (focus, headphones).
 - `ui/`: `Theme` (colours and what each one means), home, `LessonScreen` (the activity) and
   `LessonDock` (hint, correction and main button), view models, language. `ui/components/`
-  has the piano, `LessonKey` (a lesson as a key of the path), note buttons and progressions.
+  has the piano, `LessonKey` (a lesson as a key of the path), note buttons, progressions and the circle of fifths.
 - `MainActivity.kt`: navigation between home, settings and lesson. `HarmoningoApplication.kt`: the single player
   and the single progress repository.
 - `SettingsScreen.kt`, `AppUpdateChecker.kt`,
@@ -65,5 +68,7 @@ route B questions. A test checks that the three languages have the same keys.
 - New lesson: `LessonId`, `Curriculum`, its lessons file, texts in three languages and,
   for a new concept, a review question. Tests check all of them.
 - A function is only ever asked inside a key and a progression.
+- Source of the advanced lessons: `docs/advanced-harmony-curriculum.md`. What it asks for and
+  the app does not do is in `docs/backlog.md`.
 - Changing the signing key loses the progress on the phone: warn Marcel first.
 - Plan, tasks and evidence: `tasks/`. Tested devices and gaps: `docs/verification.md`.

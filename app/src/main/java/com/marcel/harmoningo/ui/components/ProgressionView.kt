@@ -51,7 +51,9 @@ fun ProgressionView(
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            stringResource(R.string.progression_key, musicText(progression.key.tonic.toString())),
+            stringResource(
+                if (progression.key.minor) R.string.progression_key_minor else R.string.progression_key,
+                musicText(progression.key.tonic.toString())),
             style = MaterialTheme.typography.titleMedium,
         )
         FlowRow(
@@ -59,7 +61,7 @@ fun ProgressionView(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             visible.forEachIndexed { index, chord ->
-                val numeral = progression.key.roman(chord)
+                val numeral = progression.numeral(index)
                     .takeIf { solved || progression.showNumerals }
                 ChordChip(
                     symbol = musicText(chord.symbol),

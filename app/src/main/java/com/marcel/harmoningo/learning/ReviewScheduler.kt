@@ -57,6 +57,7 @@ object ReviewLessons {
             activities = List(count) {
                 val skill = skills[it % skills.size]
                 HarmonyLessons.question("r$it", skill, harmony, random.nextInt(VARIANTS))
+                    ?: AdvancedLessons.question("r$it", skill, random)
                     ?: question("r$it", skill, make)
             },
         )

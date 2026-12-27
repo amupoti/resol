@@ -10,19 +10,28 @@ object Voicing {
     /**
      * The bass plays the root (or the slash note) between C3 and B3. Three upper voices
      * stay as close as possible to the previous chord. In a seventh chord they are the
-     * third, the fifth and the seventh, because the bass already plays the root.
+     * third, the fifth and the seventh, because the bass already plays the root. A larger
+     * chord leaves out its fifth: the third, the seventh and the highest note define it.
      */
     fun progression(chords: List<Chord>): List<List<Note>> {
         var previous: List<Note>? = null
         return chords.map { chord ->
             val tones = ChordBuilder.build(chord.copy(bass = null)).map { it.note.name }
             val bass = inOctaveFrom(chord.bass ?: chord.root, RANGE.first)
-            val candidates = positions(if (tones.size > 3) tones.drop(1) else tones)
+            val candidates = positions(upperVoices(tones, chord))
                 .filter { it.first().midi > bass.midi }
             val upper = candidates.minBy { distance(it, previous) }
             previous = upper
             listOf(bass) + upper
         }
+    }
+
+    private fun upperVoices(tones: List<NoteName>, chord: Chord): List<NoteName> = when {
+        tones.size <= 3 -> tones
+        tones.size > 4 -> listOf(tones[1], tones[3], tones.last())
+        // Over a pedal nobody else plays the root; the fifth is the one to spare.
+        chord.bass != null && chord.bass !in tones -> listOf(tones[0], tones[1], tones[3])
+        else -> tones.drop(1)
     }
 
     /** Close positions, one with each tone on top, in the octave that ends at B4. */

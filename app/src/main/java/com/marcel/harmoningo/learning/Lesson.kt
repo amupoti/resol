@@ -6,13 +6,34 @@ import com.marcel.harmoningo.music.Chord
 import com.marcel.harmoningo.music.TonalContext
 
 /** Stable identifiers: they are stored with the progress, so never rename them. */
-enum class LessonId { A01, A02, A03, A04, A05, A06, A07, A08, A09, A10, B01, B02, B03, B04, B05, B06 }
+enum class LessonId {
+    A01, A02, A03, A04, A05, A06, A07, A08, A09, A10,
+    B01, B02, B03, B04, B05, B06,
+    C01, C02, C03, C04, C05, C06, C07,
+    D01, D02, D03, D04, D05,
+    E01, E02, E03, E04,
+    F01, F02, F03, F04, F05,
+    G01, G02, G03, G04, G05,
+    H01, H02, H03, H04, H05,
+    I01, I02, I03, I04,
+    J01, J02, J03, J04, J05, J06,
+    K01, K02, K03, K04, K05,
+}
 
 /** What is being mastered, independently of the lesson that practises it. */
 enum class Concept {
     TRIADS, SEVENTHS, MINOR_SEVENTH, DIMINISHED, AUGMENTED, HALF_AND_FULL_DIMINISHED,
     SUSPENDED, ADDED_NOTE, INVERSION, SCALE_DEGREES, DIATONIC_CHORDS,
     FUNCTIONS, CADENCES, SECONDARY_DOMINANT,
+    FIFTHS, KEY_SIGNATURES, RELATIVE_KEYS, RELATED_KEYS, DIATONIC_FIFTHS, TRANSPOSITION,
+    LOOPS, TURNAROUNDS, ENDINGS, SUBSTITUTION,
+    MINOR_SCALES, MINOR_CHORDS, MINOR_CADENCES,
+    VOICE_LEADING, MOTION, GUIDE_TONES, BASS_LINES,
+    APPLIED_DOMINANTS, RELATED_TWO_FIVE, DOMINANT_CHAINS, APPLIED_DIMINISHED,
+    MINOR_PLAGAL, BORROWED_CHORDS, MODES,
+    TONICIZATION, PIVOT_CHORDS, DISTANT_KEYS, ENHARMONIC,
+    TENSIONS, ALTERED_DOMINANTS, TRITONE_SUBSTITUTION, BACKDOOR, ROOTLESS, BLUES,
+    NEAPOLITAN, AUGMENTED_SIXTH, CHROMATIC_MEDIANTS, PEDAL_AND_QUARTAL, HARMONIZATION,
 }
 
 /**
@@ -41,6 +62,8 @@ data class Explanation(
     val body: Label,
     val chords: List<Chord> = emptyList(),
     val progression: Progression? = null,
+    /** Shows the circle of fifths to explore. */
+    val circle: Boolean = false,
 ) : Activity
 
 /** Played on a real piano. The app cannot check it, so it never affects mastery. */
@@ -68,9 +91,16 @@ data class Progression(
     val hideLast: Boolean = false,
     /** Show the numerals from the start: only when they are not the answer. */
     val showNumerals: Boolean = false,
+    /** Written numerals, for chords that the key alone cannot name (V7/ii, bVI, vi = ii). */
+    val numerals: List<String>? = null,
 ) {
+    fun numeral(index: Int): String? = numerals?.get(index) ?: key.roman(chords[index])
+
     val visibleChords: List<Chord> get() = if (hideLast) chords.dropLast(1) else chords
 }
+
+/** The circle of fifths in a question: the lit keys and the one left out until solved. */
+data class CirclePrompt(val lit: Set<Int> = emptySet(), val hidden: Int? = null)
 
 data class Option(val label: Label, val whyWrong: Label? = null)
 
@@ -88,6 +118,7 @@ data class ChoiceExercise(
     val sound: SoundPrompt? = null,
     /** In an ear exercise it appears only once solved. */
     val progression: Progression? = null,
+    val circle: CirclePrompt? = null,
     override val key: String,
 ) : Exercise {
     override val modality: Modality

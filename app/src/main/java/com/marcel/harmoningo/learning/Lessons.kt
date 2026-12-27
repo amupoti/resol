@@ -11,6 +11,7 @@ object Lessons {
                 SymbolLessons.activities(id, ExerciseFactory(random))
             Route.HARMONY -> HarmonyLessons.CONTENT_VERSION to
                 HarmonyLessons.activities(id, HarmonyExercises(random))
+            else -> AdvancedLessons.CONTENT_VERSION to AdvancedLessons.activities(id, random)
         }
         return Lesson(
             id = id,

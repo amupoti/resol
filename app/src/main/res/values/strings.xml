@@ -26,7 +26,7 @@
     <string name="changelog">Registre de canvis</string>
     <string name="close">Tanca</string>
     <string name="changelog_item">- %1$s</string>
-    <string name="changelog_v100_initial_release">Setze lliçons per llegir acords i entendre progressions, amb piano, so, repàs i tres idiomes.</string>
+    <string name="changelog_v100_initial_release">62 lliçons, dels primers acords a l\'harmonia cromàtica, amb piano, so, repàs i tres idiomes.</string>
     <string name="key_in_chord">nota de l\'acord</string>
     <string name="key_selected">seleccionada</string>
     <string name="key_extra">sobra</string>
@@ -134,4 +134,35 @@
     <string name="path_finished">Tot el camí fet</string>
     <string name="path_finished_description">El repàs t\'anirà portant el que toqui. Pots repetir qualsevol lliçó.</string>
     <string name="route_progress" translatable="false">%1$s/%2$s</string>
+    <string name="route_circle">Cercle de quintes</string>
+    <string name="route_progressions">Progressions habituals</string>
+    <string name="route_minor">Tonalitats menors</string>
+    <string name="route_voices">Conducció de veus</string>
+    <string name="route_dominants">Dominants secundàries</string>
+    <string name="route_colours">Acords prestats i modes</string>
+    <string name="route_modulation">Canviar de tonalitat</string>
+    <string name="route_jazz">Harmonia de jazz</string>
+    <string name="route_chromatic">Harmonia cromàtica i composició</string>
+    <string name="progression_key_minor">Tonalitat: %1$s menor</string>
+    <string name="listen_question">Escolta</string>
+    <string name="degree_sixth">sexta</string>
+    <string name="degree_thirteenth">tretzena</string>
+    <string name="quality_dominant_ninth">Dominant amb novena (9)</string>
+    <string name="quality_major_ninth">Major amb setena major i novena (maj9)</string>
+    <string name="quality_minor_ninth">Menor amb setena i novena (m9)</string>
+    <string name="quality_dominant_thirteenth">Dominant amb tretzena (13)</string>
+    <string name="quality_dominant_flat_ninth">Dominant amb novena menor (7b9)</string>
+    <string name="quality_augmented_sixth">Sexta augmentada (#6)</string>
+    <string name="hint_dominant_ninth">És un acord 7 amb la novena a sobre, un to per damunt de la fonamental.</string>
+    <string name="hint_major_ninth">És un maj7 amb la novena a sobre, un to per damunt de la fonamental.</string>
+    <string name="hint_minor_ninth">És un m7 amb la novena a sobre, un to per damunt de la fonamental.</string>
+    <string name="hint_dominant_thirteenth">És un acord 9 que també té la tretzena, que és la sexta una octava més amunt.</string>
+    <string name="hint_dominant_flat_ninth">És un acord 7 amb una nota mig to per damunt de la fonamental.</string>
+    <string name="hint_augmented_sixth">Sona com un acord 7, però la nota de dalt s\'escriu com a sexta augmentada i puja.</string>
+    <string name="circle_description">Cercle de quintes</string>
+    <string name="circle_help">Toca una tonalitat per veure les seves notes i escoltar-ne l\'acord.</string>
+    <string name="circle_key">%1$s major. Relativa: %2$s menor</string>
+    <string name="circle_missing">Aquí falta una tonalitat</string>
+    <string name="route_expanded">Obert</string>
+    <string name="route_collapsed">Tancat</string>
 </resources>

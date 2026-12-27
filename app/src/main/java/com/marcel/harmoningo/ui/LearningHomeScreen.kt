@@ -2,6 +2,7 @@ package com.marcel.harmoningo.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -23,6 +24,8 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -35,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,6 +50,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -85,6 +90,9 @@ fun LearningHomeScreen(
     val due = remember(progress, day, mode) { ReviewScheduler.queue(progress, day, mode).size }
     val open = { id: LessonId -> onOpenLesson(id, SessionKind.LESSON) }
     val recommended = Curriculum.recommended(progress)
+    // The route being followed is open; the others open and close with a touch.
+    var opened by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    var closed by rememberSaveable { mutableStateOf(emptyList<String>()) }
     val inset = Modifier.padding(horizontal = 16.dp)
     LazyColumn(
         modifier = modifier.fillMaxSize().statusBarsPadding(),
@@ -118,14 +126,21 @@ fun LearningHomeScreen(
         }
         Route.entries.forEach { route ->
             val lessons = Curriculum.lessons.filter { it.route == route }
-            item {
+            val expanded = route.name in opened ||
+                (route == (recommended?.route ?: Route.entries.first()) && route.name !in closed)
+            item(key = route.name) {
                 RouteHeader(
                     route = route,
+                    expanded = expanded,
+                    onToggle = {
+                        opened = if (expanded) opened - route.name else opened + route.name
+                        closed = if (expanded) closed + route.name else closed - route.name
+                    },
                     done = lessons.count { progress.isCompleted(it.id) },
                     total = lessons.size,
                 )
             }
-            itemsIndexed(lessons, key = { _, info -> info.id.name }) { index, info ->
+            if (expanded) itemsIndexed(lessons, key = { _, info -> info.id.name }) { index, info ->
                 LessonKey(
                     info = info,
                     index = index,
@@ -306,9 +321,23 @@ private fun ReviewRow(due: Int, onOpen: () -> Unit, modifier: Modifier) {
 }
 
 @Composable
-private fun RouteHeader(route: Route, done: Int, total: Int) {
+private fun RouteHeader(
+    route: Route,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+    done: Int,
+    total: Int,
+) {
+    val state = stringResource(if (expanded) R.string.route_expanded else R.string.route_collapsed)
     Row(
-        Modifier.padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 12.dp),
+        Modifier
+            .padding(top = 12.dp)
+            .fillMaxWidth()
+            .clickable(onClick = onToggle)
+            .semantics { stateDescription = state }
+            .testTag("route_${route.name}")
+            .heightIn(min = 56.dp)
+            .padding(start = 20.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -318,8 +347,13 @@ private fun RouteHeader(route: Route, done: Int, total: Int) {
         )
         Text(
             stringResource(R.string.route_progress, done.toString(), total.toString()),
+            Modifier.padding(horizontal = 8.dp),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.secondary,
+        )
+        Icon(
+            if (expanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
+            contentDescription = null,
         )
     }
 }

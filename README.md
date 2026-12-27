@@ -2,11 +2,13 @@
 
 App Android per aprendre a llegir i entendre acords: què vol dir cada símbol
 (maj7, m7b5, sus4, C/E…) i què fa cada acord dins d'una tonalitat, fins a la dominant
-de la dominant (V/V). És per a ús personal i funciona sense connexió.
+de la dominant (V/V), i més enllà: cercle de quintes, mode menor, dominants secundàries,
+intercanvi modal, modulació, jazz i harmonia cromàtica. És per a ús personal i funciona sense connexió.
 
 - **Llegir i construir acords** (A01–A10): de major i menor a inversions.
-- **Entendre progressions** (B01–B06): graus, funcions, cadències i V/V. S'obre
-  en completar A06.
+- **Entendre progressions** (B01–B06): graus, funcions, cadències i V/V.
+- **Harmonia avançada** (C01–K05): 46 lliçons en nou itineraris, ordenades de menys a
+  més difícil. Cap lliçó es bloqueja.
 - **Tres modes**: sense so (pel carrer), amb so (inclou l'oïda) i al piano (afegeix
   pràctica que valores tu mateix).
 - **Repàs**: els conceptes tornen al cap d'1, 3 i 7 dies; els errors, l'endemà.
@@ -56,7 +58,8 @@ només amb un emulador, mai amb el mòbil on practiques.
 
 - El so és sintètic, no és un piano gravat.
 - L'app no escolta el piano real: la pràctica al piano la valores tu.
-- Només tonalitats majors, i V/V com a única dominant secundària.
+- Compondre, improvisar i harmonitzar lliurement no es corregeix: les lliçons només
+  pregunten coses amb una única resposta.
 - El progrés no es passa d'un dispositiu a un altre.
 - Les actualitzacions des de l'app estan desactivades fins que hi hagi un repositori
   publicat (`appGithubRepository` a `gradle.properties`).

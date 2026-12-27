@@ -53,9 +53,9 @@ class NoteNamingTest {
     /** A note without braces in a lesson would stay in letters. */
     @Test
     fun everyNoteInTheLessonTextsIsMarked() {
-        val note = Regex("(?<![A-Za-z0-9#])[A-G](?:#|b|m|maj|dim|aug|sus|add)*[0-9]*(?![A-Za-z0-9])")
-        // Words of each language: "A" in Catalan, Spanish and English.
-        val word = Regex("(?:^|[.:] |\\\\n)A (?=\\{|[a-zé])")
+        val note = Regex("(?<![A-Za-z0-9#])[A-G](?:#|b|m|maj|dim|aug|sus|add)*[0-9]*(?![\\p{L}0-9])")
+        // Words of each language: "A" in Catalan, Spanish and English, and "Amb" in Catalan.
+        val word = Regex("\\bAmb\\b|(?:^|[.:] |\\\\n)A (?=\\{|[a-zé])")
         for (folder in listOf("values", "values-es", "values-en")) {
             File("src/main/res/$folder/strings_lessons.xml").readLines()
                 .mapNotNull { Regex("<string name=\"(\\w+)\">(.*)</string>").find(it) }
