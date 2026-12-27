@@ -21,7 +21,33 @@ class LearningProgressTest {
         assertEquals(3 to 11L, three.level to three.dueIn())
         assertTrue(three.consolidated)
         val kept = three.on(11, Outcome.CORRECT)
-        assertEquals(3 to 18L, kept.level to kept.dueIn())
+        assertEquals(4 to 25L, kept.level to kept.dueIn())
+        val sure = kept.on(25, Outcome.CORRECT).on(55, Outcome.CORRECT)
+        assertEquals(6 to 115L, sure.level to sure.dueIn())
+        assertEquals(6 to 175L, sure.on(115, Outcome.CORRECT).let { it.level to it.dueIn() })
+    }
+
+    @Test
+    fun severalMistakesOnOneDayTakeAwayOneLevel() {
+        val three = SkillProgress().on(0, Outcome.CORRECT).on(1, Outcome.CORRECT).on(4, Outcome.CORRECT)
+        val bad = three.on(11, Outcome.WRONG).on(11, Outcome.WRONG).on(11, Outcome.WRONG)
+        assertEquals(2 to 12L, bad.level to bad.dueIn())
+        assertEquals(1, bad.on(12, Outcome.WRONG).level)
+    }
+
+    @Test
+    fun eachUnfinishedLessonIsKept() {
+        fun half(id: LessonId, index: Int = 2) = LessonSession.start(id, 1).copy(index = index).save()
+        val first = LearningProgress().withSession(half(LessonId.A02))
+        val both = first.withSession(half(LessonId.C01))
+        assertEquals(half(LessonId.A02), both.unfinished(SessionKind.LESSON, LessonId.A02))
+        assertEquals(half(LessonId.C01), both.unfinished(SessionKind.LESSON, LessonId.C01))
+        assertEquals(null, both.unfinished(SessionKind.REVIEW))
+        val back = both.withSession(half(LessonId.A02, 3))
+        assertEquals(3, back.unfinished(SessionKind.LESSON, LessonId.A02)!!.index)
+        assertEquals(setOf("LESSON:C01"), back.paused.keys)
+        // One that was only opened is not worth keeping.
+        assertTrue(LearningProgress().withSession(half(LessonId.A02, 0)).withSession(half(LessonId.C01)).paused.isEmpty())
     }
 
     @Test

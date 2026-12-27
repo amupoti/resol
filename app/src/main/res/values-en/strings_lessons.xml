@@ -267,7 +267,7 @@
     <string name="i04_intro_title">Same keys, another destination</string>
     <string name="i04_intro_body">{Ab7} has {Ab C Eb Gb} and leads to {Db}. Write {F#} instead of {Gb} and the piano keys are the same, but now {F#} wants to rise to {G} while {Ab} falls to {G}.\n\nThat is an augmented sixth. It is written +6, and in {C} major it leads to {G}, the V. Here you will see it as {Ab(#6)}.</string>
     <string name="i04_dim_title">One chord, four doors</string>
-    <string name="i04_dim_body">{Bdim7} divides the octave into four equal parts. So any of its notes can act as the leading tone.\n\nIf the leading tone is {B}, it rises to {C}. If it is {D}, it rises to {Eb}. If it is {F}, it rises to {Gb}. The ear does not know where it will go until it resolves.</string>
+    <string name="i04_dim_body">{Bdim7} divides the octave into four equal parts. So any of its notes can act as the leading tone.\n\nIf the leading tone is {B}, it rises to {C}. If it is {D}, it rises to {Eb}. If it is {F}, it rises to {Gb}. And if it is {Ab}, then written {G#}, it rises to {A}. The ear does not know where it will go until it resolves.</string>
     <string name="i04_return_title">There and back</string>
     <string name="i04_return_body">{C}, {Eb7}, {Ab}: you are already far away, on bVI. To return, add {F#} to {Ab}: it becomes +6, opens out to {G7}, and you are in {C}.\n\nIt is a journey of six chords that starts and ends at home.</string>
     <string name="j01_name">Ninths and thirteenths</string>

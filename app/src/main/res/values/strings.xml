@@ -46,8 +46,8 @@
     <string name="degree_seventh">setena</string>
     <string name="hint_major">Un símbol sense res més és un acord major: tercera major i quinta justa.</string>
     <string name="hint_minor">La m minúscula abaixa la tercera un semitò.</string>
-    <string name="hint_dominant_seventh">El 7 tot sol és la setena menor: dos semitons per sota de la fonamental.</string>
-    <string name="hint_major_seventh">«maj7» és la setena major: un semitò per sota de la fonamental.</string>
+    <string name="hint_dominant_seventh">El 7 tot sol és la setena menor: dos semitons per sota de la fonamental de dalt.</string>
+    <string name="hint_major_seventh">«maj7» és la setena major: un semitò per sota de la fonamental de dalt.</string>
     <string name="lesson_check">Comprova</string>
     <string name="lesson_continue">Continua</string>
     <string name="lesson_retry">Torna-ho a provar</string>
@@ -185,4 +185,5 @@
     <string name="progress_replace_title">Vols substituir el progrés?</string>
     <string name="progress_replace_body">El fitxer té %1$s lliçons fetes i aquí n\'hi ha %2$s. El que hi ha aquí es perdrà si no l\'has exportat abans.</string>
     <string name="progress_replace">Substitueix</string>
+    <string name="sound_blocked">Ara no puc sonar: una altra app o una trucada té l\'àudio. Torna-ho a provar quan acabi.</string>
 </resources>

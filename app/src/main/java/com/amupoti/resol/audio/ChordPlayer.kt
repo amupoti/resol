@@ -25,6 +25,9 @@ interface SoundPlayer {
     /** Index of the step that is sounding, or null when silent. */
     val playingStep: StateFlow<Int?>
 
+    /** True when the last request got no sound because another app keeps the audio. */
+    val blocked: StateFlow<Boolean>
+
     fun play(steps: List<SoundStep>)
 
     fun stop()
@@ -40,6 +43,8 @@ class ChordPlayer(context: Context) : SoundPlayer {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val _playingStep = MutableStateFlow<Int?>(null)
     override val playingStep: StateFlow<Int?> = _playingStep
+    private val _blocked = MutableStateFlow(false)
+    override val blocked: StateFlow<Boolean> = _blocked
     private var job: Job? = null
 
     private val attributes = AudioAttributes.Builder()
@@ -60,6 +65,7 @@ class ChordPlayer(context: Context) : SoundPlayer {
         job?.cancel()
         job = null
         _playingStep.value = null
+        _blocked.value = false
     }
 
     private suspend fun playSamples(samples: ShortArray, steps: List<SoundStep>) {
@@ -67,7 +73,10 @@ class ChordPlayer(context: Context) : SoundPlayer {
             .setAudioAttributes(attributes)
             .setOnAudioFocusChangeListener { change -> if (change < 0) stop() }
             .build()
-        if (audioManager.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return
+        if (audioManager.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+            _blocked.value = true
+            return
+        }
         val unplugged = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) = stop()
         }

@@ -230,4 +230,5 @@
     <string name="harmonize_ending">End on the tonic, %1$s.</string>
     <string name="harmonize_cadence">Before the end, prepare it with one of these: %1$s.</string>
     <string name="harmonize_borrowed">A borrowed chord is missing: %1$s.</string>
+    <string name="ask_chain_next">In %1$s, %2$s is %3$s in a chain of dominants. Which chord comes next in the chain?</string>
 </resources>

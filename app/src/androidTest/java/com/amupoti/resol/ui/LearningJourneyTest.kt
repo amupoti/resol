@@ -86,12 +86,11 @@ class LearningJourneyTest {
                     tapPrimary()
                 }
                 is KeysExercise -> {
-                    var lowest = 60
-                    ChordBuilder.build(activity.chord).forEach { tone ->
-                        val midi = (lowest..83).first { it % 12 == tone.note.pitchClass }
-                        rule.onNodeWithTag("key_$midi").performScrollTo().performClick()
-                        // Large chords do not fit in order; their octaves do not matter.
-                        lowest = if (activity.chord.quality.intervals.size > 4) 60 else midi
+                    // Only the lowest note has to be in its place; the others go just above it.
+                    val classes = ChordBuilder.build(activity.chord).map { it.note.pitchClass }
+                    val bass = (60..71).first { it % 12 == classes[0] }
+                    (listOf(bass) + classes.drop(1).map { tone -> (bass + 1..83).first { it % 12 == tone } }).forEach {
+                        rule.onNodeWithTag("key_$it").performScrollTo().performClick()
                     }
                     tapPrimary()
                 }

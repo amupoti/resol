@@ -80,7 +80,7 @@ class AdvancedLessonsTest {
             for (progression in shown) {
                 progression.chords.indices.forEach { assertNotNull("$id", progression.numeral(it)) }
                 Voicing.progression(progression.chords).flatten().forEach {
-                    assertTrue("$id $progression", it.midi in Voicing.RANGE)
+                    assertTrue("$id $progression", it.midi in Voicing.WIDE_RANGE)
                 }
             }
         }

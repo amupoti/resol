@@ -122,12 +122,13 @@ object SymbolLessons {
 
     /** Every concept of the itinerary once, with other roots and in another order. */
     private fun review(make: ExerciseFactory): List<Activity> {
+        val known = CONCEPT_QUALITIES.values.flatten()
         val reading = CONCEPT_QUALITIES.entries.mapIndexed { index, (concept, qualities) ->
             val quality = make.pick(qualities)
             when ((index + make.pick(listOf(0, 1, 2))) % 3) {
                 0 -> make.keys("r_$concept", concept, quality)
-                1 -> make.symbol("r_$concept", concept, quality, ChordQuality.entries)
-                else -> make.formula("r_$concept", concept, quality, ChordQuality.entries)
+                1 -> make.symbol("r_$concept", concept, quality, known)
+                else -> make.formula("r_$concept", concept, quality, known)
             }
         } + make.slashKeys("r_INVERSION", Concept.INVERSION)
         return listOf(

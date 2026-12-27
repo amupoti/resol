@@ -111,7 +111,7 @@ class AdvancedTheoryTest {
             Voicing.progression(RomanNumerals.chords(key(tonic), pattern)).forEach { notes ->
                 assertEquals(4, notes.size)
                 assertEquals(notes.map { it.midi }.sorted(), notes.map { it.midi })
-                assert(notes.all { it.midi in Voicing.RANGE }) { "$tonic $notes" }
+                assert(notes[0].midi in Voicing.WIDE_RANGE && notes.drop(1).all { it.midi in Voicing.RANGE }) { "$tonic $notes" }
             }
         }
         val dominant = Voicing.progression(RomanNumerals.chords(key("C"), "V13")).single()

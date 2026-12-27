@@ -78,7 +78,7 @@ fun ProgressionView(
         }
         val bassFirst = voices[shown]
         val marks = bassFirst.associate { it.midi to MarkedKey(KeyMark.TONE, it.name.toString()) }
-        PianoKeyboard(Voicing.RANGE, marks)
+        PianoKeyboard(remember(voices) { Voicing.rangeFor(voices) }, marks)
         Text(
             stringResource(
                 R.string.progression_notes,

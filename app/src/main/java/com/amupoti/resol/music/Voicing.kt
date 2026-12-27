@@ -4,26 +4,53 @@ import kotlin.math.abs
 
 /** Places the chords of a progression so that they connect smoothly. */
 object Voicing {
-    /** Lowest and highest key ever used: two octaves, so the keyboard fits on a phone. */
+    /** The usual keys: two octaves, so the keyboard fits on a phone. */
     val RANGE = 48..71
 
+    /** For a bass line that would otherwise jump an octave in the middle of a step. */
+    val WIDE_RANGE = 41..71
+
+    fun rangeFor(voices: List<List<Note>>): IntRange =
+        if (voices.flatten().all { it.midi in RANGE }) RANGE else WIDE_RANGE
+
     /**
-     * The bass plays the root (or the slash note) between C3 and B3. Three upper voices
+     * The bass plays the root (or the slash note), see [bassLine]. Three upper voices
      * stay as close as possible to the previous chord. In a seventh chord they are the
      * third, the fifth and the seventh, because the bass already plays the root. A larger
      * chord leaves out its fifth: the third, the seventh and the highest note define it.
      */
     fun progression(chords: List<Chord>): List<List<Note>> {
         var previous: List<Note>? = null
-        return chords.map { chord ->
+        val basses = bassLine(chords.map { it.bass ?: it.root })
+        return chords.mapIndexed { index, chord ->
             val tones = ChordBuilder.build(chord.copy(bass = null)).map { it.note.name }
-            val bass = inOctaveFrom(chord.bass ?: chord.root, RANGE.first)
+            val bass = basses[index]
             val candidates = positions(upperVoices(tones, chord))
                 .filter { it.first().midi > bass.midi }
             val upper = candidates.minBy { distance(it, previous) }
             previous = upper
             listOf(bass) + upper
         }
+    }
+
+    /**
+     * Between C3 and B3 when that sings; it goes lower only to avoid leaps of more than a
+     * fifth, so that a line written as steps sounds as steps.
+     */
+    private fun bassLine(names: List<NoteName>): List<Note> {
+        var lines = listOf(0 to emptyList<Note>())
+        for (name in names) {
+            val octaves = (1..4).map { Note(name, it) }.filter { it.midi in WIDE_RANGE.first..HIGHEST_BASS }
+            lines = octaves.map { note ->
+                lines.map { (cost, line) -> cost + bassCost(line.lastOrNull(), note) to line + note }.minBy { it.first }
+            }
+        }
+        return lines.minBy { it.first }.second
+    }
+
+    private fun bassCost(from: Note?, to: Note): Int {
+        val leap = if (from == null) 0 else abs(to.midi - from.midi)
+        return (leap - FIFTH).coerceAtLeast(0) * 10 + if (to.midi < RANGE.first) 1 else 0
     }
 
     private fun upperVoices(tones: List<NoteName>, chord: Chord): List<NoteName> = when {
@@ -56,5 +83,7 @@ object Voicing {
     private fun inOctaveFrom(name: NoteName, lowest: Int): Note =
         (0..8).map { Note(name, it) }.first { it.midi >= lowest }
 
+    private const val HIGHEST_BASS = 59
+    private const val FIFTH = 7
     private val CENTER = listOf(60, 64, 67)
 }

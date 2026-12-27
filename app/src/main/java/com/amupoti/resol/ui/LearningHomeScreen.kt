@@ -112,15 +112,15 @@ fun LearningHomeScreen(
             }
         }
         item {
-            val resuming = progress.session?.lessonId == recommended?.id?.name &&
-                progress.session?.kind == SessionKind.LESSON.name
+            val resuming = recommended != null &&
+                progress.unfinished(SessionKind.LESSON, recommended.id) != null
             NowPanel(
                 recommended, resuming, mode, onModeChange,
                 onOpen = { recommended?.let { open(it.id) } },
                 modifier = inset,
             )
         }
-        val reviewing = progress.session?.kind == SessionKind.REVIEW.name
+        val reviewing = progress.unfinished(SessionKind.REVIEW) != null
         if (due > 0 || reviewing) {
             item { ReviewRow(due, onOpenReview, inset.padding(top = 12.dp)) }
         }

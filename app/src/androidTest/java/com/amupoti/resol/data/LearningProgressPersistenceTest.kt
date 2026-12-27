@@ -52,7 +52,11 @@ class LearningProgressPersistenceTest {
                 rule.onNodeWithContentDescription("Back to lessons").performClick()
                 rule.onNodeWithTag("recommended").performScrollTo().performClick()
                 rule.onNodeWithTag("option_0").assertExists()
-                assertEquals(before, app.progressRepository.progress.value)
+                // The first option may have been the right one: then the lesson goes on.
+                val left = before.session!!
+                val solved = left.results.values.single().solved
+                val expected = left.copy(index = left.index + if (solved) 1 else 0)
+                assertEquals(before.copy(session = expected), app.progressRepository.progress.value)
             }
         } finally {
             settings.saveLanguage(AppLanguage.CATALAN)

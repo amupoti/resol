@@ -181,7 +181,12 @@ fun LessonMaker.tension(keys: List<TonalContext>, altered: Boolean, askName: Boo
     val possible = TENSIONS.filter { simple(above(chord.root, it)) }
     val asked = possible.filter { (it.label.first().isDigit()) != altered }.random(random)
     val note = raw("${above(chord.root, asked)}")
-    val others = (possible - asked).shuffled(random)
+    // The altered ones come in a later lesson: until then, notes of the chord complete the options.
+    val others = if (altered) {
+        (possible - asked).shuffled(random)
+    } else {
+        possible.filter { it.label.first().isDigit() && it != asked } + listOf(Interval(5, 7), Interval(3, 4))
+    }
     choice(
         "tension$askName:${asked.label}:${key.tonic}",
         prompt = res(

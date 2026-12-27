@@ -40,8 +40,8 @@
     <string name="degree_seventh">seventh</string>
     <string name="hint_major">A symbol with nothing after it is a major chord: major third and perfect fifth.</string>
     <string name="hint_minor">The small m lowers the third by a semitone.</string>
-    <string name="hint_dominant_seventh">A plain 7 is the minor seventh: two semitones below the root.</string>
-    <string name="hint_major_seventh">“maj7” is the major seventh: one semitone below the root.</string>
+    <string name="hint_dominant_seventh">A plain 7 is the minor seventh: two semitones below the upper root.</string>
+    <string name="hint_major_seventh">“maj7” is the major seventh: one semitone below the upper root.</string>
     <string name="lesson_check">Check</string>
     <string name="lesson_continue">Continue</string>
     <string name="lesson_retry">Try again</string>
@@ -178,4 +178,5 @@
     <string name="progress_replace_title">Replace your progress?</string>
     <string name="progress_replace_body">The file has %1$s lessons done and here there are %2$s. What is here will be lost unless you exported it first.</string>
     <string name="progress_replace">Replace</string>
+    <string name="sound_blocked">No sound right now: another app or a call is using the audio. Try again when it ends.</string>
 </resources>

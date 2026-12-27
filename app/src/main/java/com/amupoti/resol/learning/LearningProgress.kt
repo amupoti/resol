@@ -14,6 +14,8 @@ data class SkillProgress(
     val level: Int = 0,
     val lastAttempt: Long? = null,
     val lastLevelUp: Long? = null,
+    /** Several mistakes in one lesson take away a single level. */
+    val lastLevelDown: Long? = null,
     val due: Long? = null,
     val lastHelped: Boolean = false,
     /** A mistake that no later review has made up for yet. */
@@ -21,12 +23,12 @@ data class SkillProgress(
     val attempts: Int = 0,
     val correct: Int = 0,
 ) {
-    val consolidated: Boolean get() = level == MAX_LEVEL
+    val consolidated: Boolean get() = level >= CONSOLIDATED
 
     /** A date too far ahead can only come from a clock that was wrong: due as well. */
     fun isDue(today: LocalDate): Boolean {
         val wait = (due ?: return false) - today.toEpochDay()
-        return wait <= 0 || wait > DAYS.last()
+        return wait <= 0 || wait > maxOf(7, DAYS[level.coerceIn(0, MAX_LEVEL)])
     }
 
     /** Only the first answer to each question counts; see the level table in the plan. */
@@ -40,7 +42,10 @@ data class SkillProgress(
         )
         return when (outcome) {
             Outcome.WRONG -> base.copy(
-                level = (level - 1).coerceAtLeast(0), due = day + 1, pendingMistake = true,
+                level = if (lastLevelDown == day) level else (level - 1).coerceAtLeast(0),
+                lastLevelDown = day,
+                due = day + 1,
+                pendingMistake = true,
             )
             Outcome.HELPED -> base.copy(due = day + 1)
             Outcome.CORRECT -> {
@@ -60,8 +65,11 @@ data class SkillProgress(
     }
 
     companion object {
-        const val MAX_LEVEL = 3
-        private val DAYS = longArrayOf(1, 1, 3, 7)
+        private const val CONSOLIDATED = 3
+
+        /** With the whole course done, short intervals alone would never let the queue empty. */
+        private val DAYS = longArrayOf(1, 1, 3, 7, 14, 30, 60)
+        val MAX_LEVEL = DAYS.lastIndex
     }
 }
 
@@ -87,7 +95,15 @@ data class SavedSession(
     val questions: List<String>,
     val kind: String = SessionKind.LESSON.name,
     val skills: List<String> = emptyList(),
-)
+) {
+    /** There is at most one unfinished session of each lesson, and one review. */
+    val slot: String get() = slot(kind, lessonId)
+    val started: Boolean get() = index > 0 || results.isNotEmpty()
+
+    companion object {
+        fun slot(kind: String, lessonId: String) = "$kind:$lessonId"
+    }
+}
 
 /** The whole stored document. New fields need a default value. */
 @Serializable
@@ -95,8 +111,23 @@ data class LearningProgress(
     val format: Int = FORMAT,
     val lessons: Map<String, LessonProgress> = emptyMap(),
     val skills: Map<String, SkillProgress> = emptyMap(),
+    /** The one used last. */
     val session: SavedSession? = null,
+    /** Others left halfway, by [SavedSession.slot]. */
+    val paused: Map<String, SavedSession> = emptyMap(),
 ) {
+    fun unfinished(kind: SessionKind, id: LessonId? = null): SavedSession? {
+        val slot = SavedSession.slot(kind.name, id?.name.orEmpty())
+        return session?.takeIf { it.slot == slot } ?: paused[slot]
+    }
+
+    /** Opening another lesson keeps the one that was halfway. */
+    fun withSession(current: SavedSession): LearningProgress {
+        val before = session?.takeIf { it.slot != current.slot && it.started }
+        val others = if (before == null) paused else paused + (before.slot to before)
+        return copy(session = current, paused = others - current.slot)
+    }
+
     fun lesson(id: LessonId): LessonProgress? = lessons[id.name]
 
     fun isCompleted(id: LessonId): Boolean = (lesson(id)?.timesCompleted ?: 0) > 0

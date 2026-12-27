@@ -298,6 +298,17 @@
   es verifica en local. El README explica com es publica una versió.
 - Historial i fitxers revisats: cap secret. Fora les rutes locals dels documents.
 
+### Corregir el que ha trobat la revisió — 2026-12-27, verificada
+
+- Cap altra resolució bona surt com a error (G02, G04, J04 i la resta); G04 parla de cadena.
+- A10 i J01 només ofereixen el que ja s'ha ensenyat. A i B no repeteixen preguntes.
+- El baix escrit per graus sona per graus; el teclat s'eixampla fins a F2 quan cal.
+- Cada lliçó a mitges es conserva encara que se n'obri una altra.
+- Repàs: intervals de 14, 30 i 60 dies, i com a màxim un nivell perdut al dia.
+- Avís quan Android no cedeix l'àudio; un error de lectura no tanca l'app ni esborra res.
+- `ReviewFindingsTest` comprova cada cas en moltes versions. 137 proves unitàries i 34
+  instrumentades passen; lint sense errors.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.

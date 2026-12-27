@@ -23,6 +23,7 @@ import org.junit.Rule
 import org.junit.Test
 
 class SilentPlayer : SoundPlayer {
+    override val blocked = MutableStateFlow(false)
     val requests = mutableListOf<List<SoundStep>>()
     override val playingStep = MutableStateFlow<Int?>(null)
     override fun play(steps: List<SoundStep>) {

@@ -220,17 +220,27 @@ class LessonMaker(
         )
     }
 
-    /** Where a tense chord goes. Each pair is the chord and its resolution. */
-    fun resolve(keys: List<TonalContext>, pairs: List<Pair<String, String>>) = ask {
+    /**
+     * Where a tense chord goes. Each pair is the chord and its resolution. Other places
+     * where it could also go are never offered as mistakes.
+     */
+    fun resolve(
+        keys: List<TonalContext>,
+        pairs: List<Pair<String, String>>,
+        prompt: Int = R.string.ask_resolution,
+    ) = ask {
         val key = key(keys)
         val (tense, target) = pairs.random(random)
         val chord = chord(key, tense)
         val right = chord(key, target)
-        val others = (pairs.map { it.second }.distinct().shuffled(random) + common(key))
-            .map { chord(key, it).symbol }.filter { it != right.symbol && it != chord.symbol }
+        val alsoRight = alsoResolves(key, tense) + right.root.pitchClass
+        val others = (pairs.map { it.second }.distinct().shuffled(random) + common(key) + if (key.minor) "III" else "iii")
+            .map { chord(key, it) }
+            .filter { it.root.pitchClass !in alsoRight && it.symbol != chord.symbol }
+            .map { it.symbol }
         choice(
             "resolve:$tense:$target:${key.tonic}",
-            prompt = res(R.string.ask_resolution, name(key), raw(chord.symbol), roman(tense)),
+            prompt = res(prompt, name(key), raw(chord.symbol), roman(tense)),
             right = raw(right.symbol),
             wrong = others.map(::raw),
             explanation = explainPattern(key, "$tense $target"),
@@ -339,6 +349,19 @@ class LessonMaker(
 
         fun explainPattern(key: TonalContext, pattern: String): Label =
             res(R.string.explain_cadence, name(key), raw(symbols(key, pattern)), roman(pattern))
+
+        /**
+         * Roots of other acceptable resolutions: the tonic that the chord points to, and the
+         * sixth degree above it, where a dominant makes a deceptive cadence.
+         */
+        fun alsoResolves(key: TonalContext, tense: String): Set<Int> {
+            val applied = tense.substringAfter('/', "")
+            if (applied.isEmpty() && !tense.startsWith("V") && !tense.startsWith("iv")) return emptySet()
+            val tonic = chord(key, applied.ifEmpty { if (key.minor) "i" else "I" })
+            val sixth = if (tonic.quality == ChordQuality.MINOR) 8 else 9
+            val home = tonic.root.pitchClass
+            return if (tense.startsWith("V")) setOf(home, (home + sixth) % 12) else setOf(home)
+        }
 
         private fun common(key: TonalContext): List<String> =
             if (key.minor) listOf("i", "iv", "V", "VI") else listOf("I", "ii", "IV", "V", "vi")

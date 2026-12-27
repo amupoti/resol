@@ -366,9 +366,9 @@ object AdvancedLessons {
                 R.string.g04_intro_title, R.string.g04_intro_body,
                 show(C, "V7/vi V7/ii V7/V V7 I", showNumerals = true),
             )
-            resolve(EASY, CHAIN)
+            resolve(EASY, CHAIN, R.string.ask_chain_next)
             numeral(EASY, patterns, listOf("V7/vi", "V7/ii", "V7/V"))
-            resolve(MEDIUM, CHAIN)
+            resolve(MEDIUM, CHAIN, R.string.ask_chain_next)
             chords(MEDIUM, patterns)
             transpose(ALL, patterns)
             romans(ALL, patterns)

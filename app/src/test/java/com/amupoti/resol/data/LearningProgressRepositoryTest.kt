@@ -57,6 +57,18 @@ class LearningProgressRepositoryTest {
     }
 
     @Test
+    fun aFileThatTheDiskDoesNotReturnIsNeverOverwritten() {
+        // A folder in its place fails to be read as a file does on a broken disk.
+        file.mkdir()
+        File(file, "inside").writeText("old progress")
+        val repository = repository()
+        assertTrue(repository.startedFromUnreadableFile)
+        repository.update { it.copy(session = session) }
+        val kept = folder.root.walk().single { it.name == "inside" }
+        assertEquals("old progress", kept.readText())
+    }
+
+    @Test
     fun aNewerFormatIsNotOverwritten() {
         file.writeText("""{"format":99,"lessons":{}}""")
         assertTrue(repository().startedFromUnreadableFile)

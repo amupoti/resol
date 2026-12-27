@@ -31,7 +31,7 @@
     <string name="a07_intro_body">La tercera decide si un acorde es mayor o menor. En un acorde suspendido no está: otra nota ocupa su lugar.\n\n{Csus4}: {C}, {F}, {G}, con la cuarta.\n{Csus2}: {C}, {D}, {G}, con la segunda.\n\nA menudo la nota suspendida vuelve después a la tercera.</string>
     <string name="a08_name">Notas añadidas: add9</string>
     <string name="a08_goal">Entender add9 y distinguirlo de sus2 y de las séptimas</string>
-    <string name="a08_intro_title">{A}ñadir no es sustituir</string>
+    <string name="a08_intro_title">Añadir no es sustituir</string>
     <string name="a08_intro_body">{Cadd9} es {C}, {E}, {G} con una {D} arriba. La {D} es la novena: la segunda, una octava más arriba.\n\nEn {Csus2} también hay {D}, pero ha echado a la {E}. Y add9 no lleva séptima: si la hubiera, el símbolo sería otro.</string>
     <string name="a09_name">Bajo e inversiones</string>
     <string name="a09_goal">Interpretar un símbolo con barra, como {C/E}</string>
@@ -267,7 +267,7 @@
     <string name="i04_intro_title">Mismas teclas, otro destino</string>
     <string name="i04_intro_body">{Ab7} tiene {Ab C Eb Gb} y lleva a {Db}. Si escribes {F#} en lugar de {Gb}, son las mismas teclas pero {F#} ahora quiere subir a {G}, mientras {Ab} baja a {G}.\n\nEso es una sexta aumentada. Se escribe +6 y en {C} mayor lleva a {G}, el V. Aquí la verás como {Ab(#6)}.</string>
     <string name="i04_dim_title">Un acorde, cuatro puertas</string>
-    <string name="i04_dim_body">{Bdim7} divide la octava en cuatro partes iguales. Por eso cualquiera de sus notas puede hacer de sensible.\n\nSi la sensible es {B}, sube a {C}. Si es {D}, sube a {Eb}. Si es {F}, sube a {Gb}. El oído no sabe adónde irá hasta que resuelve.</string>
+    <string name="i04_dim_body">{Bdim7} divide la octava en cuatro partes iguales. Por eso cualquiera de sus notas puede hacer de sensible.\n\nSi la sensible es {B}, sube a {C}. Si es {D}, sube a {Eb}. Si es {F}, sube a {Gb}. Y si es {Ab}, que entonces se escribe {G#}, sube a {A}. El oído no sabe adónde irá hasta que resuelve.</string>
     <string name="i04_return_title">Ir y volver</string>
     <string name="i04_return_body">{C}, {Eb7}, {Ab}: ya estás lejos, en bVI. Para volver, añade {F#} a {Ab}: se vuelve +6, se abre hacia {G7} y estás en {C}.\n\nEs un viaje de seis acordes que empieza y acaba en casa.</string>
     <string name="j01_name">Novenas y decimoterceras</string>

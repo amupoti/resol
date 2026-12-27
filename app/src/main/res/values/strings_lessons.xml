@@ -267,7 +267,7 @@
     <string name="i04_intro_title">Mateixes tecles, un altre destí</string>
     <string name="i04_intro_body">{Ab7} té {Ab C Eb Gb} i porta a {Db}. Si escrius {F#} en lloc de {Gb}, són les mateixes tecles però {F#} ara vol pujar a {G}, mentre {Ab} baixa a {G}.\n\nAixò és una sexta augmentada. S\'escriu +6 i en {C} major porta a {G}, el V. Aquí la veuràs com a {Ab(#6)}.</string>
     <string name="i04_dim_title">Un acord, quatre portes</string>
-    <string name="i04_dim_body">{Bdim7} divideix l\'octava en quatre parts iguals. Per això qualsevol de les seves notes pot fer de sensible.\n\nSi la sensible és {B}, puja a {C}. Si és {D}, puja a {Eb}. Si és {F}, puja a {Gb}. L\'oïda no sap cap a on anirà fins que resol.</string>
+    <string name="i04_dim_body">{Bdim7} divideix l\'octava en quatre parts iguals. Per això qualsevol de les seves notes pot fer de sensible.\n\nSi la sensible és {B}, puja a {C}. Si és {D}, puja a {Eb}. Si és {F}, puja a {Gb}. I si és {Ab}, que aleshores s\'escriu {G#}, puja a {A}. L\'oïda no sap cap a on anirà fins que resol.</string>
     <string name="i04_return_title">Anar i tornar</string>
     <string name="i04_return_body">{C}, {Eb7}, {Ab}: ja ets lluny, a bVI. Per tornar, afegeix {F#} a {Ab}: es torna +6, s\'obre cap a {G7} i ets a {C}.\n\nÉs un viatge de sis acords que comença i acaba a casa.</string>
     <string name="j01_name">Novenes i tretzenes</string>

@@ -47,6 +47,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
@@ -94,6 +96,17 @@ fun LessonScreen(ui: LessonUiState, viewModel: LessonViewModel, onExit: () -> Un
         val messageHeight = maxHeight * 0.38f
         Column(Modifier.fillMaxSize()) {
             LessonTopBar(session.index, session.lesson.activities.size, onExit)
+            val soundBlocked by viewModel.soundBlocked.collectAsStateWithLifecycle()
+            if (soundBlocked) {
+                Text(
+                    stringResource(R.string.sound_blocked),
+                    Modifier
+                        .padding(horizontal = 20.dp, vertical = 8.dp)
+                        .testTag("sound_blocked")
+                        .semantics { liveRegion = LiveRegionMode.Polite },
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
             val scroll = rememberScrollState()
             LaunchedEffect(session.index) { scroll.scrollTo(0) }
             Column(

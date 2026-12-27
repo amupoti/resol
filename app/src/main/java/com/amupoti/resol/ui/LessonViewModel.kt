@@ -58,26 +58,24 @@ class LessonViewModel(
         kind: SessionKind = SessionKind.LESSON,
         seed: Long = Random.nextLong(),
     ) {
-        val session = repository.progress.value.session
-            ?.takeIf { it.lessonId == id.name && it.kind == kind.name }
+        val session = repository.progress.value.unfinished(kind, id)
             ?.let(LessonSession::restore)
             ?: LessonSession.start(id, seed, kind)
         this.mode = mode
-        moveTo(session.adapt(mode))
+        moveTo(session.resume(mode))
     }
 
     /** What is due, or the review that was interrupted. Does nothing if both are empty. */
     fun openReview(mode: PracticeMode, seed: Long = Random.nextLong()) {
         val progress = repository.progress.value
-        val session = progress.session
-            ?.takeIf { it.kind == SessionKind.REVIEW.name }
+        val session = progress.unfinished(SessionKind.REVIEW)
             ?.let(LessonSession::restore)
             ?: ReviewScheduler.queue(progress, today(), mode)
                 .takeIf { it.isNotEmpty() }
                 ?.let { LessonSession.review(it, seed) }
             ?: return
         this.mode = mode
-        moveTo(session.adapt(mode))
+        moveTo(session.resume(mode))
     }
 
     fun skipEar() = _state.value?.let { moveTo(it.session.skipEar(mode)) }
@@ -91,6 +89,9 @@ class LessonViewModel(
     }
 
     fun play(steps: List<SoundStep>) = player.play(steps)
+
+    /** Whether Android refused the last sound, for example during a call. */
+    val soundBlocked: StateFlow<Boolean> get() = player.blocked
 
     fun stopSound() = player.stop()
 
@@ -164,7 +165,7 @@ class LessonViewModel(
             if (session.finished) {
                 it.recordCompletion(session).copy(session = null)
             } else {
-                it.copy(session = session.save())
+                it.withSession(session.save())
             }
         }
         _state.value =

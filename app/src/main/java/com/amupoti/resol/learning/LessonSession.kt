@@ -94,6 +94,10 @@ data class LessonSession(
     fun next(mode: PracticeMode): LessonSession =
         if (canContinue) copy(index = index + 1).adapt(mode) else this
 
+    /** The chosen answer is not stored, so a question already solved gives way to the next. */
+    fun resume(mode: PracticeMode): LessonSession =
+        if (currentResult.solved) next(mode) else adapt(mode)
+
     /** Moves past the activities that this mode leaves out, marking them as skipped. */
     fun adapt(mode: PracticeMode): LessonSession {
         var session = this

@@ -6,7 +6,7 @@
 
 | Comprovació | Resultat |
 | --- | --- |
-| Tests unitaris (`./gradlew test`) | 126 passats |
+| Tests unitaris (`./gradlew test`) | 137 passats |
 | Tests d'instrumentació | 34 passats (els 26 primers, també sense xarxa) |
 | Lint | 0 errors, 18 avisos (sobretot versions noves disponibles) |
 
@@ -27,7 +27,7 @@ Què cobreixen els d'instrumentació:
 - Idioma: primera obertura en català, canvi i persistència.
 - Reprendre una lliçó després de tancar el procés.
 - Progressió: l'acord que sona és el que s'il·lumina.
-- Lliçons C01–K05: llegida una mostra de preguntes i respostes de cada una.
+- Lliçons C01–K07: llegida una mostra de preguntes i respostes de cada una.
 
 ## Pendent
 

@@ -284,6 +284,8 @@ cada resposta, no només al final de la lliçó.
 - **Sessió interrompuda:** desar l'ID estable de l'activitat, la pregunta concreta
   generada i les respostes fetes, no només la posició. Si la versió de contingut de
   la lliçó ha canviat, reiniciar la sessió i conservar el progrés per concepte.
+- **Diverses sessions:** cada lliçó a mitges conserva la seva; obrir-ne una altra no
+  l'esborra.
 - **Una sola font d'escriptura:** un únic repositori per procés que serialitza les
   escriptures. `MainActivity` és `singleTop` i l'intent del recordatori reutilitza
   la instància oberta, perquè dues pantalles no se sobreescriguin el progrés.
@@ -310,12 +312,13 @@ consolidació és un dia natural local: el nivell puja com a màxim un cop al di
 | 1 | Un encert | Al cap d'1 dia |
 | 2 | Dos encerts en dies diferents | Al cap de 3 dies |
 | 3 | Consolidada | Al cap de 7 dies |
+| 4, 5 i 6 | Consolidada i repassada | Al cap de 14, 30 i 60 dies |
 
 - **Encert sense ajuda:** puja un nivell si el concepte és nou o el repàs ja toca;
-  si s'encerta abans de la data, no canvia ni el nivell ni la data. Al nivell 3
-  es manté i es torna a programar al cap de 7 dies.
+  si s'encerta abans de la data, no canvia ni el nivell ni la data. Al nivell 6
+  es manté i es torna a programar al cap de 60 dies.
 - **Encert amb ajuda:** no canvia el nivell; repàs l'endemà.
-- **Error al primer intent:** baixa un nivell, amb mínim 0; repàs l'endemà amb
+- **Error al primer intent:** baixa un nivell com a màxim un cop al dia, amb mínim 0; repàs l'endemà amb
   prioritat. Corregir-lo tot seguit no torna a pujar el nivell.
 - **Canvi de data o zona horària:** si la data actual no és posterior a la de
   l'últim augment, el nivell no puja.

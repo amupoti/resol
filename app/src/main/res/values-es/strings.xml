@@ -40,8 +40,8 @@
     <string name="degree_seventh">séptima</string>
     <string name="hint_major">Un símbolo sin nada más es un acorde mayor: tercera mayor y quinta justa.</string>
     <string name="hint_minor">La m minúscula baja la tercera un semitono.</string>
-    <string name="hint_dominant_seventh">El 7 solo es la séptima menor: dos semitonos por debajo de la fundamental.</string>
-    <string name="hint_major_seventh">«maj7» es la séptima mayor: un semitono por debajo de la fundamental.</string>
+    <string name="hint_dominant_seventh">El 7 solo es la séptima menor: dos semitonos por debajo de la fundamental de arriba.</string>
+    <string name="hint_major_seventh">«maj7» es la séptima mayor: un semitono por debajo de la fundamental de arriba.</string>
     <string name="lesson_check">Comprobar</string>
     <string name="lesson_continue">Continuar</string>
     <string name="lesson_retry">Vuelve a intentarlo</string>
@@ -178,4 +178,5 @@
     <string name="progress_replace_title">¿Sustituir el progreso?</string>
     <string name="progress_replace_body">El archivo tiene %1$s lecciones hechas y aquí hay %2$s. Lo que hay aquí se perderá si no lo has exportado antes.</string>
     <string name="progress_replace">Sustituir</string>
+    <string name="sound_blocked">Ahora no puedo sonar: otra app o una llamada tiene el audio. Vuelve a probarlo cuando termine.</string>
 </resources>

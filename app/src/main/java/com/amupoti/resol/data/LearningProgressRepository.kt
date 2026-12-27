@@ -22,12 +22,24 @@ class LearningProgressStore(private val file: File) {
         encodeDefaults = true
     }
 
+    /** The old file could be neither read nor moved, and saving would destroy it. */
+    private var stuck = false
+
     /** A file that cannot be understood is set aside, never overwritten. */
     fun load(): Loaded {
         if (!file.exists()) return Loaded(LearningProgress(), null)
-        decode(file.readText())?.let { return Loaded(it, null) }
+        try {
+            decode(file.readText())?.let { return Loaded(it, null) }
+        } catch (_: IOException) {
+            // The disk would not give it back; it is set aside like a damaged one.
+        }
         val copy = freeName()
-        Files.move(file.toPath(), copy.toPath())
+        try {
+            Files.move(file.toPath(), copy.toPath())
+        } catch (_: IOException) {
+            stuck = true
+            return Loaded(LearningProgress(), file)
+        }
         return Loaded(LearningProgress(), copy)
     }
 
@@ -43,6 +55,7 @@ class LearningProgressStore(private val file: File) {
     }
 
     fun save(progress: LearningProgress) {
+        if (stuck) throw IOException("The previous progress could not be set aside")
         val temporary = File(file.parentFile, file.name + ".tmp")
         FileOutputStream(temporary).use {
             it.write(encode(progress).toByteArray())

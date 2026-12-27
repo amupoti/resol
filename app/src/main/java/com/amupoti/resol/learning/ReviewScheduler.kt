@@ -44,21 +44,26 @@ object ReviewLessons {
     private const val CONTENT_VERSION = 1
     private const val MIN_QUESTIONS = 4
     private const val VARIANTS = 12
+    private const val MAX_TRIES = 12
 
     fun create(skills: List<Skill>, seed: Long): Lesson {
         val random = Random(seed)
         val make = ExerciseFactory(random)
         val harmony = HarmonyExercises(random)
         val count = if (skills.isEmpty()) 0 else maxOf(skills.size, MIN_QUESTIONS)
+        val asked = mutableSetOf<String>()
         return Lesson(
             id = null,
             kind = SessionKind.REVIEW,
             contentVersion = CONTENT_VERSION,
             activities = List(count) {
                 val skill = skills[it % skills.size]
-                HarmonyLessons.question("r$it", skill, harmony, random.nextInt(VARIANTS))
+                fun ask() = HarmonyLessons.question("r$it", skill, harmony, random.nextInt(VARIANTS))
                     ?: AdvancedLessons.question("r$it", skill, random)
                     ?: question("r$it", skill, make)
+                var exercise = ask()
+                repeat(MAX_TRIES) { if (exercise.key in asked) exercise = ask() }
+                exercise.also { asked += it.key }
             },
         )
     }
