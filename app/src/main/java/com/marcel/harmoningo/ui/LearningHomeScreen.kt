@@ -18,14 +18,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.marcel.harmoningo.R
+import com.marcel.harmoningo.audio.SoundStep
 import com.marcel.harmoningo.music.Chord
+import com.marcel.harmoningo.music.ChordBuilder
 import com.marcel.harmoningo.music.ChordQuality
 import com.marcel.harmoningo.music.Letter
 import com.marcel.harmoningo.music.NoteName
 import com.marcel.harmoningo.ui.components.ChordCard
+import com.marcel.harmoningo.ui.components.ListenButtons
 
 @Composable
-fun LearningHomeScreen(modifier: Modifier = Modifier) {
+fun LearningHomeScreen(onPlay: (List<SoundStep>) -> Unit, modifier: Modifier = Modifier) {
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -65,7 +68,10 @@ fun LearningHomeScreen(modifier: Modifier = Modifier) {
             }
         }
         items(listOf(ChordQuality.DOMINANT_SEVENTH, ChordQuality.MAJOR_SEVENTH)) { quality ->
-            ChordCard(Chord(NoteName(Letter.C), quality))
+            val chord = Chord(NoteName(Letter.C), quality)
+            ChordCard(chord) {
+                ListenButtons(ChordBuilder.build(chord).map { it.note }, onPlay)
+            }
         }
     }
 }

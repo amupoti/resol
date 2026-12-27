@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.marcel.harmoningo.audio.SoundStep
 import com.marcel.harmoningo.data.SettingsRepository
 import com.marcel.harmoningo.model.AppLanguage
 import com.marcel.harmoningo.model.ThemePreference
@@ -66,6 +67,13 @@ class MainActivity : ComponentActivity() {
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLanguageController.wrap(newBase))
+    }
+
+    private val soundPlayer get() = (application as HarmoningoApplication).soundPlayer
+
+    override fun onStop() {
+        soundPlayer.stop()
+        super.onStop()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -89,6 +97,7 @@ class MainActivity : ComponentActivity() {
                             recreate()
                         }
                     },
+                    onPlay = soundPlayer::play,
                     onRemindersEnabledChange = { enabled ->
                         if (
                             !enabled ||
@@ -203,6 +212,7 @@ private enum class Tab { LEARN, SETTINGS }
 private fun HarmoningoApp(
     state: AppUiState,
     onLanguageChange: (AppLanguage) -> Unit,
+    onPlay: (List<SoundStep>) -> Unit,
     onRemindersEnabledChange: (Boolean) -> Unit,
     onReminderTimeChange: (Int, LocalTime) -> Unit,
     onThemePreferenceChange: (ThemePreference) -> Unit,
@@ -233,7 +243,7 @@ private fun HarmoningoApp(
     ) { padding ->
         Box(modifier = Modifier.fillMaxSize().padding(padding)) {
             when (tab) {
-                Tab.LEARN -> LearningHomeScreen()
+                Tab.LEARN -> LearningHomeScreen(onPlay)
                 Tab.SETTINGS -> SettingsScreen(
                     settings = state.reminderSettings,
                     themePreference = state.themePreference,

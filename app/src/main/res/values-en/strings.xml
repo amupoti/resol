@@ -45,4 +45,6 @@
     <string name="key_extra">not in the chord</string>
     <string name="key_missing">missing</string>
     <string name="key_description">%1$s, octave %2$d</string>
+    <string name="listen_chord">Play the chord</string>
+    <string name="listen_notes">Note by note</string>
 </resources>

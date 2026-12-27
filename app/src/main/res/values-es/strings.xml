@@ -45,4 +45,6 @@
     <string name="key_extra">sobra</string>
     <string name="key_missing">falta</string>
     <string name="key_description">%1$s, octava %2$d</string>
+    <string name="listen_chord">Escuchar el acorde</string>
+    <string name="listen_notes">Nota a nota</string>
 </resources>

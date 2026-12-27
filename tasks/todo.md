@@ -125,6 +125,8 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
 
 ### [ ] T05 — Escoltar exactament les notes mostrades
 
+> Implementada; **pendent de comprovar:** escolta real de C7/Cmaj7 en un mòbil i amb auriculars.
+
 - **Objectiu:** validar aviat l'àudio offline d'acords i notes successives.
 - **Dependències:** T03, T04.
 - **Fitxers:** `M/audio/NoteSynthesizer.kt`, `M/audio/ChordPlayer.kt`,
