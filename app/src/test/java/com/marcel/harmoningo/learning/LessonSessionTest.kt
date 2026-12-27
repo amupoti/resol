@@ -60,8 +60,8 @@ class LessonSessionTest {
             }
             session = session.next()
         }
-        assertEquals(7, session.exerciseCount)
-        assertEquals(7, session.firstTryCount)
+        assertEquals(9, session.exerciseCount)
+        assertEquals(9, session.firstTryCount)
     }
 
     @Test

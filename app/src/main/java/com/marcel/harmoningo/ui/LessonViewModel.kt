@@ -10,7 +10,6 @@ import com.marcel.harmoningo.learning.Feedback
 import com.marcel.harmoningo.learning.KeysExercise
 import com.marcel.harmoningo.learning.LessonId
 import com.marcel.harmoningo.learning.LessonSession
-import com.marcel.harmoningo.learning.Modality
 import java.time.LocalDate
 import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -75,7 +74,7 @@ class LessonViewModel(
         repository.update { progress ->
             val saved = progress.copy(session = session.save())
             if (session.currentResult.attempts > 1) return@update saved
-            saved.recordAnswer(exercise.concept, Modality.THEORY, session.firstOutcome, today())
+            saved.recordAnswer(exercise.concept, exercise.modality, session.firstOutcome, today())
         }
         ui.copy(session = session, feedback = feedback)
     }

@@ -80,4 +80,10 @@
     <string name="keys_missing">Missing: %1$s.</string>
     <string name="keys_extra">Keys that do not belong: %1$s.</string>
     <string name="degree_root">root</string>
+    <string name="ask_ear">What kind of chord do you hear?</string>
+    <string name="hint_ear">Listen note by note and sing the first and the last one: how far apart are they?</string>
+    <string name="quality_major">Major</string>
+    <string name="quality_minor">Minor (m)</string>
+    <string name="quality_dominant_seventh">With a minor seventh (7)</string>
+    <string name="quality_major_seventh">With a major seventh (maj7)</string>
 </resources>

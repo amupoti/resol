@@ -80,4 +80,10 @@
     <string name="keys_missing">Falta: %1$s.</string>
     <string name="keys_extra">Teclas que sobran: %1$s.</string>
     <string name="degree_root">fundamental</string>
+    <string name="ask_ear">¿Qué tipo de acorde oyes?</string>
+    <string name="hint_ear">Escúchalo nota a nota y canta la primera y la última: ¿qué distancia hay?</string>
+    <string name="quality_major">Mayor</string>
+    <string name="quality_minor">Menor (m)</string>
+    <string name="quality_dominant_seventh">Con séptima menor (7)</string>
+    <string name="quality_major_seventh">Con séptima mayor (maj7)</string>
 </resources>

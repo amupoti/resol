@@ -2,6 +2,7 @@ package com.marcel.harmoningo.learning
 
 import androidx.annotation.StringRes
 import com.marcel.harmoningo.music.Chord
+import com.marcel.harmoningo.music.Note
 
 /** Stable identifiers: they are stored with the progress, so never rename them. */
 enum class LessonId { A02 }
@@ -36,6 +37,7 @@ data class Explanation(
 /** Anything with a right answer that the app can check. */
 sealed interface Exercise : Activity {
     val concept: Concept
+    val modality: Modality get() = Modality.THEORY
     val prompt: Label
     val hint: Label
     val explanation: Label
@@ -56,8 +58,16 @@ data class ChoiceExercise(
     override val explanation: Label,
     /** Chord drawn with the question, when seeing it does not give the answer away. */
     val shownChord: Chord? = null,
+    /** With sound this is an ear exercise: nothing on screen may reveal the answer. */
+    val sound: SoundPrompt? = null,
     override val key: String,
-) : Exercise
+) : Exercise {
+    override val modality: Modality
+        get() = if (sound == null) Modality.THEORY else Modality.EAR
+}
+
+/** The chords to hear, in order, each one as concrete notes. */
+data class SoundPrompt(val chords: List<List<Note>>)
 
 /** Build the chord on the on-screen keyboard; any octave is accepted. */
 data class KeysExercise(

@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T09**.
-- Tasques d'aplicació completades: **7 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T10**.
+- Tasques d'aplicació completades: **8 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -115,9 +115,15 @@
   es diu quin paper falta («setena») i quines tecles sobren, sense donar la nota.
 - Tecles de resposta de 48 dp (32 dp les negres), amb desplaçament.
 
+### T09 — 2026-12-27, verificada
+
+- Tests unitaris i d'instrumentació passats (vegeu el recompte a T10); lint 0 errors.
+- El piano, el símbol i la pista de l'acord no apareixen fins que s'encerta; res no
+  sona sol; la llavor reprodueix el mateix so; fonamentals i registre variats (F3–C6).
+
 ## Següent acció exacta
 
-1. Continuar amb T09.
+1. Continuar amb T10.
 
 ## Protocol d'actualització al final d'una tasca
 

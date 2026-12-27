@@ -84,4 +84,10 @@
     <string name="keys_missing">Falta: %1$s.</string>
     <string name="keys_extra">Tecles que sobren: %1$s.</string>
     <string name="degree_root">fonamental</string>
+    <string name="ask_ear">Quin tipus d\'acord sents?</string>
+    <string name="hint_ear">Escolta\'l nota a nota i canta la primera i l\'última: quina distància hi ha?</string>
+    <string name="quality_major">Major</string>
+    <string name="quality_minor">Menor (m)</string>
+    <string name="quality_dominant_seventh">Amb setena menor (7)</string>
+    <string name="quality_major_seventh">Amb setena major (maj7)</string>
 </resources>

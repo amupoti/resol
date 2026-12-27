@@ -94,6 +94,30 @@ class ExerciseFactory(private val random: Random) {
         )
     }
 
+    fun ear(
+        id: String,
+        concept: Concept,
+        quality: ChordQuality,
+        among: List<ChordQuality>,
+    ): ChoiceExercise {
+        val chord = chord(quality)
+        // Lower register only for the roots from F up, so that it never gets muddy.
+        val octave = if (chord.root.pitchClass >= 5 && random.nextBoolean()) 3 else 4
+        val exercise = choice(
+            id, concept, chord,
+            prompt = res(R.string.ask_ear),
+            options = qualityOptions(quality, among).map { Option(res(it.displayName)) },
+            right = res(quality.displayName),
+            type = "ear$octave",
+        )
+        return exercise.copy(
+            shownChord = chord,
+            sound = SoundPrompt(listOf(ChordBuilder.build(chord, octave).map { it.note })),
+            // The usual hint describes this very quality and would give it away.
+            hint = res(R.string.hint_ear),
+        )
+    }
+
     private fun choice(
         id: String,
         concept: Concept,
@@ -154,6 +178,14 @@ class ExerciseFactory(private val random: Random) {
             7 -> R.string.degree_seventh
             else -> error("No name for degree $number")
         }
+
+        val ChordQuality.displayName: Int
+            get() = when (this) {
+                ChordQuality.MAJOR -> R.string.quality_major
+                ChordQuality.MINOR -> R.string.quality_minor
+                ChordQuality.DOMINANT_SEVENTH -> R.string.quality_dominant_seventh
+                ChordQuality.MAJOR_SEVENTH -> R.string.quality_major_seventh
+            }
 
         val ChordQuality.hint: Int
             get() = when (this) {

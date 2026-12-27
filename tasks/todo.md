@@ -197,7 +197,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
   conjunt en una altra octava i interacció accessible en pantalla estreta.
 - **Mida:** M.
 
-### [ ] T09 — Practicar oïda sense pistes visuals
+### [x] T09 — Practicar oïda sense pistes visuals
 
 - **Objectiu:** identificar qualitats d'acord a partir del so.
 - **Dependències:** T07, T08.

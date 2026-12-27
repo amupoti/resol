@@ -14,7 +14,7 @@ import kotlin.random.Random
 /** Itinerary A: reading and building chords. */
 object SymbolLessons {
     /** Raise it when activities change: interrupted sessions of older versions restart. */
-    const val CONTENT_VERSION = 2
+    const val CONTENT_VERSION = 3
 
     fun create(id: LessonId, seed: Long): Lesson {
         val make = ExerciseFactory(Random(seed))
@@ -42,6 +42,8 @@ object SymbolLessons {
             make.symbol("symbolmaj7", concept, MAJOR_SEVENTH, known),
             make.keys("keys7", concept, DOMINANT_SEVENTH),
             make.keys("keysmaj7", concept, MAJOR_SEVENTH),
+            make.ear("ear7", concept, DOMINANT_SEVENTH, listOf(DOMINANT_SEVENTH, MAJOR_SEVENTH)),
+            make.ear("earmaj7", concept, MAJOR_SEVENTH, listOf(MAJOR, DOMINANT_SEVENTH, MAJOR_SEVENTH)),
         )
     }
 }

@@ -44,6 +44,7 @@ import com.marcel.harmoningo.learning.Explanation
 import com.marcel.harmoningo.learning.Feedback
 import com.marcel.harmoningo.learning.KeysExercise
 import com.marcel.harmoningo.learning.Label
+import com.marcel.harmoningo.learning.SoundPrompt
 import com.marcel.harmoningo.music.ChordBuilder
 import com.marcel.harmoningo.ui.components.ChordCard
 import com.marcel.harmoningo.ui.components.KeyMark
@@ -135,7 +136,12 @@ private fun ChoiceContent(
     viewModel: LessonViewModel,
 ) {
     Heading(exercise.prompt.resolve())
-    exercise.shownChord?.let { chord ->
+    exercise.sound?.let { sound -> EarPrompt(sound, viewModel) }
+    // The keys of an ear exercise appear only after it has been solved.
+    val chord = exercise.shownChord.takeIf {
+        exercise.sound == null || ui.session.currentResult.solved
+    }
+    if (chord != null) {
         val tones = ChordBuilder.build(chord)
         PianoKeyboard(PianoLayout.rangeFor(tones.map { it.note.midi }), toneMarks(tones))
     }
@@ -172,6 +178,12 @@ private fun ChoiceContent(
             }
         }
     }
+}
+
+@Composable
+private fun EarPrompt(sound: SoundPrompt, viewModel: LessonViewModel) {
+    val notes = sound.chords.single()
+    ListenButtons(notes, viewModel::play)
 }
 
 @Composable
