@@ -110,7 +110,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
   les respostes esperades dels tests.
 - **Mida:** M.
 
-### [ ] T04 — Mostrar els acords al piano
+### [x] T04 — Mostrar els acords al piano
 
 - **Objectiu:** un piano Compose de demostració per veure i relacionar les notes.
 - **Dependències:** T02, T03.

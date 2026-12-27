@@ -40,4 +40,9 @@
     <string name="close">Cerrar</string>
     <string name="changelog_item">- %1$s</string>
     <string name="changelog_v100_initial_release">Primera versión de prueba.</string>
+    <string name="key_in_chord">nota del acorde</string>
+    <string name="key_selected">seleccionada</string>
+    <string name="key_extra">sobra</string>
+    <string name="key_missing">falta</string>
+    <string name="key_description">%1$s, octava %2$d</string>
 </resources>

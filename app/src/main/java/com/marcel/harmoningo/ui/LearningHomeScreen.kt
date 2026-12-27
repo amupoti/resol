@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -17,6 +18,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.marcel.harmoningo.R
+import com.marcel.harmoningo.music.Chord
+import com.marcel.harmoningo.music.ChordQuality
+import com.marcel.harmoningo.music.Letter
+import com.marcel.harmoningo.music.NoteName
+import com.marcel.harmoningo.ui.components.ChordCard
 
 @Composable
 fun LearningHomeScreen(modifier: Modifier = Modifier) {
@@ -57,6 +63,9 @@ fun LearningHomeScreen(modifier: Modifier = Modifier) {
                     )
                 }
             }
+        }
+        items(listOf(ChordQuality.DOMINANT_SEVENTH, ChordQuality.MAJOR_SEVENTH)) { quality ->
+            ChordCard(Chord(NoteName(Letter.C), quality))
         }
     }
 }

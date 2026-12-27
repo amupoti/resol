@@ -136,6 +136,8 @@ private fun AppTheme(
             surface = Color(0xFF0E1513),
             surfaceVariant = Color(0xFF3F4946),
             outline = Color(0xFF89938F),
+            surfaceContainerLow = Color(0xFF17201D),
+            surfaceContainer = Color(0xFF1B2522),
         )
     } else {
         lightColorScheme(
@@ -150,6 +152,8 @@ private fun AppTheme(
             surface = Color(0xFFF5FBF8),
             surfaceVariant = Color(0xFFDAE5E1),
             outline = Color(0xFF6F7976),
+            surfaceContainerLow = Color(0xFFE9F3EF),
+            surfaceContainer = Color(0xFFE3EEEA),
         )
     }
     val systemBarColor = Color.Transparent.toArgb()

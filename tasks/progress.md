@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T04**.
-- Tasques d'aplicació completades: **3 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T05**.
+- Tasques d'aplicació completades: **4 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -79,9 +79,15 @@
 - `test lint assembleDebug`: suite completa passada (15 tests); lint 0 errors.
 - Notes esperades escrites a mà sobre C, D, F, Bb, A, Eb, G#, Gb i B.
 
+### T04 — 2026-12-27, verificada
+
+- 18 tests unitaris i 2 d'instrumentació passats a l'emulador API 37; lint 0 errors.
+- Comprovat amb captura i amb amplada de 328 dp: C7 i Bmaj7 hi caben sencers.
+- Espresso 3.7.0 fixat: el que porta Compose falla a API 37 (`InputManager.getInstance`).
+
 ## Següent acció exacta
 
-1. Continuar amb T04.
+1. Continuar amb T05.
 
 ## Protocol d'actualització al final d'una tasca
 
