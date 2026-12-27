@@ -15,6 +15,7 @@ enum class Route(@param:StringRes val title: Int) {
     MODULATION(R.string.route_modulation),
     JAZZ(R.string.route_jazz),
     CHROMATIC(R.string.route_chromatic),
+    SONGS(R.string.route_songs),
 }
 
 data class LessonInfo(
@@ -94,6 +95,10 @@ object Curriculum {
         LessonInfo(LessonId.K04, Route.CHROMATIC, R.string.k04_name, R.string.k04_goal),
         LessonInfo(LessonId.K05, Route.CHROMATIC, R.string.k05_name, R.string.k05_goal),
         LessonInfo(LessonId.K07, Route.CHROMATIC, R.string.k07_name, R.string.k07_goal),
+        LessonInfo(LessonId.L01, Route.SONGS, R.string.l01_name, R.string.l01_goal),
+        LessonInfo(LessonId.L02, Route.SONGS, R.string.l02_name, R.string.l02_goal),
+        LessonInfo(LessonId.L03, Route.SONGS, R.string.l03_name, R.string.l03_goal),
+        LessonInfo(LessonId.L04, Route.SONGS, R.string.l04_name, R.string.l04_goal),
     )
 
     private fun symbols(id: LessonId, name: Int, goal: Int) =

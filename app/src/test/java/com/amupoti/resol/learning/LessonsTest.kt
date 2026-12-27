@@ -35,7 +35,9 @@ class LessonsTest {
             val keys = (0L..60L).flatMap { seed ->
                 Lessons.create(id, seed).activities.filterIsInstance<Exercise>().map { it.key }
             }.toSet()
-            assertTrue("$id has only ${keys.size} questions", keys.size >= 30)
+            // A song has one key and a few chords: variety there means more songs.
+            val enough = if (Curriculum.info(id).route == Route.SONGS) 12 else 30
+            assertTrue("$id has only ${keys.size} questions", keys.size >= enough)
         }
     }
 

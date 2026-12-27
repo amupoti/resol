@@ -321,6 +321,10 @@
 
 Demanat per Marcel després de provar la 1.0.0: calia massa scroll per respondre. Les opcions i els acords per harmonitzar queden fixos a baix, sobre el botó, i les respostes curtes van de dues en dues. Les progressions i el cercle ocupen menys. Mesurat en les 518 preguntes a 360x720 dp: cap resposta queda fora de la pantalla. Amb lletra molt gran o finestres baixes tornen a anar dins de l'scroll. `AnswersInSightTest` ho comprova. 137 proves unitàries i 35 instrumentades correctes, lint 0 errors.
 
+### Afegir anàlisi de cançons conegudes — 2026-12-27, verificada
+
+Demanat per Marcel: ruta L amb 4 lliçons i 19 cançons (major, menor, dominants secundàries, acords prestats). Per a cada cançó: tonalitat, paper d'un acord i tots els graus, amb enllaç a YouTube. Només títol, artista i una progressió curta. Títol i canal de cada enllaç comprovats amb YouTube; acords i to contrastats amb fonts publicades, no d'oïda (`docs/songs.md`). 141 proves unitàries i 35 instrumentades correctes, lint 0 errors. Vist a l'emulador: la lliçó L03 i l'enllaç, que obre YouTube.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.

@@ -372,4 +372,24 @@
     <string name="k07_intro_body">You will get a melody and a few chords. There is more than one right answer, and they all count.\n\nThere are only three rules:\n1. Each note must be in its chord.\n2. The chord changes with every note.\n3. End on I, with V or IV just before.\n\nFor example, {E C C G} in {C} major can be {C}, {Am}, {F}, {C}. Listen while you choose: your ear decides too.</string>
     <string name="k07_borrowed_title">Add some colour</string>
     <string name="k07_borrowed_body">Now you also have iv, bVI and bVII, borrowed from the minor key. Use at least one of them, and iv can also prepare the ending.\n\nIn {C} major, under {D} you can place {Bb} instead of {G}. The note is the same and the colour changes completely.</string>
+    <string name="l01_name">Songs in major</string>
+    <string name="l01_goal">Find the key and the function of the chords in songs you know</string>
+    <string name="l01_hint">Look for the chord that sounds like home. Then count the other degrees from there.</string>
+    <string name="l01_intro_title">Analyse real songs</string>
+    <string name="l01_intro_body">Each song comes with its title and a few chords. Go in this order:\n1. Find the key: where does the music rest?\n2. See what function each chord has.\n3. Write all the degrees.\n\nFor example, {C}, {G}, {Am}, {F} in {C} major is I, V, vi, IV.\n\nThe YouTube button opens the song, if you are online. The chords are simplified: the recording may add notes.</string>
+    <string name="l02_name">Songs in minor</string>
+    <string name="l02_goal">Recognise the degrees of the minor mode in well-known songs</string>
+    <string name="l02_hint">The first chord is the tonic in all these songs. Count the degrees of the minor scale from there.</string>
+    <string name="l02_intro_title">When home is minor</string>
+    <string name="l02_intro_body">In minor, many chords come from the natural scale: III, VI and VII are major.\n\nWatch two degrees that can change:\n• Major V, with the leading tone, instead of minor v.\n• Major IV, with the raised sixth, instead of minor iv.\n\nIn {A} minor, {Am}, {G}, {F}, {E} walks down to the dominant: i, VII, VI, V.</string>
+    <string name="l03_name">Secondary dominants in songs</string>
+    <string name="l03_goal">Find where a chord from outside the key points to</string>
+    <string name="l03_hint">Go down a fifth from the dominant seventh: that is the chord it points to.</string>
+    <string name="l03_intro_title">The chord that pulls</string>
+    <string name="l03_intro_body">When a 7 chord is not the V of the key, it is often the dominant of another degree.\n\nIn {C} major, {E7} has {G#}, which rises to {A}. That is why {E7} is V7/vi and pulls towards {Am}.\n\nLook at the chord that follows: it usually confirms the answer.</string>
+    <string name="l04_name">Borrowed chords in songs</string>
+    <string name="l04_goal">Recognise the minor iv and the bVII in well-known songs</string>
+    <string name="l04_hint">Look for the chord with notes outside the major scale and compare it with the minor key of the same name.</string>
+    <string name="l04_intro_title">The colour of the minor key</string>
+    <string name="l04_intro_body">Many songs in major take chords from the minor key of the same name.\n\nIn {C} major:\n• {Fm} is iv. It often follows {F}, and only one note changes: {A} falls to {Ab}.\n• {Bb} is bVII. It often goes to IV and then to I.\n\nNot everything from outside is borrowed: a major III or a I7 can also be the dominant of another degree.</string>
 </resources>

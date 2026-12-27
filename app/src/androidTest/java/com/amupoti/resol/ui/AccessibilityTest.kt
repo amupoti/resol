@@ -101,6 +101,7 @@ class AccessibilityTest {
             at(LessonId.J06) { it is Explanation },
             at(LessonId.K07) { it is HarmonizeExercise }.apply { listOf(0, 3, 1, 1).forEach(::placeChord); check() },
             at(LessonId.K02) { it is ChoiceExercise && it.progression != null },
+            at(LessonId.L02) { it is ChoiceExercise },
         )
         var scene by mutableIntStateOf(0)
         rule.setContent {

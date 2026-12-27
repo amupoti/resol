@@ -82,6 +82,7 @@ import com.amupoti.resol.ui.components.PianoKeyboard
 import com.amupoti.resol.ui.components.PianoLayout
 import com.amupoti.resol.ui.components.PlayButton
 import com.amupoti.resol.ui.components.ProgressionView
+import com.amupoti.resol.ui.components.SongCard
 import com.amupoti.resol.ui.components.ToneRow
 import com.amupoti.resol.ui.components.toneMarks
 
@@ -225,6 +226,7 @@ private fun ChoiceContent(
     viewModel: LessonViewModel,
 ) {
     Heading(exercise.prompt.highlighted())
+    exercise.song?.let { SongCard(it, viewModel::stopSound) }
     val solved = ui.session.currentResult.solved
     // Once solved, the progression takes over: it plays the same chords and shows them.
     if (!solved || exercise.progression == null) {

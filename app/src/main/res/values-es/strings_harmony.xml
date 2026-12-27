@@ -231,4 +231,5 @@
     <string name="harmonize_cadence">Antes del final, prepáralo con uno de estos: %1$s.</string>
     <string name="harmonize_borrowed">Falta un acorde prestado: %1$s.</string>
     <string name="ask_chain_next">En %1$s, %2$s es %3$s dentro de una cadena de dominantes. ¿Qué acorde viene después en la cadena?</string>
+    <string name="ask_song_key">¿En qué tonalidad están estos acordes?</string>
 </resources>

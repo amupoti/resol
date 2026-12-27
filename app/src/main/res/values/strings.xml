@@ -186,4 +186,12 @@
     <string name="progress_replace_body">El fitxer té %1$s lliçons fetes i aquí n\'hi ha %2$s. El que hi ha aquí es perdrà si no l\'has exportat abans.</string>
     <string name="progress_replace">Substitueix</string>
     <string name="sound_blocked">Ara no puc sonar: una altra app o una trucada té l\'àudio. Torna-ho a provar quan acabi.</string>
+    <string name="route_songs">Cançons conegudes</string>
+    <string name="progression_key_unknown">Tonalitat: ?</string>
+    <string name="song_listen">Escolta %1$s a YouTube</string>
+    <string name="song_verse">estrofa</string>
+    <string name="song_verse_end">final de l\'estrofa</string>
+    <string name="song_bridge_end">final del pont</string>
+    <string name="song_ending">final</string>
+    <string name="song_whole">tota la cançó</string>
 </resources>

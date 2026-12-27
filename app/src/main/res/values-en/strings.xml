@@ -179,4 +179,12 @@
     <string name="progress_replace_body">The file has %1$s lessons done and here there are %2$s. What is here will be lost unless you exported it first.</string>
     <string name="progress_replace">Replace</string>
     <string name="sound_blocked">No sound right now: another app or a call is using the audio. Try again when it ends.</string>
+    <string name="route_songs">Well-known songs</string>
+    <string name="progression_key_unknown">Key: ?</string>
+    <string name="song_listen">Listen to %1$s on YouTube</string>
+    <string name="song_verse">verse</string>
+    <string name="song_verse_end">end of the verse</string>
+    <string name="song_bridge_end">end of the bridge</string>
+    <string name="song_ending">ending</string>
+    <string name="song_whole">whole song</string>
 </resources>

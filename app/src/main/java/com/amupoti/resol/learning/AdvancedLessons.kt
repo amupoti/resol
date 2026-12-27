@@ -17,7 +17,7 @@ import com.amupoti.resol.music.TonalContext
 import kotlin.random.Random
 
 /**
- * Routes C to K, from docs/advanced-harmony-curriculum.md. Every lesson starts with an
+ * Routes C to K, from docs/advanced-harmony-curriculum.md, and L with known songs. Every lesson starts with an
  * example in C major or A minor and ends in other keys, by ear or at the piano.
  */
 object AdvancedLessons {
@@ -740,6 +740,24 @@ object AdvancedLessons {
             harmonize(EASY, borrowed = true)
             harmonize(BORROWING, borrowed = true)
             harmonize(BORROWING, long = true, borrowed = true)
+        },
+
+        // L · Known songs
+        LessonId.L01 to Script(Concept.MAJOR_SONGS, R.string.l01_hint) {
+            explain(R.string.l01_intro_title, R.string.l01_intro_body, show(C, "I V vi IV", showNumerals = true))
+            analyse(Songs.MAJOR, listOf("ii", "IV", "V", "V7"), functions = true)
+        },
+        LessonId.L02 to Script(Concept.MINOR_SONGS, R.string.l02_hint) {
+            explain(R.string.l02_intro_title, R.string.l02_intro_body, show(A_MINOR, "i VII VI V", showNumerals = true))
+            analyse(Songs.MINOR, listOf("III", "iv", "v", "VI", "VII", "V", "V7", "IV"))
+        },
+        LessonId.L03 to Script(Concept.APPLIED_SONGS, R.string.l03_hint) {
+            explain(R.string.l03_intro_title, R.string.l03_intro_body, show(C, "I V7/vi vi IV", focus = 1, showNumerals = true))
+            analyse(Songs.APPLIED, listOf("V7/vi", "V7/ii"))
+        },
+        LessonId.L04 to Script(Concept.BORROWED_SONGS, R.string.l04_hint) {
+            explain(R.string.l04_intro_title, R.string.l04_intro_body, show(C, "I bVII IV iv", focus = 3, showNumerals = true))
+            analyse(Songs.BORROWED, listOf("iv", "bVII"))
         },
     )
 

@@ -28,8 +28,8 @@ class AnswersInSightTest {
 
     @Test
     fun noAnswerNeedsScrolling() {
-        // The longest questions: progressions, the circle of fifths and harmonization.
-        val exercises = listOf(LessonId.A02, LessonId.C05, LessonId.K01, LessonId.K07).flatMap { id ->
+        // The longest questions: progressions, songs, the circle of fifths and harmonization.
+        val exercises = listOf(LessonId.A02, LessonId.C05, LessonId.K01, LessonId.K07, LessonId.L02, LessonId.L04).flatMap { id ->
             val fresh = LessonSession.start(id, 3)
             fresh.lesson.activities.indices.map { fresh.copy(index = it) }
                 .filter { it.current is ChoiceExercise || it.current is HarmonizeExercise }

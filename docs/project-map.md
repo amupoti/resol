@@ -37,6 +37,7 @@ Paths under `app/src/main/java/com/amupoti/resol/`.
     `HarmonyExercises`: route B. The same seed always gives the same questions.
   - `AdvancedLessons`: the script of every lesson of routes C to K, written with the question
     types of `LessonMaker` and `Circle-`, `Scale-`, `Voice-` and `ChromaticQuestions`.
+  - `SongQuestions`: known songs with their key, chords and YouTube link (route L). See `docs/songs.md`.
   - `Harmonization`: rules and solutions of the exercise with many right answers (K07).
   - `LessonSession`: one run, with save and restore. `AnswerEvaluator`: corrections.
   - `LearningProgress`: mastery by concept and modality (theory or ear).

@@ -20,6 +20,7 @@ enum class LessonId {
     I01, I02, I03, I04,
     J01, J02, J03, J04, J05, J06, J07, J08, J09,
     K01, K02, K03, K04, K05, K06, K07,
+    L01, L02, L03, L04,
 }
 
 /** What is being mastered, independently of the lesson that practises it. */
@@ -37,6 +38,7 @@ enum class Concept {
     TENSIONS, ALTERED_DOMINANTS, TRITONE_SUBSTITUTION, BACKDOOR, ROOTLESS, BLUES,
     NEAPOLITAN, AUGMENTED_SIXTH, CHROMATIC_MEDIANTS, PEDAL_AND_QUARTAL, HARMONIZATION,
     ALT_DOMINANTS, CHORD_SCALES, BLUES_VARIANTS, SIXTH_TYPES, FREE_HARMONIZATION,
+    MAJOR_SONGS, MINOR_SONGS, APPLIED_SONGS, BORROWED_SONGS,
 }
 
 /**
@@ -96,6 +98,8 @@ data class Progression(
     val showNumerals: Boolean = false,
     /** Written numerals, for chords that the key alone cannot name (V7/ii, bVI, vi = ii). */
     val numerals: List<String>? = null,
+    /** The key is what is being asked, so it is not written until solved. */
+    val hideKey: Boolean = false,
 ) {
     fun numeral(index: Int): String? = numerals?.get(index) ?: key.roman(chords[index])
 
@@ -122,6 +126,8 @@ data class ChoiceExercise(
     /** In an ear exercise it appears only once solved. */
     val progression: Progression? = null,
     val circle: CirclePrompt? = null,
+    /** Where the chords come from, with a link to listen to it. */
+    val song: Song? = null,
     override val key: String,
 ) : Exercise {
     override val modality: Modality

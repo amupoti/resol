@@ -46,7 +46,8 @@ class AdvancedLessonsTest {
         for ((id, activities) in lessons()) {
             activities.filterIsInstance<Exercise>().filter { it.concept !in free }.forEach {
                 val named = mentions(it.prompt, R.string.key_major, R.string.key_minor) ||
-                    it.key.startsWith("with:") || it.key.startsWith("earscale") || it.key.startsWith("quartal")
+                    it.key.startsWith("with:") || it.key.startsWith("earscale") || it.key.startsWith("quartal") ||
+                    it.key.startsWith("songkey:")
                 assertTrue("$id ${it.key}", named)
             }
         }

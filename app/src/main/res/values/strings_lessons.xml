@@ -372,4 +372,24 @@
     <string name="k07_intro_body">Tindràs una melodia i uns quants acords. Hi ha més d\'una resposta bona, i totes compten.\n\nNomés hi ha tres regles:\n1. Cada nota ha de ser dins del seu acord.\n2. L\'acord canvia a cada nota.\n3. Acaba a I, i just abans hi ha V o IV.\n\nPer exemple, {E C C G} en {C} major pot ser {C}, {Am}, {F}, {C}. Escolta-ho mentre tries: l\'oïda també decideix.</string>
     <string name="k07_borrowed_title">Afegeix-hi color</string>
     <string name="k07_borrowed_body">Ara també tens iv, bVI i bVII, prestats de la tonalitat menor. N\'has de fer servir almenys un, i el iv també pot preparar el final.\n\nEn {C} major, sota {D} pots posar {Bb} en lloc de {G}. La nota és la mateixa i el color canvia del tot.</string>
+    <string name="l01_name">Cançons en major</string>
+    <string name="l01_goal">Trobar la tonalitat i la funció dels acords de cançons que coneixes</string>
+    <string name="l01_hint">Busca l\'acord que sona a casa. Després compta els altres graus des d\'allà.</string>
+    <string name="l01_intro_title">Analitza cançons de debò</string>
+    <string name="l01_intro_body">Cada cançó surt amb el títol i uns quants acords. Fes-ho en aquest ordre:\n1. Busca la tonalitat: on reposa la música?\n2. Mira quina funció fa cada acord.\n3. Escriu tots els graus.\n\nPer exemple, {C}, {G}, {Am}, {F} en {C} major és I, V, vi, IV.\n\nEl botó de YouTube obre la cançó, si tens connexió. Els acords estan simplificats: la gravació hi pot afegir notes.</string>
+    <string name="l02_name">Cançons en menor</string>
+    <string name="l02_goal">Reconèixer els graus del mode menor en cançons conegudes</string>
+    <string name="l02_hint">El primer acord és la tònica en totes aquestes cançons. Compta els graus de l\'escala menor des d\'allà.</string>
+    <string name="l02_intro_title">Quan la casa és menor</string>
+    <string name="l02_intro_body">En menor, molts acords surten de l\'escala natural: III, VI i VII són majors.\n\nVigila amb dos graus que poden canviar:\n• V major, amb la sensible, en lloc de v menor.\n• IV major, amb la sexta apujada, en lloc de iv menor.\n\nEn {A} menor, {Am}, {G}, {F}, {E} baixa pas a pas fins a la dominant: i, VII, VI, V.</string>
+    <string name="l03_name">Dominants secundàries en cançons</string>
+    <string name="l03_goal">Trobar cap a on apunta un acord de fora de la tonalitat</string>
+    <string name="l03_hint">Baixa una quinta des del setè de dominant: aquest és l\'acord cap a on apunta.</string>
+    <string name="l03_intro_title">L\'acord que estira</string>
+    <string name="l03_intro_body">Quan un acord de tipus 7 no és el V de la tonalitat, sovint és la dominant d\'un altre grau.\n\nEn {C} major, {E7} porta {G#}, que puja a {A}. Per això {E7} és V7/vi i estira cap a {Am}.\n\nMira quin acord ve després: normalment confirma la resposta.</string>
+    <string name="l04_name">Acords prestats en cançons</string>
+    <string name="l04_goal">Reconèixer el iv menor i el bVII en cançons conegudes</string>
+    <string name="l04_hint">Busca l\'acord amb notes que no són de l\'escala major i compara\'l amb la tonalitat menor del mateix nom.</string>
+    <string name="l04_intro_title">El color de la tonalitat menor</string>
+    <string name="l04_intro_body">Moltes cançons en major agafen acords de la tonalitat menor del mateix nom.\n\nEn {C} major:\n• {Fm} és iv. Sol venir després de {F}, i només en canvia una nota: {A} baixa a {Ab}.\n• {Bb} és bVII. Sovint va a IV i després a I.\n\nNo tot el que és de fora és prestat: un III major o un I7 també poden ser dominants d\'un altre grau.</string>
 </resources>

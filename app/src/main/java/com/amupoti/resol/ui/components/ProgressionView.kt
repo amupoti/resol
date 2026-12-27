@@ -58,9 +58,14 @@ fun ProgressionView(
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                stringResource(
-                    if (progression.key.minor) R.string.progression_key_minor else R.string.progression_key,
-                    musicText(progression.key.tonic.toString())),
+                if (progression.hideKey && !solved) {
+                    stringResource(R.string.progression_key_unknown)
+                } else {
+                    stringResource(
+                        if (progression.key.minor) R.string.progression_key_minor else R.string.progression_key,
+                        musicText(progression.key.tonic.toString()),
+                    )
+                },
                 style = MaterialTheme.typography.titleMedium,
             )
             PlayButton(

@@ -372,4 +372,24 @@
     <string name="k07_intro_body">Tendrás una melodía y unos cuantos acordes. Hay más de una respuesta buena, y todas cuentan.\n\nSolo hay tres reglas:\n1. Cada nota tiene que estar dentro de su acorde.\n2. El acorde cambia en cada nota.\n3. Acaba en I, y justo antes hay V o IV.\n\nPor ejemplo, {E C C G} en {C} mayor puede ser {C}, {Am}, {F}, {C}. Escúchalo mientras eliges: el oído también decide.</string>
     <string name="k07_borrowed_title">Añade color</string>
     <string name="k07_borrowed_body">Ahora también tienes iv, bVI y bVII, prestados de la tonalidad menor. Tienes que usar al menos uno, y el iv también puede preparar el final.\n\nEn {C} mayor, bajo {D} puedes poner {Bb} en lugar de {G}. La nota es la misma y el color cambia del todo.</string>
+    <string name="l01_name">Canciones en mayor</string>
+    <string name="l01_goal">Encontrar la tonalidad y la función de los acordes de canciones que conoces</string>
+    <string name="l01_hint">Busca el acorde que suena a casa. Después cuenta los otros grados desde ahí.</string>
+    <string name="l01_intro_title">Analiza canciones de verdad</string>
+    <string name="l01_intro_body">Cada canción sale con el título y unos cuantos acordes. Hazlo en este orden:\n1. Busca la tonalidad: ¿dónde reposa la música?\n2. Mira qué función hace cada acorde.\n3. Escribe todos los grados.\n\nPor ejemplo, {C}, {G}, {Am}, {F} en {C} mayor es I, V, vi, IV.\n\nEl botón de YouTube abre la canción, si tienes conexión. Los acordes están simplificados: la grabación puede añadir notas.</string>
+    <string name="l02_name">Canciones en menor</string>
+    <string name="l02_goal">Reconocer los grados del modo menor en canciones conocidas</string>
+    <string name="l02_hint">El primer acorde es la tónica en todas estas canciones. Cuenta los grados de la escala menor desde ahí.</string>
+    <string name="l02_intro_title">Cuando la casa es menor</string>
+    <string name="l02_intro_body">En menor, muchos acordes salen de la escala natural: III, VI y VII son mayores.\n\nCuidado con dos grados que pueden cambiar:\n• V mayor, con la sensible, en lugar de v menor.\n• IV mayor, con la sexta subida, en lugar de iv menor.\n\nEn {A} menor, {Am}, {G}, {F}, {E} baja paso a paso hasta la dominante: i, VII, VI, V.</string>
+    <string name="l03_name">Dominantes secundarias en canciones</string>
+    <string name="l03_goal">Encontrar hacia dónde apunta un acorde de fuera de la tonalidad</string>
+    <string name="l03_hint">Baja una quinta desde el séptimo de dominante: ese es el acorde hacia el que apunta.</string>
+    <string name="l03_intro_title">El acorde que tira</string>
+    <string name="l03_intro_body">Cuando un acorde de tipo 7 no es el V de la tonalidad, a menudo es la dominante de otro grado.\n\nEn {C} mayor, {E7} lleva {G#}, que sube a {A}. Por eso {E7} es V7/vi y tira hacia {Am}.\n\nMira qué acorde viene después: normalmente confirma la respuesta.</string>
+    <string name="l04_name">Acordes prestados en canciones</string>
+    <string name="l04_goal">Reconocer el iv menor y el bVII en canciones conocidas</string>
+    <string name="l04_hint">Busca el acorde con notas que no son de la escala mayor y compáralo con la tonalidad menor del mismo nombre.</string>
+    <string name="l04_intro_title">El color de la tonalidad menor</string>
+    <string name="l04_intro_body">Muchas canciones en mayor toman acordes de la tonalidad menor del mismo nombre.\n\nEn {C} mayor:\n• {Fm} es iv. Suele venir después de {F}, y solo cambia una nota: {A} baja a {Ab}.\n• {Bb} es bVII. A menudo va a IV y después a I.\n\nNo todo lo de fuera es prestado: un III mayor o un I7 también pueden ser dominantes de otro grado.</string>
 </resources>
