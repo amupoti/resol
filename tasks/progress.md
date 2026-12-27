@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T03**.
-- Tasques d'aplicació completades: **2 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T04**.
+- Tasques d'aplicació completades: **3 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -74,9 +74,14 @@
   elecció conservada després de matar el procés, enrere des d'Ajustos i des d'Aprendre.
 - No provat a API 26 ni 36: no hi ha imatges instal·lades.
 
+### T03 — 2026-12-27, verificada
+
+- `test lint assembleDebug`: suite completa passada (15 tests); lint 0 errors.
+- Notes esperades escrites a mà sobre C, D, F, Bb, A, Eb, G#, Gb i B.
+
 ## Següent acció exacta
 
-1. Continuar amb T03.
+1. Continuar amb T04.
 
 ## Protocol d'actualització al final d'una tasca
 

@@ -96,7 +96,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
 
 ## Fase 1 — Primera lliçó completa
 
-### [ ] T03 — Representar i construir els acords inicials
+### [x] T03 — Representar i construir els acords inicials
 
 - **Objectiu:** una base musical pura per a major, menor, 7 i maj7.
 - **Dependències:** T01.
