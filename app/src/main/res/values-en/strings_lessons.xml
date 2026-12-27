@@ -63,4 +63,14 @@
     <string name="b04_goal">Recognise V–I and ii–V–I</string>
     <string name="b04_intro_title">From tension to rest</string>
     <string name="b04_intro_body">When V goes to I, the tension resolves. In C major, inside G7, B goes up a semitone to C and F goes down a semitone to E.\n\nThis ending is called a cadence. The most common one, with its preparation, is ii–V–I. In C major: Dm, G7, C.</string>
+    <string name="b05_name">Dominant of the dominant</string>
+    <string name="b05_goal">Recognise and explain V/V and its resolution</string>
+    <string name="b05_intro_title">V can have its own dominant</string>
+    <string name="b05_intro_body">In C major, the dominant is G. Now treat G, for a moment, as if it were a tonic. Its dominant is D7.\n\nSo in C major, D7 is the dominant of the dominant. It is written V7/V and read \"five of five\".\n\nThe tension moves in steps: D7 leads to G7, and G7 leads to C.</string>
+    <string name="b05_note_title">A single note changes it</string>
+    <string name="b05_note_body">In C major, the diatonic chord on D is Dm7, with F. D7 has F#, which is not in the scale.\n\nThat F# is a semitone away from G and pushes towards it. Dm7 prepares the dominant; D7 creates direct tension towards it.</string>
+    <string name="b06_name">Review in context</string>
+    <string name="b06_goal">Connect symbol, degree, function and sound</string>
+    <string name="b06_intro_title">First, the key</string>
+    <string name="b06_intro_body">1. Which note is the tonic?\n2. What degree is each chord?\n3. Does it rest, prepare or create tension?\n4. Is there a note from outside? It may be V/V.\n\nNow everything is mixed, in different keys.</string>
 </resources>

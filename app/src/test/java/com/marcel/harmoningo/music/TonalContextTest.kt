@@ -38,10 +38,30 @@ class TonalContextTest {
     }
 
     @Test
+    fun theDominantOfTheDominantInSevenKeys() {
+        val expected = mapOf(
+            "C" to ("D7" to "F#"), "G" to ("A7" to "C#"), "D" to ("E7" to "G#"), "A" to ("B7" to "D#"),
+            "F" to ("G7" to "B"), "Bb" to ("C7" to "E"), "Eb" to ("F7" to "A"),
+        )
+        expected.forEach { (tonic, answer) ->
+            val chord = key(tonic).secondaryDominant
+            assertEquals(answer.first, chord.symbol)
+            assertEquals("V7/V", key(tonic).roman(chord))
+            val foreign = ChordBuilder.build(chord).map { it.note.name } - key(tonic).scale.toSet()
+            assertEquals(listOf(answer.second), foreign.map { "$it" })
+            assertEquals(HarmonicFunction.SECONDARY_DOMINANT, key(tonic).function(chord))
+        }
+        val dMajor = Chord(NoteName.parse("D"), ChordQuality.MAJOR)
+        assertEquals("V/V", key("C").roman(dMajor))
+        assertEquals("V", key("G").roman(dMajor))
+        assertEquals(HarmonicFunction.PREDOMINANT, key("C").function(key("C").seventh(2)))
+    }
+
+    @Test
     fun theSameChordHasAnotherDegreeInAnotherKey() {
         val chord = Chord(NoteName.parse("G"), ChordQuality.MAJOR)
         assertEquals(listOf("V", "I", "IV"), listOf("C", "G", "D").map { key(it).roman(chord) })
-        assertNull(key("F").roman(chord))
+        assertEquals("V/V", key("F").roman(chord))
         assertNull(key("Eb").roman(chord))
         assertNull(key("C").degreeOf(NoteName.parse("F#")))
     }

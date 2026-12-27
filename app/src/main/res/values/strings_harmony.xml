@@ -44,4 +44,17 @@
     <string name="ask_ear_ending">Sona una progressió en %1$s. Com acaba?</string>
     <string name="ending_rest">En repòs, a la tònica</string>
     <string name="ending_tension">En tensió, a la dominant</string>
+    <string name="function_secondary">Dominant de la dominant: tensió cap a V</string>
+    <string name="ask_secondary">En %1$s, quin acord és la dominant de la dominant, V7/V?</string>
+    <string name="hint_secondary">Busca primer V. Després busca la dominant de V, com si V fos una tònica.</string>
+    <string name="explain_secondary">En %1$s, V és %2$s. La dominant de %2$s és %3$s, i per això s\'escriu V7/V. Va a %2$s i després a %4$s.</string>
+    <string name="ask_chromatic">Quina nota de %2$s no és de l\'escala de %1$s?</string>
+    <string name="explain_chromatic">%1$s té %2$s. L\'acord diatònic, %3$s, té %4$s. Aquesta nota de fora és la que empeny cap a %5$s.</string>
+    <string name="ask_secondary_target">En %1$s, %2$s és V7/V. Cap a quin acord porta la tensió?</string>
+    <string name="ask_secondary_role">En %1$s, quin grau és %2$s en aquesta progressió?</string>
+    <string name="ask_secondary_elsewhere">En %3$s, %2$s és V7/V. I aquí, en %1$s, quin grau és?</string>
+    <string name="ask_ear_secondary">Sona la tònica de %1$s i, després del silenci, tres acords. Com és el primer dels tres?</string>
+    <string name="hint_ear_secondary">El diatònic és menor. V7/V és major i sona com si obrís una altra tonalitat.</string>
+    <string name="ear_secondary">V7/V: té una nota de fora de la tonalitat</string>
+    <string name="ear_diatonic">ii7: totes les notes són de la tonalitat</string>
 </resources>

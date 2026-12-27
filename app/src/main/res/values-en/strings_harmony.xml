@@ -44,4 +44,17 @@
     <string name="ask_ear_ending">A progression in %1$s sounds. How does it end?</string>
     <string name="ending_rest">At rest, on the tonic</string>
     <string name="ending_tension">In tension, on the dominant</string>
+    <string name="function_secondary">Dominant of the dominant: tension towards V</string>
+    <string name="ask_secondary">In %1$s, which chord is the dominant of the dominant, V7/V?</string>
+    <string name="hint_secondary">Find V first. Then find the dominant of V, as if V were a tonic.</string>
+    <string name="explain_secondary">In %1$s, V is %2$s. The dominant of %2$s is %3$s, so it is written V7/V. It goes to %2$s and then to %4$s.</string>
+    <string name="ask_chromatic">Which note of %2$s is not in the scale of %1$s?</string>
+    <string name="explain_chromatic">%1$s has %2$s. The diatonic chord, %3$s, has %4$s. That outside note is what pushes towards %5$s.</string>
+    <string name="ask_secondary_target">In %1$s, %2$s is V7/V. Which chord does its tension lead to?</string>
+    <string name="ask_secondary_role">In %1$s, which degree is %2$s in this progression?</string>
+    <string name="ask_secondary_elsewhere">In %3$s, %2$s is V7/V. Which degree is it here, in %1$s?</string>
+    <string name="ask_ear_secondary">The tonic of %1$s sounds and, after the silence, three chords. What is the first of the three like?</string>
+    <string name="hint_ear_secondary">The diatonic one is minor. V7/V is major and sounds as if it opened another key.</string>
+    <string name="ear_secondary">V7/V: it has a note from outside the key</string>
+    <string name="ear_diatonic">ii7: all its notes belong to the key</string>
 </resources>

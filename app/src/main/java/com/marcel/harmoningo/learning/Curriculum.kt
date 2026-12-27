@@ -34,6 +34,8 @@ object Curriculum {
         harmony(LessonId.B02, R.string.b02_name, R.string.b02_goal, LessonId.B01),
         harmony(LessonId.B03, R.string.b03_name, R.string.b03_goal, LessonId.B02),
         harmony(LessonId.B04, R.string.b04_name, R.string.b04_goal, LessonId.B03),
+        harmony(LessonId.B05, R.string.b05_name, R.string.b05_goal, LessonId.B04),
+        harmony(LessonId.B06, R.string.b06_name, R.string.b06_goal, LessonId.B05),
     )
 
     private fun symbols(id: LessonId, name: Int, goal: Int, vararg requires: LessonId) =

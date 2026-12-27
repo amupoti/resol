@@ -63,4 +63,14 @@
     <string name="b04_goal">Reconocer V–I y ii–V–I</string>
     <string name="b04_intro_title">De la tensión al reposo</string>
     <string name="b04_intro_body">Cuando V va a I, la tensión se resuelve. En C mayor, dentro de G7, la B sube medio tono hasta C y la F baja medio tono hasta E.\n\nEste final se llama cadencia. La más habitual, con su preparación, es ii–V–I. En C mayor: Dm, G7, C.</string>
+    <string name="b05_name">Dominante de la dominante</string>
+    <string name="b05_goal">Reconocer y explicar V/V y su resolución</string>
+    <string name="b05_intro_title">V también puede tener su dominante</string>
+    <string name="b05_intro_body">En C mayor, la dominante es G. Ahora trata G, por un momento, como si fuera una tónica. Su dominante es D7.\n\nPor eso, en C mayor, D7 es la dominante de la dominante. Se escribe V7/V y se lee \"quinto de quinto\".\n\nLa tensión va por pasos: D7 lleva a G7, y G7 lleva a C.</string>
+    <string name="b05_note_title">Una sola nota lo cambia</string>
+    <string name="b05_note_body">En C mayor, el acorde diatónico sobre D es Dm7, con F. D7 tiene F#, que no es de la escala.\n\nEsta F# está a medio tono de G y empuja hacia ella. Dm7 prepara la dominante; D7 crea tensión directa hacia ella.</string>
+    <string name="b06_name">Repaso en contexto</string>
+    <string name="b06_goal">Relacionar símbolo, grado, función y sonido</string>
+    <string name="b06_intro_title">Primero, la tonalidad</string>
+    <string name="b06_intro_body">1. ¿Cuál es la tónica?\n2. ¿Qué grado tiene cada acorde?\n3. ¿Descansa, prepara o crea tensión?\n4. ¿Hay alguna nota de fuera? Quizá es V/V.\n\nAhora lo mezclamos todo en tonalidades distintas.</string>
 </resources>

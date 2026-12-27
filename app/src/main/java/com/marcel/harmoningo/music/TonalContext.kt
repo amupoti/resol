@@ -1,7 +1,7 @@
 package com.marcel.harmoningo.music
 
 /** What a chord does inside a key. The same chord does something else in another key. */
-enum class HarmonicFunction { TONIC, PREDOMINANT, DOMINANT }
+enum class HarmonicFunction { TONIC, PREDOMINANT, DOMINANT, SECONDARY_DOMINANT }
 
 /** A major key: its scale, the chords made only of its notes, and their degrees. */
 data class TonalContext(val tonic: NoteName) {
@@ -20,10 +20,15 @@ data class TonalContext(val tonic: NoteName) {
     /** 1 to 7, or null when the note is not in the scale. */
     fun degreeOf(note: NoteName): Int? = (scale.indexOf(note) + 1).takeIf { it > 0 }
 
-    /** Roman numeral of a chord of this key; null for any other chord. */
+    /** V7/V, the dominant of the dominant. Its third is outside the scale. */
+    val secondaryDominant: Chord = Chord(scale[1], ChordQuality.DOMINANT_SEVENTH)
+
+    /** Roman numeral of a chord of this key, or of its V/V; null for any other chord. */
     fun roman(chord: Chord): String? {
         val degree = degreeOf(chord.root) ?: return null
         val plain = chord.copy(bass = null)
+        if (plain == secondaryDominant) return "V7/V"
+        if (plain == secondaryDominant.copy(quality = ChordQuality.MAJOR)) return "V/V"
         if (plain != triad(degree) && plain != seventh(degree)) return null
         val numeral = NUMERALS[degree - 1]
         return when (chord.quality) {
@@ -37,9 +42,10 @@ data class TonalContext(val tonic: NoteName) {
         }
     }
 
-    /** Null for chords that are not diatonic in this key. */
+    /** Null for chords that have no numeral here. */
     fun function(chord: Chord): HarmonicFunction? {
-        if (roman(chord) == null) return null
+        val numeral = roman(chord) ?: return null
+        if (numeral.endsWith("/V")) return HarmonicFunction.SECONDARY_DOMINANT
         return when (degreeOf(chord.root)) {
             2, 4 -> HarmonicFunction.PREDOMINANT
             5, 7 -> HarmonicFunction.DOMINANT

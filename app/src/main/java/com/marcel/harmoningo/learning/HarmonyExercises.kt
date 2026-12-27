@@ -4,6 +4,7 @@ import com.marcel.harmoningo.R
 import com.marcel.harmoningo.audio.ProgressionTimeline
 import com.marcel.harmoningo.audio.SoundStep
 import com.marcel.harmoningo.music.Chord
+import com.marcel.harmoningo.music.ChordBuilder
 import com.marcel.harmoningo.music.ChordQuality
 import com.marcel.harmoningo.music.HarmonicFunction
 import com.marcel.harmoningo.music.Interval
@@ -158,7 +159,7 @@ class HarmonyExercises(private val random: Random) {
             id, Concept.FUNCTIONS, "function$focus:${symbols(chords)}:${key.tonic}",
             prompt = res(R.string.ask_function, name(key), raw(chord.symbol)),
             right = label(function),
-            wrong = (HarmonicFunction.entries - function).map(::label),
+            wrong = (BASIC_FUNCTIONS - function).map(::label),
             hint = res(R.string.hint_function),
             explanation = explainFunction(key, chord),
             progression = Progression(key, chords, focus),
@@ -198,7 +199,7 @@ class HarmonyExercises(private val random: Random) {
             id, Concept.FUNCTIONS, "earfunction:${asked.symbol}:${key.tonic}",
             prompt = res(R.string.ask_ear_function, name(key)),
             right = label(function),
-            wrong = (HarmonicFunction.entries - function).map(::label),
+            wrong = (BASIC_FUNCTIONS - function).map(::label),
             hint = res(R.string.hint_ear_function),
             explanation = explainFunction(key, asked),
             progression = Progression(key, context + asked, focus = context.size),
@@ -305,6 +306,106 @@ class HarmonyExercises(private val random: Random) {
         )
     }
 
+    fun secondaryDominant(id: String): ChoiceExercise {
+        val key = key()
+        val right = key.secondaryDominant
+        val wrong = listOf(key.seventh(2), key.seventh(5), Chord(key.tonic, ChordQuality.DOMINANT_SEVENTH))
+        return choice(
+            id, Concept.SECONDARY_DOMINANT, "secondary:${key.tonic}",
+            prompt = res(R.string.ask_secondary, name(key)),
+            right = raw(right.symbol),
+            wrong = wrong.map { raw(it.symbol) },
+            hint = res(R.string.hint_secondary),
+            explanation = explainSecondary(key),
+        )
+    }
+
+    /** The third of V7/V is the raised fourth degree. */
+    fun chromaticNote(id: String): ChoiceExercise {
+        val key = key()
+        val names = ChordBuilder.names(key.secondaryDominant)
+        val diatonic = key.seventh(2)
+        return choice(
+            id, Concept.SECONDARY_DOMINANT, "chromatic:${key.tonic}",
+            prompt = res(R.string.ask_chromatic, name(key), raw(key.secondaryDominant.symbol)),
+            right = raw(names[1]),
+            wrong = (names - names[1]).map { raw(it) },
+            hint = scale(key),
+            explanation = res(
+                R.string.explain_chromatic,
+                raw(key.secondaryDominant.symbol), raw(names[1]), raw(diatonic.symbol),
+                raw(ChordBuilder.names(diatonic)[1]), raw(key.triad(5).symbol),
+            ),
+        )
+    }
+
+    fun secondaryTarget(id: String): ChoiceExercise {
+        val key = key()
+        return choice(
+            id, Concept.SECONDARY_DOMINANT, "target:${key.tonic}",
+            prompt = res(R.string.ask_secondary_target, name(key), raw(key.secondaryDominant.symbol)),
+            right = raw(key.triad(5).symbol),
+            wrong = listOf(1, 4, 6).map { raw(key.triad(it).symbol) },
+            hint = res(R.string.hint_secondary),
+            explanation = explainSecondary(key),
+        )
+    }
+
+    fun secondaryKeys(id: String): KeysExercise = key().let {
+        keys(id, Concept.SECONDARY_DOMINANT, it, it.secondaryDominant, res(R.string.hint_secondary))
+    }
+
+    /** The same place in the progression holds V7/V or a diatonic chord. */
+    fun secondaryRole(id: String): ChoiceExercise {
+        val key = key()
+        val possible = listOf(key.secondaryDominant, key.seventh(2), key.triad(4))
+        val asked = possible.random(random)
+        val chords = listOf(key.triad(1), asked, key.seventh(5), key.triad(1))
+        return choice(
+            id, Concept.SECONDARY_DOMINANT, "role:${asked.symbol}:${key.tonic}",
+            prompt = res(R.string.ask_secondary_role, name(key), raw(asked.symbol)),
+            right = roman(key, asked),
+            wrong = (possible - asked + key.seventh(5)).map { roman(key, it) },
+            hint = scale(key),
+            explanation = explainFunction(key, asked),
+            progression = Progression(key, chords, focus = 1),
+        )
+    }
+
+    /** V7/V of one key is simply V7 a fifth higher. */
+    fun secondaryElsewhere(id: String): ChoiceExercise {
+        val before = key()
+        val chord = before.secondaryDominant
+        val key = TonalContext(before.scale[4])
+        return choice(
+            id, Concept.SECONDARY_DOMINANT, "elsewhere:${chord.symbol}:${key.tonic}",
+            prompt = res(R.string.ask_secondary_elsewhere, name(key), raw(chord.symbol), name(before)),
+            right = raw("V7"),
+            wrong = listOf(raw("V7/V"), raw("ii7"), raw("Imaj7")),
+            hint = scale(key),
+            explanation = explainFunction(key, chord),
+            progression = Progression(key, listOf(key.triad(1), key.triad(4), chord, key.triad(1)), focus = 2),
+        )
+    }
+
+    fun earSecondary(id: String): ChoiceExercise {
+        val key = key()
+        val secondary = random.nextBoolean()
+        val asked = if (secondary) key.secondaryDominant else key.seventh(2)
+        val chords = listOf(asked, key.seventh(5), key.triad(1))
+        val labels = listOf(res(R.string.ear_secondary), res(R.string.ear_diatonic))
+        return choice(
+            id, Concept.SECONDARY_DOMINANT, "earsecondary$secondary:${key.tonic}",
+            prompt = res(R.string.ask_ear_secondary, name(key)),
+            right = labels[if (secondary) 0 else 1],
+            wrong = listOf(labels[if (secondary) 1 else 0]),
+            hint = res(R.string.hint_ear_secondary),
+            explanation = explainFunction(key, asked),
+            progression = Progression(key, chords, focus = 0),
+            sound = ProgressionTimeline.question(listOf(key.triad(1)), chords),
+        )
+    }
+
     private fun keys(id: String, concept: Concept, key: TonalContext, chord: Chord, hint: Label) =
         KeysExercise(
             id = id,
@@ -357,6 +458,9 @@ class HarmonyExercises(private val random: Random) {
         private val CADENCES =
             listOf(listOf(2, 5, 1), listOf(4, 5, 1), listOf(1, 5, 1), listOf(1, 4, 5), listOf(1, 4, 1))
 
+        private val BASIC_FUNCTIONS =
+            HarmonicFunction.entries - HarmonicFunction.SECONDARY_DOMINANT
+
         /** Triads, except for V, which carries its seventh. */
         fun chord(key: TonalContext, degree: Int): Chord =
             if (degree == 5) key.seventh(5) else key.triad(degree)
@@ -373,6 +477,7 @@ class HarmonyExercises(private val random: Random) {
                 HarmonicFunction.TONIC -> R.string.function_tonic
                 HarmonicFunction.PREDOMINANT -> R.string.function_predominant
                 HarmonicFunction.DOMINANT -> R.string.function_dominant
+                HarmonicFunction.SECONDARY_DOMINANT -> R.string.function_secondary
             },
         )
 
@@ -383,6 +488,12 @@ class HarmonyExercises(private val random: Random) {
 
         private fun explainCadence(key: TonalContext, degrees: List<Int>): Label = res(
             R.string.explain_cadence, name(key), raw(symbols(chords(key, degrees))), romans(key, degrees),
+        )
+
+        private fun explainSecondary(key: TonalContext): Label = res(
+            R.string.explain_secondary,
+            name(key),
+            raw(key.triad(5).symbol), raw(key.secondaryDominant.symbol), raw(key.triad(1).symbol),
         )
 
         private fun explainDegree(key: TonalContext, degree: Int): Label = res(

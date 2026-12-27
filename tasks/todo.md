@@ -351,7 +351,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
   pregunta funcional amb centre tonal audible i alternativa visual sense so.
 - **Mida:** M.
 
-### [ ] T19 — Ensenyar la dominant de la dominant
+### [x] T19 — Ensenyar la dominant de la dominant
 
 - **Objectiu:** lliçons B05–B06 i final de l'itinerari B.
 - **Dependències:** T18.

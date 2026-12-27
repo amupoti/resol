@@ -19,6 +19,11 @@ object HarmonyLessons {
         Progression(key, key.triads, showNumerals = true)
     }
 
+    private fun secondaryInC() = TonalContext(NoteName(Letter.C)).let { key ->
+        val chords = listOf(key.triad(1), key.secondaryDominant, key.seventh(5), key.triad(1))
+        Progression(key, chords, focus = 1, showNumerals = true)
+    }
+
     fun activities(id: LessonId, make: HarmonyExercises): List<Activity> = when (id) {
         LessonId.B01 -> listOf(
             Explanation("intro", res(R.string.b01_intro_title), res(R.string.b01_intro_body)),
@@ -69,6 +74,39 @@ object HarmonyLessons {
             make.earCadence("ear2"),
             RealPianoPractice("piano", inC(2, 5, 1).chords),
         )
+        LessonId.B05 -> listOf(
+            Explanation(
+                "intro", res(R.string.b05_intro_title), res(R.string.b05_intro_body),
+                progression = secondaryInC(),
+            ),
+            make.secondaryDominant("chord"),
+            make.secondaryTarget("target"),
+            Explanation(
+                "note", res(R.string.b05_note_title), res(R.string.b05_note_body),
+                chords = TonalContext(NoteName(Letter.C)).let { listOf(it.seventh(2), it.secondaryDominant) },
+            ),
+            make.chromaticNote("chromatic"),
+            make.secondaryKeys("keys"),
+            make.secondaryRole("role"),
+            make.secondaryElsewhere("elsewhere"),
+            make.earSecondary("ear1"),
+            make.earSecondary("ear2"),
+            RealPianoPractice("piano", secondaryInC().chords.drop(1)),
+        )
+        LessonId.B06 -> listOf(
+            Explanation("intro", res(R.string.b06_intro_title), res(R.string.b06_intro_body)),
+            make.tonicOrRoot("tonic", askTonic = true),
+            make.chordToRoman("roman"),
+            make.outsider("outsider"),
+            make.functionOf("function"),
+            make.sameChord("same"),
+            make.romansToCadence("cadence"),
+            make.romanKeys("keys", dominantSeventh = true),
+            make.secondaryDominant("secondary"),
+            make.secondaryRole("role"),
+            make.earFunction("ear1"),
+            make.earSecondary("ear2"),
+        )
         else -> error("$id is not a harmony lesson")
     }
 
@@ -99,6 +137,15 @@ object HarmonyLessons {
                 variant % 4 == 1 -> make.completeCadence(id)
                 variant % 4 == 2 -> make.cadenceToRomans(id)
                 else -> make.romansToCadence(id)
+            }
+            Concept.SECONDARY_DOMINANT -> when {
+                skill.modality == Modality.EAR -> make.earSecondary(id)
+                variant % 6 == 0 -> make.secondaryDominant(id)
+                variant % 6 == 1 -> make.chromaticNote(id)
+                variant % 6 == 2 -> make.secondaryTarget(id)
+                variant % 6 == 3 -> make.secondaryKeys(id)
+                variant % 6 == 4 -> make.secondaryRole(id)
+                else -> make.secondaryElsewhere(id)
             }
             else -> null
         }

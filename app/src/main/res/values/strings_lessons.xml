@@ -63,4 +63,14 @@
     <string name="b04_goal">Reconèixer V–I i ii–V–I</string>
     <string name="b04_intro_title">De la tensió al repòs</string>
     <string name="b04_intro_body">Quan V va a I, la tensió es resol. En C major, dins de G7, la B puja mig to fins a C i la F baixa mig to fins a E.\n\nAquest final es diu cadència. La més habitual, amb la seva preparació, és ii–V–I. En C major: Dm, G7, C.</string>
+    <string name="b05_name">Dominant de la dominant</string>
+    <string name="b05_goal">Reconèixer i explicar V/V i la seva resolució</string>
+    <string name="b05_intro_title">V també pot tenir la seva dominant</string>
+    <string name="b05_intro_body">En C major, la dominant és G. Ara tracta G, per un moment, com si fos una tònica. La seva dominant és D7.\n\nPer això, en C major, D7 és la dominant de la dominant. S\'escriu V7/V i es llegeix \"cinquè de cinquè\".\n\nLa tensió va per passos: D7 porta a G7, i G7 porta a C.</string>
+    <string name="b05_note_title">Una sola nota ho canvia</string>
+    <string name="b05_note_body">En C major, l\'acord diatònic sobre D és Dm7, amb F. D7 té F#, que no és de l\'escala.\n\nAquesta F# és a mig to de G i hi empeny. Dm7 prepara la dominant; D7 hi crea tensió directa.</string>
+    <string name="b06_name">Repàs en context</string>
+    <string name="b06_goal">Relacionar símbol, grau, funció i so</string>
+    <string name="b06_intro_title">Primer, la tonalitat</string>
+    <string name="b06_intro_body">1. Quina és la tònica?\n2. Quin grau té cada acord?\n3. Descansa, prepara o crea tensió?\n4. Hi ha alguna nota de fora? Potser és V/V.\n\nAra ho barregem tot en tonalitats diferents.</string>
 </resources>

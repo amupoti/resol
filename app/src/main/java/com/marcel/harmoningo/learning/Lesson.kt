@@ -6,13 +6,13 @@ import com.marcel.harmoningo.music.Chord
 import com.marcel.harmoningo.music.TonalContext
 
 /** Stable identifiers: they are stored with the progress, so never rename them. */
-enum class LessonId { A01, A02, A03, A04, A05, A06, A07, A08, A09, A10, B01, B02, B03, B04 }
+enum class LessonId { A01, A02, A03, A04, A05, A06, A07, A08, A09, A10, B01, B02, B03, B04, B05, B06 }
 
 /** What is being mastered, independently of the lesson that practises it. */
 enum class Concept {
     TRIADS, SEVENTHS, MINOR_SEVENTH, DIMINISHED, AUGMENTED, HALF_AND_FULL_DIMINISHED,
     SUSPENDED, ADDED_NOTE, INVERSION, SCALE_DEGREES, DIATONIC_CHORDS,
-    FUNCTIONS, CADENCES,
+    FUNCTIONS, CADENCES, SECONDARY_DOMINANT,
 }
 
 /** Text that the screen translates; symbols and note names stay raw. */

@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T19**.
-- Tasques d'aplicació completades: **17 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T20**.
+- Tasques d'aplicació completades: **18 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -183,9 +183,16 @@
   funció en canviar de tonalitat; tot exercici d'oïda comença per la tònica.
 - Corregit abans de tancar: la taula d'acords de B02 ensenyava G7 on el text diu G.
 
+### T19 — 2026-12-27, verificada
+
+- 90 tests unitaris i 13 d'instrumentació passats; lint 0 errors.
+- V7/V i la seva nota cromàtica en set tonalitats, amb taula escrita a mà. El mateix acord
+  és V7 una quinta més amunt. Els errors de V/V entren al repàs existent.
+- Una asserció de T16 deia que G no té grau en F major; ara és V/V i s'ha actualitzat.
+
 ## Següent acció exacta
 
-1. Continuar amb T19.
+1. Continuar amb T20.
 
 ## Protocol d'actualització al final d'una tasca
 

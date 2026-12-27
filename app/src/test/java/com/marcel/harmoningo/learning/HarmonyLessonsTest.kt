@@ -105,6 +105,20 @@ class HarmonyLessonsTest {
     }
 
     @Test
+    fun theSecondaryDominantResolvesToVAndThenToI() {
+        val intro = Lessons.create(LessonId.B05, 1).activities.first() as Explanation
+        assertEquals("C D7 G7 C", intro.progression!!.chords.joinToString(" ") { it.symbol })
+        for (seed in 0L..60L) {
+            val make = HarmonyExercises(Random(seed))
+            val ear = make.earSecondary("x").progression!!
+            assertEquals(listOf("V7", "I"), ear.chords.drop(1).map { ear.key.roman(it) })
+            val elsewhere = make.secondaryElsewhere("y")
+            val here = elsewhere.progression!!
+            assertEquals("V7", here.key.roman(here.chords[here.focus!!]))
+        }
+    }
+
+    @Test
     fun allKeysAreUsed() {
         val used = (0L..80L).map { HarmonyExercises(Random(it)).degreeNote("x").key.substringAfterLast(':') }
         assertEquals(HarmonyExercises.KEYS.map(TonalContext::tonic).map { "$it" }.toSet(), used.toSet())
