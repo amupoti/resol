@@ -2,8 +2,6 @@
     <string name="navigation_learn">Aprender</string>
     <string name="navigation_settings">Ajustes</string>
     <string name="app_subtitle">Lee y entiende los acordes</string>
-    <string name="learn_welcome_title">Del símbolo a las teclas</string>
-    <string name="learn_welcome_body">Lecciones cortas para leer acordes como Cmaj7 o Bdim y entender cómo se mueven.</string>
     <string name="language">Idioma</string>
     <string name="language_description">Los símbolos de los acordes no cambian.</string>
     <string name="appearance">Apariencia</string>
@@ -72,7 +70,6 @@
     <string name="lesson_back_home">Volver a Aprender</string>
     <string name="lesson_start">Empezar</string>
     <string name="lesson_resume">Continúa donde lo dejaste</string>
-    <string name="lesson_repeat">Repetir</string>
     <string name="progress_unreadable">No se ha podido leer el progreso guardado. Hemos guardado una copia y empezado de nuevo.</string>
     <string name="progress_save_failed">No se ha podido guardar el progreso. Comprueba que quede espacio libre en el móvil.</string>
     <string name="ask_keys">Toca %1$s en el piano</string>
@@ -101,4 +98,9 @@
     <string name="real_piano_body">Toca %1$s sin mirar la pantalla. La app no te escucha: valóralo tú. No cuenta para el progreso.</string>
     <string name="real_piano_done">Me ha salido</string>
     <string name="real_piano_more">Todavía me cuesta</string>
+    <string name="route_symbols">Leer y construir acordes</string>
+    <string name="next_lesson">Siguiente lección</string>
+    <string name="lesson_completed">Completada</string>
+    <string name="lesson_locked">Bloqueada</string>
+    <string name="lesson_requires">Completa antes: %1$s</string>
 </resources>

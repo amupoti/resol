@@ -19,6 +19,7 @@ object SymbolLessons {
     fun create(id: LessonId, seed: Long, kind: SessionKind = SessionKind.LESSON): Lesson {
         val make = ExerciseFactory(Random(seed))
         val activities = when (id) {
+            LessonId.A01 -> triads(make)
             LessonId.A02 -> sevenths(make)
         }
         return Lesson(
@@ -34,6 +35,23 @@ object SymbolLessons {
     }
 
     private fun onC(vararg qualities: ChordQuality) = qualities.map { Chord(NoteName(Letter.C), it) }
+
+    private fun triads(make: ExerciseFactory): List<Activity> {
+        val known = listOf(MAJOR, MINOR)
+        val concept = Concept.TRIADS
+        return listOf(
+            Explanation(
+                "intro", res(R.string.a01_intro_title), res(R.string.a01_intro_body),
+                onC(MAJOR, MINOR),
+            ),
+            make.tone("third", concept, MINOR, 3),
+            make.symbol("symbol", concept, MINOR, known),
+            make.keys("keysmajor", concept, MAJOR),
+            make.keys("keysminor", concept, MINOR),
+            make.ear("ear", concept, if (make.flip()) MAJOR else MINOR, known),
+            RealPianoPractice("piano", onC(MAJOR, MINOR)),
+        )
+    }
 
     private fun sevenths(make: ExerciseFactory): List<Activity> {
         val known = listOf(MAJOR, MINOR, DOMINANT_SEVENTH, MAJOR_SEVENTH)

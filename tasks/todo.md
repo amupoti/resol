@@ -226,7 +226,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
   verificat o completa falsament una habilitat auditiva.
 - **Mida:** M.
 
-### [ ] T11 — Guiar el progrés entre lliçons
+### [x] T11 — Guiar el progrés entre lliçons
 
 - **Objectiu:** mapa de lliçons, prerequisits i següent pas recomanat.
 - **Dependències:** T07, T10.

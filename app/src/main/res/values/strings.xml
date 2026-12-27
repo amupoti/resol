@@ -6,8 +6,6 @@
     <string name="navigation_learn">Aprendre</string>
     <string name="navigation_settings">Ajustos</string>
     <string name="app_subtitle">Llegeix i entén els acords</string>
-    <string name="learn_welcome_title">Del símbol a les tecles</string>
-    <string name="learn_welcome_body">Lliçons curtes per llegir acords com Cmaj7 o Bdim i entendre com es mouen.</string>
     <string name="language">Idioma</string>
     <string name="language_description">Els símbols dels acords no canvien.</string>
     <string name="appearance">Aparença</string>
@@ -76,7 +74,6 @@
     <string name="lesson_back_home">Torna a Aprendre</string>
     <string name="lesson_start">Comença</string>
     <string name="lesson_resume">Continua on ho vas deixar</string>
-    <string name="lesson_repeat">Torna-hi</string>
     <string name="progress_unreadable">No s\'ha pogut llegir el progrés desat. N\'hem guardat una còpia i hem començat de nou.</string>
     <string name="progress_save_failed">No s\'ha pogut desar el progrés. Comprova que quedi espai lliure al mòbil.</string>
     <string name="ask_keys">Toca %1$s al piano</string>
@@ -105,4 +102,9 @@
     <string name="real_piano_body">Toca %1$s sense mirar la pantalla. L\'app no t\'escolta: valora-ho tu. No compta per al progrés.</string>
     <string name="real_piano_done">M\'ha sortit</string>
     <string name="real_piano_more">Encara em costa</string>
+    <string name="route_symbols">Llegir i construir acords</string>
+    <string name="next_lesson">Següent lliçó</string>
+    <string name="lesson_completed">Completada</string>
+    <string name="lesson_locked">Bloquejada</string>
+    <string name="lesson_requires">Completa abans: %1$s</string>
 </resources>

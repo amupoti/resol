@@ -5,4 +5,8 @@
     <string name="a02_intro_body">C7 and Cmaj7 share C, E and G. Only the fourth note changes, the seventh: Bb in C7 and B in Cmaj7. Listen and compare them.</string>
     <string name="a02_rule_title">What “maj” tells you</string>
     <string name="a02_rule_body">“maj” is about the seventh, not the third. The triad is major in both cases.\n\n7 → minor seventh, 2 semitones below the upper root.\nmaj7 → major seventh, only 1 semitone below.</string>
+    <string name="a01_name">Major and minor</string>
+    <string name="a01_goal">Connect the symbol, the intervals and the keys</string>
+    <string name="a01_intro_title">Three notes and a number</string>
+    <string name="a01_intro_body">The letter is the root, the starting point (1). We add the third (3) and the fifth (5).\n\nIn C major the third is E, 4 semitones up. In Cm it drops to Eb, 3 semitones up, so we write it b3.</string>
 </resources>

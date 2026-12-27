@@ -5,4 +5,8 @@
     <string name="a02_intro_body">C7 y Cmaj7 comparten C, E y G. Solo cambia la cuarta nota, la séptima: Bb en C7 y B en Cmaj7. Escúchalos y compáralos.</string>
     <string name="a02_rule_title">Qué dice «maj»</string>
     <string name="a02_rule_body">«maj» habla de la séptima, no de la tercera. La tríada es mayor en ambos casos.\n\n7 → séptima menor, a 2 semitonos de la fundamental de arriba.\nmaj7 → séptima mayor, a solo 1 semitono.</string>
+    <string name="a01_name">Mayor y menor</string>
+    <string name="a01_goal">Relacionar el símbolo, los intervalos y las teclas</string>
+    <string name="a01_intro_title">Tres notas y un número</string>
+    <string name="a01_intro_body">La letra es la fundamental, el punto de partida (1). Le sumamos la tercera (3) y la quinta (5).\n\nEn C mayor, la tercera es E, a 4 semitonos. En Cm baja a Eb, a 3 semitonos, y por eso la escribimos b3.</string>
 </resources>

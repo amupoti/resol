@@ -5,4 +5,8 @@
     <string name="a02_intro_body">C7 i Cmaj7 comparteixen C, E i G. Només canvia la quarta nota, la setena: Bb a C7 i B a Cmaj7. Escolta\'ls i compara\'ls.</string>
     <string name="a02_rule_title">Què diu «maj»</string>
     <string name="a02_rule_body">«maj» parla de la setena, no de la tercera. La tríada és major en tots dos casos.\n\n7 → setena menor, a 2 semitons de la fonamental de dalt.\nmaj7 → setena major, a només 1 semitò.</string>
+    <string name="a01_name">Major i menor</string>
+    <string name="a01_goal">Relacionar el símbol, els intervals i les tecles</string>
+    <string name="a01_intro_title">Tres notes i un número</string>
+    <string name="a01_intro_body">La lletra és la fonamental, el punt de partida (1). Hi sumem la tercera (3) i la quinta (5).\n\nA C major, la tercera és E, a 4 semitons. A Cm baixa a Eb, a 3 semitons, i per això l\'escrivim b3.</string>
 </resources>

@@ -30,7 +30,7 @@ class LearningProgressPersistenceTest {
     @Test
     fun answersSurviveRotationAndAreOnDisk() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            rule.onNodeWithTag("open_A02").performScrollTo().performClick()
+            rule.onNodeWithTag("recommended").performScrollTo().performClick()
             rule.onNodeWithTag("primary").performClick()
             rule.onNodeWithTag("option_0").performClick()
             rule.onNodeWithTag("primary").performClick()

@@ -5,10 +5,10 @@ import com.marcel.harmoningo.music.Chord
 import com.marcel.harmoningo.music.Note
 
 /** Stable identifiers: they are stored with the progress, so never rename them. */
-enum class LessonId { A02 }
+enum class LessonId { A01, A02 }
 
 /** What is being mastered, independently of the lesson that practises it. */
-enum class Concept { SEVENTHS }
+enum class Concept { TRIADS, SEVENTHS }
 
 /** Text that the screen translates; symbols and note names stay raw. */
 sealed interface Label {

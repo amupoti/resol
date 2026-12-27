@@ -2,8 +2,6 @@
     <string name="navigation_learn">Learn</string>
     <string name="navigation_settings">Settings</string>
     <string name="app_subtitle">Read and understand chords</string>
-    <string name="learn_welcome_title">From symbol to keys</string>
-    <string name="learn_welcome_body">Short lessons to read chords like Cmaj7 or Bdim and understand how they move.</string>
     <string name="language">Language</string>
     <string name="language_description">Chord symbols stay the same.</string>
     <string name="appearance">Appearance</string>
@@ -72,7 +70,6 @@
     <string name="lesson_back_home">Back to Learn</string>
     <string name="lesson_start">Start</string>
     <string name="lesson_resume">Pick up where you left off</string>
-    <string name="lesson_repeat">Do it again</string>
     <string name="progress_unreadable">Your saved progress could not be read. We kept a copy and started again.</string>
     <string name="progress_save_failed">Your progress could not be saved. Check that the phone has free space.</string>
     <string name="ask_keys">Play %1$s on the piano</string>
@@ -101,4 +98,9 @@
     <string name="real_piano_body">Play %1$s without looking at the screen. The app does not listen: judge it yourself. It does not count towards your progress.</string>
     <string name="real_piano_done">I got it</string>
     <string name="real_piano_more">Still hard for me</string>
+    <string name="route_symbols">Read and build chords</string>
+    <string name="next_lesson">Next lesson</string>
+    <string name="lesson_completed">Completed</string>
+    <string name="lesson_locked">Locked</string>
+    <string name="lesson_requires">Complete first: %1$s</string>
 </resources>

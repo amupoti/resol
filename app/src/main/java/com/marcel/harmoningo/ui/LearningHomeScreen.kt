@@ -3,15 +3,21 @@ package com.marcel.harmoningo.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
@@ -21,15 +27,24 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.marcel.harmoningo.R
 import com.marcel.harmoningo.data.LearningProgressRepository
+import com.marcel.harmoningo.learning.Curriculum
 import com.marcel.harmoningo.learning.LessonId
+import com.marcel.harmoningo.learning.LessonInfo
+import com.marcel.harmoningo.learning.LessonStatus
 import com.marcel.harmoningo.learning.PracticeMode
+import com.marcel.harmoningo.learning.ProgressionPolicy
+import com.marcel.harmoningo.learning.Route
 import com.marcel.harmoningo.learning.SessionKind
 
 @Composable
@@ -42,6 +57,8 @@ fun LearningHomeScreen(
 ) {
     val progress by repository.progress.collectAsStateWithLifecycle()
     val saveFailed by repository.saveFailed.collectAsStateWithLifecycle()
+    val policy = remember { ProgressionPolicy() }
+    val open = { id: LessonId -> onOpenLesson(id, SessionKind.LESSON) }
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -69,60 +86,102 @@ fun LearningHomeScreen(
                 )
             }
         }
-        item {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                color = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                shape = MaterialTheme.shapes.large,
-            ) {
-                Column(modifier = Modifier.padding(20.dp)) {
-                    Text(
-                        text = stringResource(R.string.learn_welcome_title),
-                        style = MaterialTheme.typography.headlineSmall,
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(R.string.learn_welcome_body),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                }
+        item { PracticeModePicker(mode, onModeChange) }
+        policy.recommended(progress)?.let { info ->
+            item { Recommended(info, resuming = progress.session != null) { open(info.id) } }
+        }
+        Route.entries.forEach { route ->
+            item {
+                Text(
+                    stringResource(route.title),
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.padding(top = 12.dp).semantics { heading() },
+                )
+            }
+            items(Curriculum.lessons.filter { it.route == route }, key = { it.id.name }) { info ->
+                LessonCard(
+                    info = info,
+                    status = policy.status(info, progress),
+                    missing = policy.missing(info, progress),
+                    onOpen = { open(info.id) },
+                    onOpenEar = { onOpenLesson(info.id, SessionKind.EAR) }
+                        .takeIf { progress.lesson(info.id)?.earPending == true },
+                    canListen = mode != PracticeMode.SILENT,
+                )
             }
         }
-        item { PracticeModePicker(mode, onModeChange) }
-        item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium,
-                colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceContainerLow),
-            ) {
-                Column(modifier = Modifier.padding(20.dp)) {
-                    Text(stringResource(R.string.a02_name), style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        stringResource(R.string.a02_goal),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.secondary,
+    }
+}
+
+@Composable
+private fun Recommended(info: LessonInfo, resuming: Boolean, onOpen: () -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        shape = MaterialTheme.shapes.large,
+    ) {
+        Column(Modifier.padding(20.dp)) {
+            Text(stringResource(R.string.next_lesson), style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(info.name), style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(info.goal), style = MaterialTheme.typography.bodyLarge)
+            Spacer(Modifier.height(12.dp))
+            Button(onClick = onOpen, modifier = Modifier.testTag("recommended")) {
+                Text(stringResource(if (resuming) R.string.lesson_resume else R.string.lesson_start))
+            }
+        }
+    }
+}
+
+@Composable
+private fun LessonCard(
+    info: LessonInfo,
+    status: LessonStatus,
+    missing: List<LessonId>,
+    onOpen: () -> Unit,
+    onOpenEar: (() -> Unit)?,
+    canListen: Boolean,
+) {
+    val locked = status == LessonStatus.LOCKED
+    Card(
+        onClick = onOpen,
+        enabled = !locked,
+        modifier = Modifier.fillMaxWidth().testTag("open_${info.id}"),
+        shape = MaterialTheme.shapes.medium,
+        colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceContainerLow),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(info.name),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                when (status) {
+                    LessonStatus.COMPLETED -> Icon(
+                        Icons.Rounded.CheckCircle,
+                        stringResource(R.string.lesson_completed),
+                        tint = MaterialTheme.colorScheme.primary,
                     )
-                    Spacer(Modifier.height(12.dp))
-                    Button(
-                        onClick = { onOpenLesson(LessonId.A02, SessionKind.LESSON) },
-                        modifier = Modifier.testTag("open_A02"),
-                    ) {
-                        val status = when {
-                            progress.session?.lessonId == LessonId.A02.name -> R.string.lesson_resume
-                            progress.isCompleted(LessonId.A02) -> R.string.lesson_repeat
-                            else -> R.string.lesson_start
-                        }
-                        Text(stringResource(status))
-                    }
-                    if (progress.lesson(LessonId.A02)?.earPending == true) {
-                        OutlinedButton(
-                            onClick = { onOpenLesson(LessonId.A02, SessionKind.EAR) },
-                            enabled = mode != PracticeMode.SILENT,
-                            modifier = Modifier.testTag("ear_A02"),
-                        ) { Text(stringResource(R.string.lesson_practice_ear)) }
-                    }
+                    LessonStatus.LOCKED -> Icon(Icons.Rounded.Lock, stringResource(R.string.lesson_locked))
+                    LessonStatus.AVAILABLE -> Unit
                 }
+            }
+            Text(
+                if (locked) {
+                    val names = missing.map { stringResource(Curriculum.info(it).name) }
+                    stringResource(R.string.lesson_requires, names.joinToString(", "))
+                } else {
+                    stringResource(info.goal)
+                },
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            if (onOpenEar != null) {
+                OutlinedButton(
+                    onClick = onOpenEar,
+                    enabled = canListen,
+                    modifier = Modifier.padding(top = 8.dp).testTag("ear_${info.id}"),
+                ) { Text(stringResource(R.string.lesson_practice_ear)) }
             }
         }
     }

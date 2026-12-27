@@ -14,6 +14,8 @@ import kotlin.random.Random
 class ExerciseFactory(private val random: Random) {
     private var lastRoot: NoteName? = null
 
+    fun flip(): Boolean = random.nextBoolean()
+
     /** A comfortable root, different from the previous one, without double accidentals. */
     fun chord(quality: ChordQuality): Chord {
         val candidates = ROOTS.filter { root ->
