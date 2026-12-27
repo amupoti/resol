@@ -37,7 +37,7 @@
     <string name="view_changelog">View changelog</string>
     <string name="close">Close</string>
     <string name="changelog_item">- %1$s</string>
-    <string name="changelog_v100_initial_release">First test version.</string>
+    <string name="changelog_v100_initial_release">Sixteen lessons to read chords and understand progressions, with piano, sound, review and three languages.</string>
     <string name="key_in_chord">chord note</string>
     <string name="key_selected">selected</string>
     <string name="key_extra">not in the chord</string>

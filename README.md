@@ -1,102 +1,64 @@
-# Android App Template
+# Harmoningo
 
-A reusable starting point for offline-first Android apps built with Kotlin and
-Jetpack Compose. It already includes:
+App Android per aprendre a llegir i entendre acords: què vol dir cada símbol
+(maj7, m7b5, sus4, C/E…) i què fa cada acord dins d'una tonalitat, fins a la dominant
+de la dominant (V/V). És per a ús personal i funciona sense connexió.
 
-- A main tab ready for the app's own feature.
-- A settings tab with light, dark, and system themes.
-- Two configurable daily reminder notifications.
-- A changelog dialog.
-- In-app updates from GitHub Releases, plus a workflow that publishes signed
-  APKs when a `v*` tag is pushed.
-- English and Catalan strings.
+- **Llegir i construir acords** (A01–A10): de major i menor a inversions.
+- **Entendre progressions** (B01–B06): graus, funcions, cadències i V/V. S'obre
+  en completar A06.
+- **Tres modes**: sense so (pel carrer), amb so (inclou l'oïda) i al piano (afegeix
+  pràctica que valores tu mateix).
+- **Repàs**: els conceptes tornen al cap d'1, 3 i 7 dies; els errors, l'endemà.
+- **Català, castellà i anglès**, amb selector a Ajustos. Les notes sempre són A–G.
 
-## Start a new app
+Tot el progrés es desa al dispositiu. No hi ha comptes ni servidor.
 
-Copy this repository (or use it as a GitHub template), then run:
+## Compilar
 
-```shell
-scripts/new-app.sh \
-  --package com.yourname.notes \
-  --name "Notes" \
-  --name-ca "Notes" \
-  --repo your-github-user/notes
-```
-
-The script renames the Kotlin package and application id, the app name, the
-Gradle project name, and the GitHub repository used by the update checker
-(`appGithubRepository` in `gradle.properties`). Afterwards, update this README,
-`docs/project-map.md`, the app icon in `app/src/main/res/drawable/app_icon.xml`,
-and the changelog in `SettingsScreen.kt`.
-
-## Requirements
-
-- JDK 17
-- Android SDK Platform 36 and Build Tools 36
-
-The build script detects standard Homebrew, Android Studio, and Linux SDK
-locations automatically.
-
-## Build an installable APK
+Cal l'SDK d'Android 36 i el JDK 17, que `build-apk.sh` busca tot sol.
 
 ```shell
 ./build-apk.sh
 ```
 
-If your tools are installed elsewhere, set `JAVA_HOME` and `ANDROID_HOME`
-before running the script. Alternatively, create `local.properties`:
+L'APK de prova queda a `app/build/outputs/apk/debug/app-debug.apk`.
 
-```properties
-sdk.dir=/path/to/Android/sdk
-```
+## Instal·lar al mòbil
 
-The APK is generated at:
-
-```text
-app/build/outputs/apk/debug/app-debug.apk
-```
-
-Install it on a connected phone with USB debugging enabled:
+Amb la depuració USB activada:
 
 ```shell
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Publish a signed APK
+L'opció `-r` conserva el progrés. Va signat amb la clau debug d'aquest Mac
+(`~/.android/debug.keystore`). Un APK compilat en un altre ordinador, o amb una altra
+clau, obliga a desinstal·lar l'app, i això n'esborra el progrés.
 
-The release workflow publishes an installable APK to GitHub Releases whenever a
-tag beginning with `v` is pushed. The repository must be public for anyone to
-download the APK without a GitHub account.
+## Proves
 
-Create the signing key once and keep both the keystore and its passwords backed
-up. Losing it prevents future APKs from updating an existing installation.
-
-```shell
-keytool -genkeypair \
-  -keystore release.jks \
-  -alias release \
-  -keyalg RSA \
-  -keysize 4096 \
-  -validity 10000
-```
-
-Create a public GitHub repository for the app, push it, then configure these
-Actions secrets in the repository:
-
-- `RELEASE_KEYSTORE_BASE64`: output of `base64 -i release.jks | tr -d '\n'`
-- `RELEASE_STORE_PASSWORD`: keystore password
-- `RELEASE_KEY_ALIAS`: `release`
-- `RELEASE_KEY_PASSWORD`: key password
-
-Publish a version:
+Per cridar `gradlew` directament, `JAVA_HOME` ha d'apuntar a un JDK 17 o 21.
 
 ```shell
-git tag v1.0.0
-git push origin v1.0.0
+./gradlew test lint assembleDebug
 ```
 
-The app checks this repository's latest release from **Settings**. When a newer
-version is available, select **Download and install**, allow **Install unknown
-apps** for the app when prompted, and confirm the Android installation.
-Future versions signed with the same key can be installed over the existing app
-without losing its data.
+```shell
+ANDROID_SERIAL=<emulador> ./gradlew connectedDebugAndroidTest
+```
+
+La segona ordre **desinstal·la l'app en acabar** i n'esborra el progrés: fes-la servir
+només amb un emulador, mai amb el mòbil on practiques.
+
+## Limitacions
+
+- El so és sintètic, no és un piano gravat.
+- L'app no escolta el piano real: la pràctica al piano la valores tu.
+- Només tonalitats majors, i V/V com a única dominant secundària.
+- El progrés no es passa d'un dispositiu a un altre.
+- Les actualitzacions des de l'app estan desactivades fins que hi hagi un repositori
+  publicat (`appGithubRepository` a `gradle.properties`).
+
+Més detall: [mapa del projecte](docs/project-map.md),
+[verificació](docs/verification.md) i [pla](tasks/plan.md).

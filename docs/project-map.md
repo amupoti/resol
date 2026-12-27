@@ -2,73 +2,64 @@
 
 ## Purpose
 
-This repository is a reusable template for offline-first Android apps. It
-provides a main tab, settings, daily reminders, and the GitHub Releases
-update/install flow. The template package/application id is
-`com.marcel.harmoningo`; `scripts/new-app.sh` renames it for a new app.
+Harmoningo is an offline Android app that teaches chord symbols and harmonic
+function with guided lessons, an on-screen piano, ear training and spaced review.
+Personal use, V1. Package and application id: `com.marcel.harmoningo`. It started
+from `android-app-template`, whose settings, reminders and updater it keeps.
 
 ## Stack
 
-- Android application module: `app`
-- Kotlin, Jetpack Compose, Material 3
-- Gradle Kotlin DSL with version catalog in `gradle/libs.versions.toml`
-- JDK 17, compile/target SDK 36, min SDK 26
-- AndroidX WorkManager for daily reminders
-- JUnit unit tests under `app/src/test`
+- Single module `app`: Kotlin, Jetpack Compose, Material 3, kotlinx.serialization
+- Gradle Kotlin DSL, versions in `gradle/libs.versions.toml`
+- JDK 17 or 21 (Gradle 8.13 rejects 25), compile/target SDK 36, min SDK 26
 
 ## Build And Test
 
-- Build debug APK: `./build-apk.sh`
-- Unit tests: `./gradlew test`
-- Debug APK output: `app/build/outputs/apk/debug/app-debug.apk`
-- Release APK publishing is handled by `.github/workflows/release-apk.yml` for
-  tags matching `v*`.
-- Start a new app: `scripts/new-app.sh --package <id> --name "<Name>" --repo <owner/name>`
-
-## App-Specific Configuration
-
-- `app/build.gradle.kts`: `namespace` and `applicationId`.
-- `settings.gradle.kts`: `rootProject.name`.
-- `gradle.properties`: `appGithubRepository`, exposed as
-  `BuildConfig.GITHUB_REPOSITORY` for the update checker. Release builds
-  override it with the repository running the workflow.
-- `res/values*/strings.xml`: `app_name` and all UI text.
-- `res/drawable/app_icon.xml` and the colors in `MainActivity.kt` /
-  `res/values/themes.xml`.
-- `SettingsScreen.kt`: `changelogEntries`.
+- APK: `./build-apk.sh`, output `app/build/outputs/apk/debug/app-debug.apk`
+- Logic, lint and build: `./gradlew test lint assembleDebug`
+- UI, audio and storage: `ANDROID_SERIAL=<emulator> ./gradlew connectedDebugAndroidTest`.
+  It uninstalls the app and its progress when it ends: emulators only.
+- `AccessibilityTest` saves captures under
+  `app/build/outputs/connected_android_test_additional_output/`.
 
 ## Main Structure
 
-- `app/src/main/java/com/marcel/harmoningo/MainActivity.kt` is the Compose
-  entry point, theme setup, navigation shell, and notification permission handoff.
-- `app/src/main/java/com/marcel/harmoningo/ui/AppViewModel.kt`
-  coordinates reminder settings and theme preference state.
-- `app/src/main/java/com/marcel/harmoningo/data/SettingsRepository.kt`
-  stores reminder settings and theme preference in `SharedPreferences`.
-- `app/src/main/java/com/marcel/harmoningo/SettingsScreen.kt` contains
-  appearance, reminders, changelog, and update/install UI.
-- `app/src/main/java/com/marcel/harmoningo/ReminderScheduler.kt` schedules
-  two daily reminder notifications with WorkManager.
-- `app/src/main/java/com/marcel/harmoningo/AppUpdateChecker.kt` and
-  `ApkUpdateInstaller.kt` implement the GitHub Releases update check and APK
-  install flow.
-- `app/src/main/java/com/marcel/harmoningo/model/` contains reminder and
-  theme preference model code.
-- `app/src/main/res/values/strings.xml` and `app/src/main/res/values-ca/strings.xml`
-  hold localized strings.
-- `docs/backlog.md` tracks future ideas and known issues.
+Paths under `app/src/main/java/com/marcel/harmoningo/`.
 
-## Main Features
+- `music/`: pure theory, no Android. `Note`, `Chord` (`ChordQuality` is the list of
+  supported chords), `ChordBuilder`, `TonalContext` (scale, numerals, functions, V7/V),
+  `Voicing` (smooth progressions between C3 and B4).
+- `learning/`: content and rules, tested without a device.
+  - `Curriculum`: routes, order and prerequisites. `Lessons` builds any lesson.
+  - `SymbolLessons` + `ExerciseFactory`: route A. `HarmonyLessons` +
+    `HarmonyExercises`: route B. The same seed always gives the same questions.
+  - `LessonSession`: one run, with save and restore. `AnswerEvaluator`: corrections.
+  - `LearningProgress`: mastery by concept and modality (theory or ear).
+    `ReviewScheduler`: what is due, and the review lesson.
+  - `PracticeMode`: silent, with sound, at the piano.
+- `data/`: `LearningProgressRepository` (one JSON file, atomic writes, unreadable files
+  set aside) and `SettingsRepository` (preferences).
+- `audio/`: `NoteSynthesizer`, `ProgressionTimeline` and `ChordPlayer` (focus, headphones).
+- `ui/`: home, lesson screen, view models, language; `ui/components/` has the piano, the
+  note buttons and the progression view.
+- `MainActivity.kt`: theme and navigation. `HarmoningoApplication.kt`: the single player
+  and the single progress repository.
+- `SettingsScreen.kt`, `ReminderScheduler.kt`, `AppUpdateChecker.kt`,
+  `ApkUpdateInstaller.kt`: from the template. The updater is off while
+  `appGithubRepository` is empty.
 
-- Home tab preserved as a reusable starting point.
-- Settings tab with light, dark, and system theme preference.
-- Reminder scheduling with two configurable reminder times.
-- Settings update check and APK install flow backed by GitHub Releases.
+Texts: `res/values` is Catalan (the default), plus `values-es` and `values-en`.
+`strings.xml` is UI, `strings_lessons.xml` is explanations, `strings_harmony.xml` is
+route B questions. A test checks that the three languages have the same keys.
 
 ## Notes For Future Changes
 
-- Keep edits targeted; this is a small single-module Android app.
-- Prefer updating model tests when changing `model/`.
-- Run `./gradlew test` after logic changes.
-- Update this map when adding a major feature, module, package, or new build
-  command.
+- `LessonId` and `Concept` names are stored with the progress: never rename them.
+- Changing the activities of a lesson: raise `CONTENT_VERSION` in its lessons file.
+- New fields in `LearningProgress` need a default value.
+- New chord type: add it to `ChordQuality`; the compiler asks for its name and hint.
+- New lesson: `LessonId`, `Curriculum`, its lessons file, texts in three languages and,
+  for a new concept, a review question. Tests check all of them.
+- A function is only ever asked inside a key and a progression.
+- Changing the signing key loses the progress on the phone: warn Marcel first.
+- Plan, tasks and evidence: `tasks/`. Tested devices and gaps: `docs/verification.md`.

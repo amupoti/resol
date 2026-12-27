@@ -8,12 +8,14 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T22**.
-- Tasques d'aplicació completades: **20 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **cap; falta l'escolta real (T05) i les proves en mòbil**.
+- Tasques d'aplicació completades: **21 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
-- Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
-  8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
-- Emulador disponible: `Medium_Phone`, API 37. No hi ha imatges d'API 26 ni 36.
+- Entorn: JDK 21 (Temurin, `~/Library/Java`) i JDK 17 (Homebrew, `openjdk@17`), tots dos
+  vàlids; el JDK per defecte és el 25, que Gradle 8.13 no admet. SDK 36 a
+  `~/Library/Android/sdk`.
+- Emulador `Medium_Phone` (API 37): és el d'en Marcel; no hi passis els tests
+  d'instrumentació, perquè desinstal·len l'app. No hi ha imatges d'API 26 ni 36.
 
 ## Context que no s'ha de perdre
 
@@ -27,8 +29,8 @@
   previst als ajustos i tot el contingut localitzat, mantenint A–G.
 - Decidit el 2026-12-27: V1 d'ús personal; clau debug del Mac; còpia de seguretat
   d'Android opcional; un commit local per tasca, sense push.
-- Propostes pendents d'aprovació: offline, progrés local,
-  Harmoningo / `com.marcel.harmoningo`, abast V1 i criteris de repàs del pla.
+- El pla aprovat inclou: sense connexió, progrés local, nom i paquet, abast de la V1 i
+  criteris de repàs.
 
 ## Fonts consultades
 
@@ -206,9 +208,17 @@
   repetir amb wifi i dades desactivats i sense cap xarxa activa.
 - Pendent, detallat a `docs/verification.md`: mòbil real, TalkBack i API 26 i 36.
 
+### T22 — 2026-12-27, verificada
+
+- 90 tests unitaris i 26 d'instrumentació passats; lint 0 errors.
+- APK generat amb `./build-apk.sh` a
+  `app/build/outputs/apk/debug/app-debug.apk`.
+- Actualitzar amb `adb install -r` conserva el fitxer de progrés, idèntic byte a byte.
+- Sense push ni publicació; `android-app-template` sense canvis.
+
 ## Següent acció exacta
 
-1. Continuar amb T22.
+1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.
 
 ## Protocol d'actualització al final d'una tasca
 

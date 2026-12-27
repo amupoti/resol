@@ -89,10 +89,10 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
 
 ### Checkpoint C0 — Base
 
-- [ ] T01–T02, incloses T02a/T02b, verificades; APK instal·lable i proves heretades conservades.
-- [ ] Català inicial i selector dels tres idiomes comprovats; les traduccions
+- [x] T01–T02, incloses T02a/T02b, verificades; APK instal·lable i proves heretades conservades.
+- [x] Català inicial i selector dels tres idiomes comprovats; les traduccions
   futures s'afegeixen amb cada lliçó, no només al final del projecte.
-- [ ] Entorn i incidències inicials registrats a `progress.md`.
+- [x] Entorn i incidències inicials registrats a `progress.md`.
 
 ## Fase 1 — Primera lliçó completa
 
@@ -177,8 +177,8 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
 
 ### Checkpoint C1 — Primera entrega útil
 
-- [ ] T03–T07 verificades i suite instrumental completa passada.
-- [ ] Es pot aprendre i practicar C7/Cmaj7 amb so i piano i reprendre la sessió.
+- [x] T03–T07 verificades i suite instrumental completa passada.
+- [x] Es pot aprendre i practicar C7/Cmaj7 amb so i piano i reprendre la sessió.
 - [ ] Qualitat sonora i piano petit comprovats abans d'ampliar contingut.
 
 ## Fase 2 — Modalitats i recorregut guiat
@@ -242,8 +242,8 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
 
 ### Checkpoint C2 — Mecànica d'aprenentatge
 
-- [ ] T08–T11 verificades; suite instrumental completa passada.
-- [ ] Opcions, tecles, oïda i mode sense so funcionen amb el mateix progrés.
+- [x] T08–T11 verificades; suite instrumental completa passada.
+- [x] Opcions, tecles, oïda i mode sense so funcionen amb el mateix progrés.
 
 ## Fase 3 — Itinerari de símbols i repàs
 
@@ -305,7 +305,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
 
 ### Checkpoint C3 — Símbols complets
 
-- [ ] T12–T15 verificades, suite instrumental completa passada i ruta A completa.
+- [x] T12–T15 verificades, suite instrumental completa passada i ruta A completa.
 - [ ] Prova pràctica: interpretar maj7, dim, aug, sus i un acord amb baix indicat
   sense mostrar primer el dibuix de resposta.
 
@@ -367,8 +367,8 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
 
 ### Checkpoint C4 — Objectiu educatiu complet
 
-- [ ] T16–T19 verificades i suite instrumental completa passada.
-- [ ] Es poden aprendre símbols i explicar V/V amb context visual i sonor.
+- [x] T16–T19 verificades i suite instrumental completa passada.
+- [x] Es poden aprendre símbols i explicar V/V amb context visual i sonor.
 
 ## Fase 5 — Validació per a ús quotidià
 
@@ -404,7 +404,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
   i els recordatoris en l'idioma escollit.
 - **Mida:** M; correccions per separat.
 
-### [ ] T22 — Preparar APK i documentació de continuïtat
+### [x] T22 — Preparar APK i documentació de continuïtat
 
 - **Objectiu:** entregar una versió de prova instal·lable i el projecte documentat.
 - **Dependències:** T21.
@@ -422,7 +422,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
 ### Checkpoint C5 — Entrega
 
 - [ ] T20–T22 verificades; evidència de tests/build/lint i prova real registrada.
-- [ ] APK generat i ruta absoluta indicada a l'entrega.
-- [ ] Pla, estat i mapa reflecteixen exactament el que s'ha implementat.
-- [ ] Un commit local per tasca; cap push, publicació ni canvi al repositori font fet
+- [x] APK generat i ruta absoluta indicada a l'entrega.
+- [x] Pla, estat i mapa reflecteixen exactament el que s'ha implementat.
+- [x] Un commit local per tasca; cap push, publicació ni canvi al repositori font fet
   sense instrucció.

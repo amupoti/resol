@@ -2,8 +2,11 @@
 
 ## Future Ideas
 
-- [ ] Describe the next feature here.
+- [ ] Tonalitats menors i altres dominants secundàries.
+- [ ] So de piano gravat, si el sintètic no convenç.
+- [ ] Exportar i importar el progrés.
+- [ ] Escoltar el piano real amb micròfon o MIDI.
 
 ## Issues
 
-- None known.
+- Comprovacions pendents en dispositius reals: vegeu `verification.md`.
