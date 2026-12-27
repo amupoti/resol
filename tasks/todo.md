@@ -311,7 +311,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
 
 ## Fase 4 — Progressions i funcions
 
-### [ ] T16 — Relacionar tonalitats, graus i acords diatònics
+### [x] T16 — Relacionar tonalitats, graus i acords diatònics
 
 - **Objectiu:** lliçons B01–B02 i model de context tonal major.
 - **Dependències:** T12, T15.

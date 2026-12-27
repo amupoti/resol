@@ -41,4 +41,16 @@
     <string name="a10_goal">Resoldre tots els símbols amb altres fonamentals</string>
     <string name="a10_intro_title">Llegeix el símbol per parts</string>
     <string name="a10_intro_body">1. La lletra: la fonamental.\n2. La tríada: res, m, dim, aug o sus.\n3. La setena: 7, maj7 o cap.\n4. Notes afegides i baix: add9, /E.\n\nAra ho barregem tot.</string>
+    <string name="b01_name">Tonalitat i graus</string>
+    <string name="b01_goal">Distingir tònica, fonamental i número de grau</string>
+    <string name="b01_intro_title">Les set notes d\'una tonalitat</string>
+    <string name="b01_intro_body">Una tonalitat major té set notes. Es numeren des de la tònica, i cada número és un grau.\n\nEn C major: C és 1, D és 2, E és 3, F és 4, G és 5, A és 6 i B és 7.\n\nEn una altra tonalitat, la mateixa nota té un altre número: G és el grau 5 de C major, però és el grau 1 de G major.</string>
+    <string name="b01_center_title">Tònica no és fonamental</string>
+    <string name="b01_center_body">La tònica és el centre de la tonalitat, el lloc on la música descansa. No canvia mentre no canviï la tonalitat.\n\nLa fonamental és la nota que dona nom a cada acord, i canvia amb cada acord.\n\nEn C major, quan sona Am, la fonamental és A i la tònica continua sent C.</string>
+    <string name="b02_name">Acords diatònics</string>
+    <string name="b02_goal">Relacionar cada grau amb el seu tipus d\'acord</string>
+    <string name="b02_intro_title">Un acord per a cada grau</string>
+    <string name="b02_intro_body">Si construeixes una tríada sobre cada grau, només amb notes de la tonalitat, surten els acords diatònics. S\'escriuen amb números romans: majúscula si és major, minúscula si és menor i ° si és disminuït.\n\nEn C major: C és I, Dm és ii, Em és iii, F és IV, G és V, Am és vi i Bdim és vii°.\n\nL\'ordre dels tipus és el mateix en totes les tonalitats majors.</string>
+    <string name="b02_seventh_title">El cinquè grau i la setena</string>
+    <string name="b02_seventh_body">Si hi afegeixes la setena sense sortir de la tonalitat, I i IV queden maj7, i ii, iii i vi queden m7.\n\nNomés V dona un acord de tipus 7. En C major és G7: G, B, D, F. Per això l\'escriuràs com a V7.</string>
 </resources>

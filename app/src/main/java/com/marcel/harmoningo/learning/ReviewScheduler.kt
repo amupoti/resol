@@ -43,15 +43,22 @@ object ReviewScheduler {
 object ReviewLessons {
     private const val CONTENT_VERSION = 1
     private const val MIN_QUESTIONS = 4
+    private const val VARIANTS = 12
 
     fun create(skills: List<Skill>, seed: Long): Lesson {
-        val make = ExerciseFactory(Random(seed))
+        val random = Random(seed)
+        val make = ExerciseFactory(random)
+        val harmony = HarmonyExercises(random)
         val count = if (skills.isEmpty()) 0 else maxOf(skills.size, MIN_QUESTIONS)
         return Lesson(
             id = null,
             kind = SessionKind.REVIEW,
             contentVersion = CONTENT_VERSION,
-            activities = List(count) { question("r$it", skills[it % skills.size], make) },
+            activities = List(count) {
+                val skill = skills[it % skills.size]
+                HarmonyLessons.question("r$it", skill, harmony, random.nextInt(VARIANTS))
+                    ?: question("r$it", skill, make)
+            },
         )
     }
 

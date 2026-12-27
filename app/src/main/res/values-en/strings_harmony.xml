@@ -1,0 +1,18 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="key_major">%1$s major</string>
+    <string name="ask_degree_note">In %1$s, which note is degree %2$s?</string>
+    <string name="ask_note_degree">In %1$s, which degree is the note %2$s?</string>
+    <string name="ask_tonic_of">The chord %2$s sounds in %1$s. Which note is the tonic?</string>
+    <string name="ask_root_of">The chord %2$s sounds in %1$s. Which note is the root of the chord?</string>
+    <string name="hint_scale">Scale of %1$s: %2$s.</string>
+    <string name="explain_degree">Scale of %1$s: %2$s. Degree %3$s is %4$s.</string>
+    <string name="hint_tonic_root">The tonic belongs to the key. The root belongs to the chord.</string>
+    <string name="explain_tonic_root">In %1$s the tonic is %2$s, whatever chord is sounding. The root of %3$s is %4$s.</string>
+    <string name="ask_roman_chord">In %1$s, which chord is %2$s?</string>
+    <string name="ask_chord_roman">In %1$s, which degree is the chord %2$s?</string>
+    <string name="ask_outsider">Which of these chords is not diatonic in %1$s?</string>
+    <string name="ask_keys_roman">In %1$s, play %2$s</string>
+    <string name="hint_diatonic">In a major key, I, IV and V are major; ii, iii and vi are minor, and vii° is diminished.</string>
+    <string name="explain_diatonic">Chords of %1$s: %2$s.</string>
+    <string name="explain_outsider">%1$s has a note from outside. Degree %2$s of %3$s is %4$s.</string>
+</resources>

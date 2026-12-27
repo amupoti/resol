@@ -1,0 +1,18 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="es">
+    <string name="key_major">%1$s mayor</string>
+    <string name="ask_degree_note">En %1$s, ¿qué nota es el grado %2$s?</string>
+    <string name="ask_note_degree">En %1$s, ¿qué grado es la nota %2$s?</string>
+    <string name="ask_tonic_of">El acorde %2$s suena dentro de %1$s. ¿Qué nota es la tónica?</string>
+    <string name="ask_root_of">El acorde %2$s suena dentro de %1$s. ¿Qué nota es la fundamental del acorde?</string>
+    <string name="hint_scale">Escala de %1$s: %2$s.</string>
+    <string name="explain_degree">Escala de %1$s: %2$s. El grado %3$s es %4$s.</string>
+    <string name="hint_tonic_root">La tónica es de la tonalidad. La fundamental es del acorde.</string>
+    <string name="explain_tonic_root">En %1$s la tónica es %2$s, suene el acorde que suene. La fundamental de %3$s es %4$s.</string>
+    <string name="ask_roman_chord">En %1$s, ¿qué acorde es %2$s?</string>
+    <string name="ask_chord_roman">En %1$s, ¿qué grado es el acorde %2$s?</string>
+    <string name="ask_outsider">¿Cuál de estos acordes no es diatónico en %1$s?</string>
+    <string name="ask_keys_roman">En %1$s, toca %2$s</string>
+    <string name="hint_diatonic">En una tonalidad mayor, I, IV y V son mayores; ii, iii y vi son menores, y vii° es disminuido.</string>
+    <string name="explain_diatonic">Acordes de %1$s: %2$s.</string>
+    <string name="explain_outsider">%1$s tiene una nota de fuera. El grado %2$s de %3$s es %4$s.</string>
+</resources>

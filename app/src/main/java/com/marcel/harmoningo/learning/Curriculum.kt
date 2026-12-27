@@ -5,6 +5,7 @@ import com.marcel.harmoningo.R
 
 enum class Route(@param:StringRes val title: Int) {
     SYMBOLS(R.string.route_symbols),
+    HARMONY(R.string.route_harmony),
 }
 
 data class LessonInfo(
@@ -29,10 +30,15 @@ object Curriculum {
         symbols(LessonId.A08, R.string.a08_name, R.string.a08_goal, LessonId.A07),
         symbols(LessonId.A09, R.string.a09_name, R.string.a09_goal, LessonId.A08),
         symbols(LessonId.A10, R.string.a10_name, R.string.a10_goal, LessonId.A09),
+        harmony(LessonId.B01, R.string.b01_name, R.string.b01_goal, LessonId.A06),
+        harmony(LessonId.B02, R.string.b02_name, R.string.b02_goal, LessonId.B01),
     )
 
     private fun symbols(id: LessonId, name: Int, goal: Int, vararg requires: LessonId) =
         LessonInfo(id, Route.SYMBOLS, name, goal, requires.toList())
+
+    private fun harmony(id: LessonId, name: Int, goal: Int, vararg requires: LessonId) =
+        LessonInfo(id, Route.HARMONY, name, goal, requires.toList())
 
     fun info(id: LessonId): LessonInfo = lessons.first { it.id == id }
 }

@@ -1,0 +1,18 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ca">
+    <string name="key_major">%1$s major</string>
+    <string name="ask_degree_note">En %1$s, quina nota és el grau %2$s?</string>
+    <string name="ask_note_degree">En %1$s, quin grau és la nota %2$s?</string>
+    <string name="ask_tonic_of">L\'acord %2$s sona dins de %1$s. Quina nota és la tònica?</string>
+    <string name="ask_root_of">L\'acord %2$s sona dins de %1$s. Quina nota és la fonamental de l\'acord?</string>
+    <string name="hint_scale">Escala de %1$s: %2$s.</string>
+    <string name="explain_degree">Escala de %1$s: %2$s. El grau %3$s és %4$s.</string>
+    <string name="hint_tonic_root">La tònica és de la tonalitat. La fonamental és de l\'acord.</string>
+    <string name="explain_tonic_root">En %1$s la tònica és %2$s, soni l\'acord que soni. La fonamental de %3$s és %4$s.</string>
+    <string name="ask_roman_chord">En %1$s, quin acord és %2$s?</string>
+    <string name="ask_chord_roman">En %1$s, quin grau és l\'acord %2$s?</string>
+    <string name="ask_outsider">Quin d\'aquests acords no és diatònic en %1$s?</string>
+    <string name="ask_keys_roman">En %1$s, toca %2$s</string>
+    <string name="hint_diatonic">En una tonalitat major, I, IV i V són majors; ii, iii i vi són menors, i vii° és disminuït.</string>
+    <string name="explain_diatonic">Acords de %1$s: %2$s.</string>
+    <string name="explain_outsider">%1$s té una nota de fora. El grau %2$s de %3$s és %4$s.</string>
+</resources>

@@ -18,70 +18,56 @@ import com.marcel.harmoningo.music.ChordQuality.SUSPENDED_FOURTH
 import com.marcel.harmoningo.music.ChordQuality.SUSPENDED_SECOND
 import com.marcel.harmoningo.music.Letter
 import com.marcel.harmoningo.music.NoteName
-import kotlin.random.Random
 
 /** Itinerary A: reading and building chords. */
 object SymbolLessons {
     /** Raise it when activities change: interrupted sessions of older versions restart. */
     const val CONTENT_VERSION = 4
 
-    fun create(id: LessonId, seed: Long, kind: SessionKind = SessionKind.LESSON): Lesson {
-        val make = ExerciseFactory(Random(seed))
-        val activities = when (id) {
-            LessonId.A01 -> triads(make)
-            LessonId.A02 -> sevenths(make)
-            LessonId.A03 -> focused(
-                make, Concept.MINOR_SEVENTH, listOf(MINOR_SEVENTH, MINOR_SEVENTH),
-                known = listOf(MAJOR, MINOR, DOMINANT_SEVENTH, MAJOR_SEVENTH, MINOR_SEVENTH),
-                title = R.string.a03_intro_title, body = R.string.a03_intro_body,
-                examples = listOf(MINOR_SEVENTH, DOMINANT_SEVENTH), number = 7,
-            )
-            LessonId.A04 -> focused(
-                make, Concept.DIMINISHED, listOf(DIMINISHED, DIMINISHED),
-                known = listOf(MAJOR, MINOR, MINOR_SEVENTH, DIMINISHED),
-                title = R.string.a04_intro_title, body = R.string.a04_intro_body,
-                examples = listOf(MINOR, DIMINISHED), number = 5,
-            )
-            LessonId.A05 -> focused(
-                make, Concept.AUGMENTED, listOf(AUGMENTED, AUGMENTED),
-                known = listOf(MAJOR, MINOR, DIMINISHED, AUGMENTED),
-                title = R.string.a05_intro_title, body = R.string.a05_intro_body,
-                examples = listOf(MAJOR, AUGMENTED), number = 5,
-            )
-            LessonId.A06 -> focused(
-                make, Concept.HALF_AND_FULL_DIMINISHED,
-                listOf(HALF_DIMINISHED, DIMINISHED_SEVENTH),
-                known = listOf(MINOR_SEVENTH, DIMINISHED, HALF_DIMINISHED, DIMINISHED_SEVENTH),
-                title = R.string.a06_intro_title, body = R.string.a06_intro_body,
-                examples = listOf(HALF_DIMINISHED, DIMINISHED_SEVENTH), number = 7,
-                examplesRoot = Letter.B,
-            )
-            LessonId.A07 -> focused(
-                make, Concept.SUSPENDED, listOf(SUSPENDED_FOURTH, SUSPENDED_SECOND),
-                known = listOf(MAJOR, MINOR, SUSPENDED_SECOND, SUSPENDED_FOURTH),
-                title = R.string.a07_intro_title, body = R.string.a07_intro_body,
-                examples = listOf(MAJOR, SUSPENDED_FOURTH, SUSPENDED_SECOND), number = 4,
-            )
-            LessonId.A08 -> focused(
-                make, Concept.ADDED_NOTE, listOf(ADDED_NINTH, ADDED_NINTH),
-                known = listOf(MAJOR, SUSPENDED_SECOND, MAJOR_SEVENTH, ADDED_NINTH),
-                title = R.string.a08_intro_title, body = R.string.a08_intro_body,
-                examples = listOf(ADDED_NINTH, SUSPENDED_SECOND), number = 9,
-            )
-            LessonId.A09 -> inversions(make)
-            LessonId.A10 -> review(make)
-        }
-        return Lesson(
-            id = id,
-            kind = kind,
-            contentVersion = CONTENT_VERSION,
-            activities = when (kind) {
-                SessionKind.LESSON -> activities
-                SessionKind.EAR ->
-                    activities.filter { it is Exercise && it.modality == Modality.EAR }
-                SessionKind.REVIEW -> error("A review does not belong to a lesson")
-            },
+    fun activities(id: LessonId, make: ExerciseFactory): List<Activity> = when (id) {
+        LessonId.A01 -> triads(make)
+        LessonId.A02 -> sevenths(make)
+        LessonId.A03 -> focused(
+            make, Concept.MINOR_SEVENTH, listOf(MINOR_SEVENTH, MINOR_SEVENTH),
+            known = listOf(MAJOR, MINOR, DOMINANT_SEVENTH, MAJOR_SEVENTH, MINOR_SEVENTH),
+            title = R.string.a03_intro_title, body = R.string.a03_intro_body,
+            examples = listOf(MINOR_SEVENTH, DOMINANT_SEVENTH), number = 7,
         )
+        LessonId.A04 -> focused(
+            make, Concept.DIMINISHED, listOf(DIMINISHED, DIMINISHED),
+            known = listOf(MAJOR, MINOR, MINOR_SEVENTH, DIMINISHED),
+            title = R.string.a04_intro_title, body = R.string.a04_intro_body,
+            examples = listOf(MINOR, DIMINISHED), number = 5,
+        )
+        LessonId.A05 -> focused(
+            make, Concept.AUGMENTED, listOf(AUGMENTED, AUGMENTED),
+            known = listOf(MAJOR, MINOR, DIMINISHED, AUGMENTED),
+            title = R.string.a05_intro_title, body = R.string.a05_intro_body,
+            examples = listOf(MAJOR, AUGMENTED), number = 5,
+        )
+        LessonId.A06 -> focused(
+            make, Concept.HALF_AND_FULL_DIMINISHED,
+            listOf(HALF_DIMINISHED, DIMINISHED_SEVENTH),
+            known = listOf(MINOR_SEVENTH, DIMINISHED, HALF_DIMINISHED, DIMINISHED_SEVENTH),
+            title = R.string.a06_intro_title, body = R.string.a06_intro_body,
+            examples = listOf(HALF_DIMINISHED, DIMINISHED_SEVENTH), number = 7,
+            examplesRoot = Letter.B,
+        )
+        LessonId.A07 -> focused(
+            make, Concept.SUSPENDED, listOf(SUSPENDED_FOURTH, SUSPENDED_SECOND),
+            known = listOf(MAJOR, MINOR, SUSPENDED_SECOND, SUSPENDED_FOURTH),
+            title = R.string.a07_intro_title, body = R.string.a07_intro_body,
+            examples = listOf(MAJOR, SUSPENDED_FOURTH, SUSPENDED_SECOND), number = 4,
+        )
+        LessonId.A08 -> focused(
+            make, Concept.ADDED_NOTE, listOf(ADDED_NINTH, ADDED_NINTH),
+            known = listOf(MAJOR, SUSPENDED_SECOND, MAJOR_SEVENTH, ADDED_NINTH),
+            title = R.string.a08_intro_title, body = R.string.a08_intro_body,
+            examples = listOf(ADDED_NINTH, SUSPENDED_SECOND), number = 9,
+        )
+        LessonId.A09 -> inversions(make)
+        LessonId.A10 -> review(make)
+        else -> error("$id is not a symbol lesson")
     }
 
     private fun onC(vararg qualities: ChordQuality) = qualities.map { Chord(NoteName(Letter.C), it) }

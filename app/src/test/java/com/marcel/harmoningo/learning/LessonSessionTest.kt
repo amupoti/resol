@@ -67,8 +67,8 @@ class LessonSessionTest {
     @Test
     fun everySeedGivesDistinctOptionsAndOneRightAnswer() {
         for (seed in 0L..300L) {
-            val lesson = SymbolLessons.create(LessonId.A02, seed)
-            assertEquals(lesson, SymbolLessons.create(LessonId.A02, seed))
+            val lesson = Lessons.create(LessonId.A02, seed)
+            assertEquals(lesson, Lessons.create(LessonId.A02, seed))
             assertEquals(lesson.activities.size, lesson.activities.map { it.id }.distinct().size)
             lesson.activities.filterIsInstance<ChoiceExercise>().forEach {
                 assertTrue("${it.key} $seed", it.correct in it.options.indices)

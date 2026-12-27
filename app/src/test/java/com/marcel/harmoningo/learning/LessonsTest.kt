@@ -5,13 +5,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Structural checks of every lesson with many seeds. */
-class SymbolLessonsTest {
-    private val ids = Curriculum.lessons.filter { it.route == Route.SYMBOLS }.map { it.id }
+class LessonsTest {
+    private val ids = Curriculum.lessons.map { it.id }
 
     @Test
     fun everyLessonIsWellFormedForAnySeed() {
         for (id in ids) for (seed in 0L..150L) {
-            val lesson = SymbolLessons.create(id, seed)
+            val lesson = Lessons.create(id, seed)
             val where = "$id seed $seed"
             assertTrue(where, lesson.activities.first() is Explanation)
             assertEquals(where, lesson.activities.size, lesson.activities.map { it.id }.toSet().size)
@@ -25,7 +25,7 @@ class SymbolLessonsTest {
             exercises.forEach {
                 assertTrue("$where ${it.key}", AnswerEvaluator.evaluate(it, rightAnswer(it)).correct)
             }
-            assertEquals(where, lesson, SymbolLessons.create(id, seed))
+            assertEquals(where, lesson, Lessons.create(id, seed))
         }
     }
 
@@ -33,7 +33,7 @@ class SymbolLessonsTest {
     fun questionsUseVariedRoots() {
         for (id in ids) {
             val keys = (0L..60L).flatMap { seed ->
-                SymbolLessons.create(id, seed).activities.filterIsInstance<Exercise>().map { it.key }
+                Lessons.create(id, seed).activities.filterIsInstance<Exercise>().map { it.key }
             }.toSet()
             assertTrue("$id has only ${keys.size} questions", keys.size >= 30)
         }
@@ -42,7 +42,7 @@ class SymbolLessonsTest {
     @Test
     fun theReviewCoversEveryConceptOfTheItinerary() {
         for (seed in 0L..40L) {
-            val concepts = SymbolLessons.create(LessonId.A10, seed).activities
+            val concepts = Lessons.create(LessonId.A10, seed).activities
                 .filterIsInstance<Exercise>().map { it.concept }.toSet()
             assertEquals(SymbolLessons.CONCEPT_QUALITIES.keys + Concept.INVERSION, concepts)
         }

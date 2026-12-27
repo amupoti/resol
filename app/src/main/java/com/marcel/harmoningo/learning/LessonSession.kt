@@ -119,7 +119,7 @@ data class LessonSession(
 
     companion object {
         fun start(id: LessonId, seed: Long, kind: SessionKind = SessionKind.LESSON) =
-            LessonSession(SymbolLessons.create(id, seed, kind), seed)
+            LessonSession(Lessons.create(id, seed, kind), seed)
 
         fun review(skills: List<Skill>, seed: Long) =
             LessonSession(ReviewLessons.create(skills, seed), seed, skills = skills)
