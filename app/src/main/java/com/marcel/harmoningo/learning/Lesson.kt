@@ -91,10 +91,14 @@ enum class SessionKind {
 
     /** Only the listening that was left pending. */
     EAR,
+
+    /** Questions about what is due today, from any lesson. */
+    REVIEW,
 }
 
 data class Lesson(
-    val id: LessonId,
+    /** Null in a review. */
+    val id: LessonId?,
     val kind: SessionKind,
     val contentVersion: Int,
     val activities: List<Activity>,

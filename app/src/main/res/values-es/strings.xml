@@ -128,4 +128,9 @@
     <string name="explain_slash">%1$s es el acorde %2$s con %3$s en el bajo. De grave a agudo: %4$s.</string>
     <string name="keys_wrong_bass">Las notas son correctas, pero la más grave no es la que pide el símbolo.</string>
     <string name="keys_help_bass">Aquí importa qué nota queda más a la izquierda. Desliza para ver más teclas.</string>
+    <string name="review_title">Repaso de hoy</string>
+    <string name="review_due">Conceptos que toca repasar: %1$s</string>
+    <string name="review_unfinished">Tienes un repaso a medias.</string>
+    <string name="review_start">Repasar</string>
+    <string name="review_finished">Repaso completado</string>
 </resources>

@@ -35,6 +35,8 @@ data class LessonSession(
     val seed: Long,
     val index: Int = 0,
     val results: Map<String, ActivityResult> = emptyMap(),
+    /** Only in a review: what it was built from. */
+    val skills: List<Skill> = emptyList(),
 ) {
     val finished: Boolean get() = index >= lesson.activities.size
     val current: Activity? get() = lesson.activities.getOrNull(index)
@@ -80,8 +82,8 @@ data class LessonSession(
         }
 
     fun save() = SavedSession(
-        lesson.id.name, lesson.contentVersion, seed, index, results, questions(lesson),
-        lesson.kind.name,
+        lesson.id?.name.orEmpty(), lesson.contentVersion, seed, index, results, questions(lesson),
+        lesson.kind.name, skills.map { it.key },
     )
 
     fun next(mode: PracticeMode): LessonSession =
@@ -119,14 +121,22 @@ data class LessonSession(
         fun start(id: LessonId, seed: Long, kind: SessionKind = SessionKind.LESSON) =
             LessonSession(SymbolLessons.create(id, seed, kind), seed)
 
+        fun review(skills: List<Skill>, seed: Long) =
+            LessonSession(ReviewLessons.create(skills, seed), seed, skills = skills)
+
         /** Null when the content has changed and the same questions no longer exist. */
         fun restore(saved: SavedSession): LessonSession? {
-            val id = LessonId.entries.find { it.name == saved.lessonId } ?: return null
             val kind = SessionKind.entries.find { it.name == saved.kind } ?: return null
-            val lesson = SymbolLessons.create(id, saved.seed, kind)
+            val fresh = if (kind == SessionKind.REVIEW) {
+                review(saved.skills.map { Skill.parse(it) ?: return null }, saved.seed)
+            } else {
+                val id = LessonId.entries.find { it.name == saved.lessonId } ?: return null
+                start(id, saved.seed, kind)
+            }
+            val lesson = fresh.lesson
             val same = lesson.contentVersion == saved.contentVersion &&
                 questions(lesson) == saved.questions && saved.index in lesson.activities.indices
-            return if (same) LessonSession(lesson, saved.seed, saved.index, saved.results) else null
+            return if (same) fresh.copy(index = saved.index, results = saved.results) else null
         }
 
         private fun questions(lesson: Lesson) =

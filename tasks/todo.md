@@ -288,7 +288,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
   tecles fora de registre i repàs complet A01–A10.
 - **Mida:** M.
 
-### [ ] T15 — Repassar els errors en sessions posteriors
+### [x] T15 — Repassar els errors en sessions posteriors
 
 - **Objectiu:** un repàs curt que prioritzi els conceptes encara no consolidats.
 - **Dependències:** T11, T14.

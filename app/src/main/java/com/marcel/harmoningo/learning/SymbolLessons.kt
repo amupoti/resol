@@ -35,21 +35,18 @@ object SymbolLessons {
                 known = listOf(MAJOR, MINOR, DOMINANT_SEVENTH, MAJOR_SEVENTH, MINOR_SEVENTH),
                 title = R.string.a03_intro_title, body = R.string.a03_intro_body,
                 examples = listOf(MINOR_SEVENTH, DOMINANT_SEVENTH), number = 7,
-                ear = listOf(MINOR_SEVENTH, DOMINANT_SEVENTH, MAJOR_SEVENTH),
             )
             LessonId.A04 -> focused(
                 make, Concept.DIMINISHED, listOf(DIMINISHED, DIMINISHED),
                 known = listOf(MAJOR, MINOR, MINOR_SEVENTH, DIMINISHED),
                 title = R.string.a04_intro_title, body = R.string.a04_intro_body,
                 examples = listOf(MINOR, DIMINISHED), number = 5,
-                ear = listOf(DIMINISHED, MINOR, MAJOR),
             )
             LessonId.A05 -> focused(
                 make, Concept.AUGMENTED, listOf(AUGMENTED, AUGMENTED),
                 known = listOf(MAJOR, MINOR, DIMINISHED, AUGMENTED),
                 title = R.string.a05_intro_title, body = R.string.a05_intro_body,
                 examples = listOf(MAJOR, AUGMENTED), number = 5,
-                ear = listOf(AUGMENTED, MAJOR, DIMINISHED),
             )
             LessonId.A06 -> focused(
                 make, Concept.HALF_AND_FULL_DIMINISHED,
@@ -57,7 +54,6 @@ object SymbolLessons {
                 known = listOf(MINOR_SEVENTH, DIMINISHED, HALF_DIMINISHED, DIMINISHED_SEVENTH),
                 title = R.string.a06_intro_title, body = R.string.a06_intro_body,
                 examples = listOf(HALF_DIMINISHED, DIMINISHED_SEVENTH), number = 7,
-                ear = listOf(HALF_DIMINISHED, DIMINISHED_SEVENTH),
                 examplesRoot = Letter.B,
             )
             LessonId.A07 -> focused(
@@ -65,14 +61,12 @@ object SymbolLessons {
                 known = listOf(MAJOR, MINOR, SUSPENDED_SECOND, SUSPENDED_FOURTH),
                 title = R.string.a07_intro_title, body = R.string.a07_intro_body,
                 examples = listOf(MAJOR, SUSPENDED_FOURTH, SUSPENDED_SECOND), number = 4,
-                ear = listOf(SUSPENDED_FOURTH, SUSPENDED_SECOND, MAJOR),
             )
             LessonId.A08 -> focused(
                 make, Concept.ADDED_NOTE, listOf(ADDED_NINTH, ADDED_NINTH),
                 known = listOf(MAJOR, SUSPENDED_SECOND, MAJOR_SEVENTH, ADDED_NINTH),
                 title = R.string.a08_intro_title, body = R.string.a08_intro_body,
                 examples = listOf(ADDED_NINTH, SUSPENDED_SECOND), number = 9,
-                ear = listOf(ADDED_NINTH, MAJOR, MAJOR_SEVENTH),
             )
             LessonId.A09 -> inversions(make)
             LessonId.A10 -> review(make)
@@ -85,6 +79,7 @@ object SymbolLessons {
                 SessionKind.LESSON -> activities
                 SessionKind.EAR ->
                     activities.filter { it is Exercise && it.modality == Modality.EAR }
+                SessionKind.REVIEW -> error("A review does not belong to a lesson")
             },
         )
     }
@@ -101,10 +96,10 @@ object SymbolLessons {
         @StringRes body: Int,
         examples: List<ChordQuality>,
         number: Int,
-        ear: List<ChordQuality>,
         examplesRoot: Letter = Letter.C,
     ): List<Activity> {
         val (first, second) = focus
+        val ear = EAR_CONTRAST.getValue(concept)
         return listOf(
             Explanation(
                 "intro", res(title), res(body), examples.map { Chord(NoteName(examplesRoot), it) },
@@ -170,6 +165,18 @@ object SymbolLessons {
         Concept.HALF_AND_FULL_DIMINISHED to listOf(HALF_DIMINISHED, DIMINISHED_SEVENTH),
         Concept.SUSPENDED to listOf(SUSPENDED_SECOND, SUSPENDED_FOURTH),
         Concept.ADDED_NOTE to listOf(ADDED_NINTH),
+    )
+
+    /** What each concept is told apart from by ear. */
+    val EAR_CONTRAST: Map<Concept, List<ChordQuality>> = mapOf(
+        Concept.TRIADS to TRIADS,
+        Concept.SEVENTHS to SEVENTHS,
+        Concept.MINOR_SEVENTH to listOf(MINOR_SEVENTH, DOMINANT_SEVENTH, MAJOR_SEVENTH),
+        Concept.DIMINISHED to listOf(DIMINISHED, MINOR, MAJOR),
+        Concept.AUGMENTED to listOf(AUGMENTED, MAJOR, DIMINISHED),
+        Concept.HALF_AND_FULL_DIMINISHED to listOf(HALF_DIMINISHED, DIMINISHED_SEVENTH),
+        Concept.SUSPENDED to listOf(SUSPENDED_FOURTH, SUSPENDED_SECOND, MAJOR),
+        Concept.ADDED_NOTE to listOf(ADDED_NINTH, MAJOR, MAJOR_SEVENTH),
     )
 
     private fun triads(make: ExerciseFactory): List<Activity> {

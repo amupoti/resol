@@ -27,7 +27,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -35,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.marcel.harmoningo.R
 import com.marcel.harmoningo.data.LearningProgressRepository
@@ -44,8 +47,10 @@ import com.marcel.harmoningo.learning.LessonInfo
 import com.marcel.harmoningo.learning.LessonStatus
 import com.marcel.harmoningo.learning.PracticeMode
 import com.marcel.harmoningo.learning.ProgressionPolicy
+import com.marcel.harmoningo.learning.ReviewScheduler
 import com.marcel.harmoningo.learning.Route
 import com.marcel.harmoningo.learning.SessionKind
+import java.time.LocalDate
 
 @Composable
 fun LearningHomeScreen(
@@ -53,11 +58,20 @@ fun LearningHomeScreen(
     mode: PracticeMode,
     onModeChange: (PracticeMode) -> Unit,
     onOpenLesson: (LessonId, SessionKind) -> Unit,
+    onOpenReview: () -> Unit,
     modifier: Modifier = Modifier,
+    today: () -> LocalDate = LocalDate::now,
 ) {
     val progress by repository.progress.collectAsStateWithLifecycle()
     val saveFailed by repository.saveFailed.collectAsStateWithLifecycle()
     val policy = remember { ProgressionPolicy() }
+    // Read again on every return, so that a new day shows its review.
+    var day by remember { mutableStateOf(today()) }
+    LifecycleResumeEffect(Unit) {
+        day = today()
+        onPauseOrDispose {}
+    }
+    val due = remember(progress, day, mode) { ReviewScheduler.queue(progress, day, mode).size }
     val open = { id: LessonId -> onOpenLesson(id, SessionKind.LESSON) }
     LazyColumn(
         modifier = modifier
@@ -87,8 +101,12 @@ fun LearningHomeScreen(
             }
         }
         item { PracticeModePicker(mode, onModeChange) }
+        val reviewing = progress.session?.kind == SessionKind.REVIEW.name
+        if (due > 0 || reviewing) item { ReviewCard(due, reviewing, onOpenReview) }
         policy.recommended(progress)?.let { info ->
-            item { Recommended(info, resuming = progress.session != null) { open(info.id) } }
+            val resuming = progress.session?.lessonId == info.id.name &&
+                progress.session?.kind == SessionKind.LESSON.name
+            item { Recommended(info, resuming) { open(info.id) } }
         }
         Route.entries.forEach { route ->
             item {
@@ -128,6 +146,32 @@ private fun Recommended(info: LessonInfo, resuming: Boolean, onOpen: () -> Unit)
             Spacer(Modifier.height(12.dp))
             Button(onClick = onOpen, modifier = Modifier.testTag("recommended")) {
                 Text(stringResource(if (resuming) R.string.lesson_resume else R.string.lesson_start))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReviewCard(due: Int, resuming: Boolean, onOpen: () -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        shape = MaterialTheme.shapes.large,
+    ) {
+        Column(Modifier.padding(20.dp)) {
+            Text(stringResource(R.string.review_title), style = MaterialTheme.typography.titleLarge)
+            Text(
+                if (due > 0) {
+                    stringResource(R.string.review_due, due.toString())
+                } else {
+                    stringResource(R.string.review_unfinished)
+                },
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            Spacer(Modifier.height(12.dp))
+            Button(onClick = onOpen, modifier = Modifier.testTag("review")) {
+                Text(stringResource(if (resuming) R.string.lesson_resume else R.string.review_start))
             }
         }
     }

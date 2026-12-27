@@ -16,12 +16,18 @@ data class SkillProgress(
     val lastLevelUp: Long? = null,
     val due: Long? = null,
     val lastHelped: Boolean = false,
+    /** A mistake that no later review has made up for yet. */
+    val pendingMistake: Boolean = false,
     val attempts: Int = 0,
     val correct: Int = 0,
 ) {
     val consolidated: Boolean get() = level == MAX_LEVEL
 
-    fun isDue(today: LocalDate): Boolean = due != null && today.toEpochDay() >= due
+    /** A date too far ahead can only come from a clock that was wrong: due as well. */
+    fun isDue(today: LocalDate): Boolean {
+        val wait = (due ?: return false) - today.toEpochDay()
+        return wait <= 0 || wait > DAYS.last()
+    }
 
     /** Only the first answer to each question counts; see the level table in the plan. */
     fun after(outcome: Outcome, today: LocalDate): SkillProgress {
@@ -33,14 +39,22 @@ data class SkillProgress(
             lastHelped = outcome == Outcome.HELPED,
         )
         return when (outcome) {
-            Outcome.WRONG -> base.copy(level = (level - 1).coerceAtLeast(0), due = day + 1)
+            Outcome.WRONG -> base.copy(
+                level = (level - 1).coerceAtLeast(0), due = day + 1, pendingMistake = true,
+            )
             Outcome.HELPED -> base.copy(due = day + 1)
             Outcome.CORRECT -> {
-                val dueNow = due == null || day >= due
+                if (due != null && !isDue(today)) return base
                 val newDay = lastLevelUp == null || day > lastLevelUp
-                if (!dueNow || !newDay) return base
+                // The clock went back: no level, but it must not stay due for ever either.
+                if (!newDay) return base.copy(due = day + 1)
                 val newLevel = (level + 1).coerceAtMost(MAX_LEVEL)
-                base.copy(level = newLevel, lastLevelUp = day, due = day + DAYS[newLevel])
+                base.copy(
+                    level = newLevel,
+                    lastLevelUp = day,
+                    due = day + DAYS[newLevel],
+                    pendingMistake = false,
+                )
             }
         }
     }
@@ -64,6 +78,7 @@ data class LessonProgress(
 /** Enough to rebuild the same questions, and to notice when that is impossible. */
 @Serializable
 data class SavedSession(
+    /** Empty in a review, which is rebuilt from [skills]. */
     val lessonId: String,
     val contentVersion: Int,
     val seed: Long,
@@ -71,6 +86,7 @@ data class SavedSession(
     val results: Map<String, ActivityResult>,
     val questions: List<String>,
     val kind: String = SessionKind.LESSON.name,
+    val skills: List<String> = emptyList(),
 )
 
 /** The whole stored document. New fields need a default value. */
@@ -99,7 +115,7 @@ data class LearningProgress(
     }
 
     fun recordCompletion(session: LessonSession): LearningProgress {
-        val id = session.lesson.id
+        val id = session.lesson.id ?: return this
         if (session.lesson.kind == SessionKind.EAR) {
             val before = lesson(id) ?: return this
             val after = before.copy(earPending = session.earSkipped)

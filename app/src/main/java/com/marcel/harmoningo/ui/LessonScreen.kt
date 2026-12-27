@@ -47,6 +47,7 @@ import com.marcel.harmoningo.learning.KeysExercise
 import com.marcel.harmoningo.learning.Label
 import com.marcel.harmoningo.learning.Modality
 import com.marcel.harmoningo.learning.RealPianoPractice
+import com.marcel.harmoningo.learning.SessionKind
 import com.marcel.harmoningo.learning.SoundPrompt
 import com.marcel.harmoningo.music.ChordBuilder
 import com.marcel.harmoningo.ui.components.ChordCard
@@ -272,7 +273,8 @@ private fun Panel(body: String, title: String? = null, isError: Boolean = false)
 
 @Composable
 private fun Summary(ui: LessonUiState) {
-    Heading(stringResource(R.string.lesson_finished))
+    val isReview = ui.session.lesson.kind == SessionKind.REVIEW
+    Heading(stringResource(if (isReview) R.string.review_finished else R.string.lesson_finished))
     Text(
         stringResource(
             R.string.lesson_summary,
@@ -281,7 +283,7 @@ private fun Summary(ui: LessonUiState) {
         ),
         style = MaterialTheme.typography.bodyLarge,
     )
-    if (ui.session.earSkipped) {
+    if (ui.session.earSkipped && !isReview) {
         Panel(stringResource(R.string.lesson_ear_pending))
     }
 }

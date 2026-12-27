@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T15**.
-- Tasques d'aplicació completades: **13 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T16**.
+- Tasques d'aplicació completades: **14 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -153,9 +153,17 @@
 - C/E amb E al baix és correcte; les mateixes notes amb C al baix, no, i es diu que falla
   el baix. El repàs cobreix sempre els nou conceptes de l'itinerari A.
 
+### T15 — 2026-12-27, verificada
+
+- 73 tests unitaris i 11 d'instrumentació passats; lint 0 errors.
+- Errors primer, després els encerts amb ajuda. En mode sense so els errors d'oïda queden
+  pendents. Cua buida, mesos sense obrir l'app, rellotge avançat o endarrerit i claus
+  desconegudes provats. El camp nou (`pendingMistake`) té valor per defecte: sense migració.
+- Un repàs té com a mínim 4 preguntes i com a màxim 8 conceptes.
+
 ## Següent acció exacta
 
-1. Continuar amb T15.
+1. Continuar amb T16.
 
 ## Protocol d'actualització al final d'una tasca
 

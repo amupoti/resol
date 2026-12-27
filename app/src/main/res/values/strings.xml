@@ -132,4 +132,9 @@
     <string name="explain_slash">%1$s és l\'acord %2$s amb %3$s al baix. De greu a agut: %4$s.</string>
     <string name="keys_wrong_bass">Les notes són correctes, però la més greu no és la que demana el símbol.</string>
     <string name="keys_help_bass">Aquí compta quina nota queda més a l\'esquerra. Llisca per veure més tecles.</string>
+    <string name="review_title">Repàs d\'avui</string>
+    <string name="review_due">Conceptes que toca repassar: %1$s</string>
+    <string name="review_unfinished">Tens un repàs a mitges.</string>
+    <string name="review_start">Repassa</string>
+    <string name="review_finished">Repàs completat</string>
 </resources>

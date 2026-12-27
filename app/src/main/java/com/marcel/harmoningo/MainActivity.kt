@@ -271,6 +271,7 @@ private fun HarmoningoApp(
                     mode = state.practiceMode,
                     onModeChange = onPracticeModeChange,
                     onOpenLesson = { id, kind -> lessonViewModel.open(id, state.practiceMode, kind) },
+                    onOpenReview = { lessonViewModel.openReview(state.practiceMode) },
                 )
                 Tab.SETTINGS -> SettingsScreen(
                     settings = state.reminderSettings,

@@ -11,6 +11,7 @@ import com.marcel.harmoningo.learning.KeysExercise
 import com.marcel.harmoningo.learning.LessonId
 import com.marcel.harmoningo.learning.LessonSession
 import com.marcel.harmoningo.learning.PracticeMode
+import com.marcel.harmoningo.learning.ReviewScheduler
 import com.marcel.harmoningo.learning.SessionKind
 import java.time.LocalDate
 import kotlin.random.Random
@@ -53,6 +54,20 @@ class LessonViewModel(
             ?.takeIf { it.lessonId == id.name && it.kind == kind.name }
             ?.let(LessonSession::restore)
             ?: LessonSession.start(id, seed, kind)
+        this.mode = mode
+        moveTo(session.adapt(mode))
+    }
+
+    /** What is due, or the review that was interrupted. Does nothing if both are empty. */
+    fun openReview(mode: PracticeMode, seed: Long = Random.nextLong()) {
+        val progress = repository.progress.value
+        val session = progress.session
+            ?.takeIf { it.kind == SessionKind.REVIEW.name }
+            ?.let(LessonSession::restore)
+            ?: ReviewScheduler.queue(progress, today(), mode)
+                .takeIf { it.isNotEmpty() }
+                ?.let { LessonSession.review(it, seed) }
+            ?: return
         this.mode = mode
         moveTo(session.adapt(mode))
     }
