@@ -166,4 +166,16 @@
     <string name="hint_italian_sixth">It is the simplest augmented sixth: root, third and augmented sixth, with no fifth.</string>
     <string name="hint_french_sixth">Instead of the fifth there is an augmented fourth, which is degree 2 of the key.</string>
     <string name="hint_altered_dominant">The usual third and seventh, and every other note altered. There is no natural fifth or ninth.</string>
+    <string name="cancel">Cancel</string>
+    <string name="progress_transfer">Your progress</string>
+    <string name="progress_transfer_body">Save it to a file to move it to another device or to keep a copy.</string>
+    <string name="progress_export">Export</string>
+    <string name="progress_import">Import</string>
+    <string name="progress_exported">Progress saved to the file.</string>
+    <string name="progress_export_failed">It could not be saved. Try another place.</string>
+    <string name="progress_import_failed">This file is not a ReSol progress file that can be read. Nothing has changed.</string>
+    <string name="progress_imported">Progress imported.</string>
+    <string name="progress_replace_title">Replace your progress?</string>
+    <string name="progress_replace_body">The file has %1$s lessons done and here there are %2$s. What is here will be lost unless you exported it first.</string>
+    <string name="progress_replace">Replace</string>
 </resources>

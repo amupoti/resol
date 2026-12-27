@@ -121,7 +121,7 @@ class AccessibilityTest {
                                 LearningHomeScreen(home, PracticeMode.SOUND, {}, { _, _ -> }, {})
                             } else if (scene > lessons.size) {
                                 SettingsScreen(
-                                    ThemePreference.SYSTEM, {}, AppLanguage.CATALAN, {}, naming, {}, {},
+                                    ThemePreference.SYSTEM, {}, AppLanguage.CATALAN, {}, naming, {}, home, {},
                                 )
                             } else {
                                 val viewModel = lessons[scene - 1]

@@ -79,6 +79,25 @@ class LearningProgressRepositoryTest {
     }
 
     @Test
+    fun anExportIsReadBackEqual() {
+        val repository = repository()
+        repository.update {
+            it.recordAnswer(Concept.BLUES, Modality.EAR, Outcome.CORRECT, LocalDate.of(2026, 1, 2)).copy(session = session)
+        }
+        assertEquals(repository.progress.value, repository.read(repository.export()))
+    }
+
+    @Test
+    fun otherFilesAreNotTakenForAnExport() {
+        val broken = listOf(
+            "", "hello", "[]", "{}", "{\"name\":1}", repository().export().dropLast(3),
+            repository().export().replace("\"format\":1", "\"format\":99"),
+            """{"format":1,"skills":{"BLUES:EAR":{"level":-4}}}""",
+        )
+        broken.forEach { assertEquals(it, null, repository().read(it)) }
+    }
+
+    @Test
     fun aFailedSaveIsReportedAndKeepsTheStateInMemory() {
         val missing = File(folder.root, "missing/progress.json")
         val repository = LearningProgressRepository(LearningProgressStore(missing)) { it.run() }

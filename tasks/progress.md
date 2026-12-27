@@ -284,6 +284,14 @@
 - Una prova compara totes les combinacions possibles amb les solucions calculades.
 - 124 proves unitàries passen; lint sense errors. Les instrumentades, al final de la tanda.
 
+### Exportar i importar el progrés — 2026-12-27, verificada
+
+- A Ajustos. L'exportació és el mateix JSON que desa l'app. Importar demana confirmació,
+  diu quantes lliçons hi ha a cada banda i rebutja qualsevol altre fitxer sense tocar res.
+- La correcció de K07 mostra com a molt dos problemes a la vegada.
+- 126 proves unitàries i 34 instrumentades passen (inclouen les dues tasques anteriors);
+  lint sense errors.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.

@@ -166,4 +166,16 @@
     <string name="hint_italian_sixth">Es la sexta aumentada más simple: fundamental, tercera y sexta aumentada, sin quinta.</string>
     <string name="hint_french_sixth">En lugar de la quinta hay una cuarta aumentada, que es el grado 2 de la tonalidad.</string>
     <string name="hint_altered_dominant">Tercera y séptima de siempre, y todas las demás notas alteradas. No hay ni quinta ni novena naturales.</string>
+    <string name="cancel">Cancelar</string>
+    <string name="progress_transfer">Tu progreso</string>
+    <string name="progress_transfer_body">Guárdalo en un archivo para pasarlo a otro dispositivo o para tener una copia.</string>
+    <string name="progress_export">Exportar</string>
+    <string name="progress_import">Importar</string>
+    <string name="progress_exported">Progreso guardado en el archivo.</string>
+    <string name="progress_export_failed">No se ha podido guardar. Prueba otro sitio.</string>
+    <string name="progress_import_failed">Este archivo no es un progreso de ReSol que se pueda leer. No ha cambiado nada.</string>
+    <string name="progress_imported">Progreso importado.</string>
+    <string name="progress_replace_title">¿Sustituir el progreso?</string>
+    <string name="progress_replace_body">El archivo tiene %1$s lecciones hechas y aquí hay %2$s. Lo que hay aquí se perderá si no lo has exportado antes.</string>
+    <string name="progress_replace">Sustituir</string>
 </resources>

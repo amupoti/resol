@@ -51,9 +51,11 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.amupoti.resol.data.LearningProgressRepository
 import com.amupoti.resol.model.AppLanguage
 import com.amupoti.resol.model.NoteNaming
 import com.amupoti.resol.model.ThemePreference
+import com.amupoti.resol.ui.ProgressTransfer
 import kotlinx.coroutines.launch
 
 @Composable
@@ -64,6 +66,7 @@ fun SettingsScreen(
     onLanguageChange: (AppLanguage) -> Unit,
     noteNaming: NoteNaming,
     onNoteNamingChange: (NoteNaming) -> Unit,
+    progress: LearningProgressRepository,
     onBack: () -> Unit,
 ) {
     var showingChangelog by remember { mutableStateOf(false) }
@@ -117,6 +120,7 @@ fun SettingsScreen(
                 )
             }
         }
+        Section(stringResource(R.string.progress_transfer)) { ProgressTransfer(progress) }
         if (AppUpdateChecker.isConfigured) {
             Section(stringResource(R.string.app_updates)) { AppUpdate() }
         }

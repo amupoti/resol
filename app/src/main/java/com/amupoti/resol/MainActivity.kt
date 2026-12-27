@@ -112,6 +112,7 @@ private fun ReSolApp(
                     onLanguageChange = onLanguageChange,
                     noteNaming = state.noteNaming,
                     onNoteNamingChange = onNoteNamingChange,
+                    progress = progress,
                     onBack = { inSettings = false },
                 )
             }

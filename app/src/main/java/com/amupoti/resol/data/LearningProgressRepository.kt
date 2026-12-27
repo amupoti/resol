@@ -1,6 +1,7 @@
 package com.amupoti.resol.data
 
 import com.amupoti.resol.learning.LearningProgress
+import com.amupoti.resol.learning.SkillProgress
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -24,25 +25,27 @@ class LearningProgressStore(private val file: File) {
     /** A file that cannot be understood is set aside, never overwritten. */
     fun load(): Loaded {
         if (!file.exists()) return Loaded(LearningProgress(), null)
-        val progress = try {
-            json.decodeFromString<LearningProgress>(file.readText())
-        } catch (_: SerializationException) {
-            null
-        } catch (_: IllegalArgumentException) {
-            null
-        }
-        if (progress != null && progress.format <= LearningProgress.FORMAT) {
-            return Loaded(progress, null)
-        }
+        decode(file.readText())?.let { return Loaded(it, null) }
         val copy = freeName()
         Files.move(file.toPath(), copy.toPath())
         return Loaded(LearningProgress(), copy)
     }
 
+    fun encode(progress: LearningProgress): String = json.encodeToString(progress)
+
+    /** Null when it is damaged or comes from a newer version. */
+    fun decode(text: String): LearningProgress? = try {
+        json.decodeFromString<LearningProgress>(text).takeIf { it.format <= LearningProgress.FORMAT }
+    } catch (_: SerializationException) {
+        null
+    } catch (_: IllegalArgumentException) {
+        null
+    }
+
     fun save(progress: LearningProgress) {
         val temporary = File(file.parentFile, file.name + ".tmp")
         FileOutputStream(temporary).use {
-            it.write(json.encodeToString(progress).toByteArray())
+            it.write(encode(progress).toByteArray())
             it.fd.sync()
         }
         Files.move(
@@ -75,6 +78,17 @@ class LearningProgressRepository(
 
     private val _saveFailed = MutableStateFlow(false)
     val saveFailed: StateFlow<Boolean> = _saveFailed
+
+    fun export(): String = store.encode(_progress.value)
+
+    /**
+     * Reads an exported file without using it yet. Any JSON object would pass for an empty
+     * progress, so it must look like one of ours. Null when it does not.
+     */
+    fun read(exported: String): LearningProgress? = store.decode(exported)?.takeIf { progress ->
+        exported.contains("\"format\"") && exported.contains("\"skills\"") &&
+            progress.skills.values.all { it.level in 0..SkillProgress.MAX_LEVEL }
+    }
 
     @Synchronized
     fun update(change: (LearningProgress) -> LearningProgress) {

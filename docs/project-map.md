@@ -37,12 +37,13 @@ Paths under `app/src/main/java/com/amupoti/resol/`.
     `HarmonyExercises`: route B. The same seed always gives the same questions.
   - `AdvancedLessons`: the script of every lesson of routes C to K, written with the question
     types of `LessonMaker` and `Circle-`, `Scale-`, `Voice-` and `ChromaticQuestions`.
+  - `Harmonization`: rules and solutions of the exercise with many right answers (K07).
   - `LessonSession`: one run, with save and restore. `AnswerEvaluator`: corrections.
   - `LearningProgress`: mastery by concept and modality (theory or ear).
     `ReviewScheduler`: what is due, and the review lesson.
   - `PracticeMode`: silent, with sound, at the piano.
 - `data/`: `LearningProgressRepository` (one JSON file, atomic writes, unreadable files
-  set aside) and `SettingsRepository` (preferences).
+  set aside) and `SettingsRepository` (preferences). Export and import are in `ui/ProgressTransfer`.
 - `audio/`: `NoteSynthesizer`, `ProgressionTimeline` and `ChordPlayer` (focus, headphones).
 - `ui/`: `Theme` (colours and what each one means), home, `LessonScreen` (the activity) and
   `LessonDock` (hint, correction and main button), view models, language. `ui/components/`

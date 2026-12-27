@@ -15,6 +15,9 @@ object Harmonization {
     private val BORROWED = listOf("iv", "bVI", "bVII")
     private val BEFORE_LAST = setOf("V", "IV", "iv")
 
+    /** The rest can wait for the next try; the notes to change are all marked anyway. */
+    private const val MAX_DETAILS = 2
+
     fun offers(borrowed: Boolean): List<String> = if (borrowed) DIATONIC + BORROWED else DIATONIC
 
     private fun fits(key: TonalContext, note: Note, numeral: String): Boolean =
@@ -57,7 +60,7 @@ object Harmonization {
         }
         Feedback(
             correct = details.isEmpty(),
-            detail = Label.Joined(details, "\n").takeIf { details.isNotEmpty() },
+            detail = Label.Joined(details.take(MAX_DETAILS), "\n").takeIf { details.isNotEmpty() },
             wrongSlots = wrong,
         )
     }

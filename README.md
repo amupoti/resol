@@ -15,7 +15,8 @@ intercanvi modal, modulació, jazz i harmonia cromàtica. És per a ús personal
 - **Català, castellà i anglès**, amb selector a Ajustos.
 - **Notes en lletres o en síl·labes**: C, D, E o Do, Re, Mi, també a Ajustos.
 
-Tot el progrés es desa al dispositiu. No hi ha comptes ni servidor.
+Tot el progrés es desa al dispositiu. No hi ha comptes ni servidor. A Ajustos es pot
+exportar a un fitxer i importar-lo en un altre dispositiu.
 
 ## Compilar
 
@@ -60,7 +61,6 @@ només amb un emulador, mai amb el mòbil on practiques.
 - L'app no escolta el piano real: la pràctica al piano la valores tu.
 - A K07 pots harmonitzar una melodia com vulguis i totes les respostes bones compten.
   Compondre i improvisar lliurement no es corregeix.
-- El progrés no es passa d'un dispositiu a un altre.
 - Les actualitzacions des de l'app estan desactivades fins que hi hagi un repositori
   publicat (`appGithubRepository` a `gradle.properties`).
 

@@ -173,4 +173,16 @@
     <string name="hint_italian_sixth">És la sexta augmentada més simple: fonamental, tercera i sexta augmentada, sense quinta.</string>
     <string name="hint_french_sixth">En lloc de la quinta hi ha una quarta augmentada, que és el grau 2 de la tonalitat.</string>
     <string name="hint_altered_dominant">Tercera i setena de sempre, i totes les altres notes alterades. No hi ha ni quinta ni novena naturals.</string>
+    <string name="cancel">Cancel·la</string>
+    <string name="progress_transfer">El teu progrés</string>
+    <string name="progress_transfer_body">Desa\'l en un fitxer per passar-lo a un altre dispositiu o per tenir-ne una còpia.</string>
+    <string name="progress_export">Exporta</string>
+    <string name="progress_import">Importa</string>
+    <string name="progress_exported">Progrés desat al fitxer.</string>
+    <string name="progress_export_failed">No s\'ha pogut desar. Prova un altre lloc.</string>
+    <string name="progress_import_failed">Aquest fitxer no és un progrés de ReSol que es pugui llegir. No ha canviat res.</string>
+    <string name="progress_imported">Progrés importat.</string>
+    <string name="progress_replace_title">Vols substituir el progrés?</string>
+    <string name="progress_replace_body">El fitxer té %1$s lliçons fetes i aquí n\'hi ha %2$s. El que hi ha aquí es perdrà si no l\'has exportat abans.</string>
+    <string name="progress_replace">Substitueix</string>
 </resources>
