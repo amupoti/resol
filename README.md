@@ -1,82 +1,86 @@
 # ReSol - Aprèn harmonia
 
-App Android per aprendre a llegir i entendre acords: què vol dir cada símbol
-(maj7, m7b5, sus4, C/E…) i què fa cada acord dins d'una tonalitat, fins a la dominant
-de la dominant (V/V), i més enllà: cercle de quintes, mode menor, dominants secundàries,
-intercanvi modal, modulació, jazz i harmonia cromàtica. És per a ús personal i funciona sense connexió.
+An Android app to learn to read and understand chords: what each symbol means
+(maj7, m7b5, sus4, C/E…) and what each chord does inside a key, up to the dominant of the
+dominant (V/V) and beyond: circle of fifths, minor mode, secondary dominants, modal
+interchange, modulation, jazz and chromatic harmony. It is made for personal use and works
+offline.
 
-- **Llegir i construir acords** (A01–A10): de major i menor a inversions.
-- **Entendre progressions** (B01–B06): graus, funcions, cadències i V/V.
-- **Harmonia avançada** (C01–K07): 51 lliçons en nou itineraris, ordenades de menys a
-  més difícil. Cap lliçó es bloqueja.
-- **Tres modes**: sense so (pel carrer), amb so (inclou l'oïda) i al piano (afegeix
-  pràctica que valores tu mateix).
-- **Repàs**: els conceptes tornen cada vegada més tard, d'un dia a dos mesos; els errors, l'endemà.
-- **Català, castellà i anglès**, amb selector a Ajustos.
-- **Notes en lletres o en síl·labes**: C, D, E o Do, Re, Mi, també a Ajustos.
+- **Reading and building chords** (A01–A10): from major and minor to inversions.
+- **Understanding progressions** (B01–B06): degrees, functions, cadences and V/V.
+- **Advanced harmony** (C01–K07): 51 lessons in nine routes, from easier to harder.
+  No lesson is ever locked.
+- **Well-known songs** (L01–L04): find the key and the degrees of a few chords from
+  19 songs, each with a YouTube link.
+- **Three modes**: silent (on the go), with sound (includes ear training) and at the piano
+  (adds practice that you assess yourself).
+- **Review**: concepts come back at growing intervals, from one day to two months; mistakes
+  come back the next day.
+- **Catalan, Spanish and English**, chosen in Settings. Catalan is the default.
+- **Notes as letters or syllables**: C, D, E or Do, Re, Mi, also in Settings.
 
-Tot el progrés es desa al dispositiu. No hi ha comptes ni servidor. A Ajustos es pot
-exportar a un fitxer i importar-lo en un altre dispositiu.
+All progress is stored on the device. There are no accounts and no server. In Settings you can
+export it to a file and import it on another device.
 
-## Baixar-la
+## Download
 
-L'APK de l'última versió és a [Releases](https://github.com/amupoti/resol/releases/latest).
-Obre'l al mòbil i permet instal·lar apps d'aquesta font. Cal Android 8 o posterior.
+The APK of the latest version is in [Releases](https://github.com/amupoti/resol/releases/latest).
+Open it on your phone and allow installing apps from that source. Requires Android 8 or later.
 
-## Compilar
+## Build
 
-Cal l'SDK d'Android 36 i el JDK 17, que `build-apk.sh` busca tot sol.
+You need Android SDK 36 and JDK 17, which `build-apk.sh` finds by itself.
 
 ```shell
 ./build-apk.sh
 ```
 
-L'APK de prova queda a `app/build/outputs/apk/debug/app-debug.apk`.
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Instal·lar al mòbil
+## Install on a phone
 
-Amb la depuració USB activada:
+With USB debugging enabled:
 
 ```shell
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-L'opció `-r` conserva el progrés. Va signat amb la clau debug d'aquest Mac
-(`~/.android/debug.keystore`). Un APK compilat en un altre ordinador, o amb una altra
-clau, obliga a desinstal·lar l'app, i això n'esborra el progrés.
+The `-r` option keeps your progress. The APK is signed with the debug key of the computer that
+builds it (`~/.android/debug.keystore`). An APK built on another computer, or signed with another
+key, requires uninstalling the app first, which deletes its progress.
 
-## Publicar una versió
+## Publish a version
 
-En pujar una etiqueta `vX.Y.Z`, `.github/workflows/release-apk.yml` passa les proves,
-compila l'APK signat i el publica a GitHub Releases. Llegeix la clau i les contrasenyes
-dels secrets `RELEASE_*` del repositori; no són mai al codi.
+When a `vX.Y.Z` tag is pushed, `.github/workflows/release-apk.yml` runs the tests, builds the
+signed APK and publishes it in GitHub Releases. It reads the key and the passwords from the
+`RELEASE_*` secrets of the repository; they are never in the code.
 
-Totes les versions han d'anar signades amb la mateixa clau. L'APK publicat no es pot
-instal·lar sobre un de prova: exporta el progrés, desinstal·la l'app i torna'l a importar.
+Every version must be signed with the same key. The published APK cannot be installed over a
+debug one: export your progress, uninstall the app and import it again.
 
-## Proves
+## Tests
 
-Per cridar `gradlew` directament, `JAVA_HOME` ha d'apuntar a un JDK 17 o 21.
+To call `gradlew` directly, `JAVA_HOME` must point to JDK 17 or 21.
 
 ```shell
 ./gradlew test lint assembleDebug
 ```
 
 ```shell
-ANDROID_SERIAL=<emulador> ./gradlew connectedDebugAndroidTest
+ANDROID_SERIAL=<emulator> ./gradlew connectedDebugAndroidTest
 ```
 
-La segona ordre **desinstal·la l'app en acabar** i n'esborra el progrés: fes-la servir
-només amb un emulador, mai amb el mòbil on practiques.
+The second command **uninstalls the app when it finishes** and deletes its progress: use it only
+with an emulator, never with the phone you practise on.
 
-## Limitacions
+## Limitations
 
-- El so és sintètic, no és un piano gravat.
-- L'app no escolta el piano real: la pràctica al piano la valores tu.
-- A K07 pots harmonitzar una melodia com vulguis i totes les respostes bones compten.
-  Compondre i improvisar lliurement no es corregeix.
-- Buscar actualitzacions des de l'app només funciona amb l'APK publicat, no amb els que
-  es compilen en local.
+- The sound is synthetic, not a recorded piano.
+- The app does not listen to a real piano: you assess that practice yourself.
+- The chords of the songs are simplified, and the links need a connection.
+- In K07 you can harmonize a melody as you like and every good answer counts. Free composition
+  and improvisation are not corrected.
+- Checking for updates inside the app only works with the published APK, not with local builds.
 
-Més detall: [mapa del projecte](docs/project-map.md),
-[verificació](docs/verification.md) i [pla](tasks/plan.md).
+More detail: [project map](docs/project-map.md), [verification](docs/verification.md) and
+[plan](tasks/plan.md) (in Catalan).
