@@ -19,6 +19,7 @@ import androidx.work.WorkerParameters
 import com.marcel.harmoningo.data.SettingsRepository
 import com.marcel.harmoningo.model.ReminderSettings
 import com.marcel.harmoningo.model.delayUntilReminder
+import com.marcel.harmoningo.ui.AppLanguageController
 import java.time.LocalTime
 import java.util.concurrent.TimeUnit
 
@@ -27,7 +28,7 @@ class ReminderScheduler(context: Context) {
     private val workManager = WorkManager.getInstance(this.context)
 
     fun sync(settings: ReminderSettings) {
-        createNotificationChannel(context)
+        createNotificationChannel(AppLanguageController.wrap(context))
         if (!settings.enabled) {
             WORK_NAMES.forEach(workManager::cancelUniqueWork)
             return
@@ -64,7 +65,7 @@ class ReminderWorker(
         if (!repository.reminderSettings().enabled) {
             return Result.success()
         }
-        showReminderNotification(applicationContext)
+        showReminderNotification(AppLanguageController.wrap(applicationContext))
         return Result.success()
     }
 }

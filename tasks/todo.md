@@ -52,7 +52,7 @@ Una casella només es marca quan hi ha evidència de verificació.
   comprovar que no es fa cap petició a `OWNER/REPOSITORY`.
 - **Mida:** importació inicial excepcional; T01b és petita i separada.
 
-### [ ] T02 — Preparar navegació, identitat i idiomes d'Harmoningo
+### [x] T02 — Preparar navegació, identitat i idiomes d'Harmoningo
 
 - **Objectiu:** disposar d'una entrada «Aprendre» i conservar els ajustos existents.
 - **Dependències:** T01.
@@ -74,12 +74,12 @@ Una casella només es marca quan hi ha evidència de verificació.
 
 Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
 
-- [ ] **T02a — Catàlegs ca/es/en.** Depèn de la navegació inicial de T02;
+- [x] **T02a — Catàlegs ca/es/en.** Depèn de la navegació inicial de T02;
   preparar `R/values/strings.xml` en català com a reserva, `R/values-es/strings.xml`
   i `R/values-en/strings.xml`; comprovar claus, paràmetres i plurals equivalents
   amb `U/LocalizationResourcesTest.kt`; executar V i revisar les pantalles existents
   en tots tres idiomes, amb els símbols musicals intactes.
-- [ ] **T02b — Selecció persistent.** Depèn de T02a; fitxers previstos:
+- [x] **T02b — Selecció persistent.** Depèn de T02a; fitxers previstos:
   `M/ui/AppLanguageController.kt`, `M/MainActivity.kt`, `M/SettingsScreen.kt`,
   `M/data/SettingsRepository.kt` i `U/ui/AppLanguageControllerTest.kt`;
   primera instal·lació en català amb qualsevol idioma del dispositiu, selector

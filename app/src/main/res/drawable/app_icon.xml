@@ -3,39 +3,17 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-
-    <!-- Placeholder icon: replace it for each new app. -->
-
-    <!-- Teal rounded background (theme primary) -->
     <path
         android:fillColor="#006B5F"
-        android:pathData="
-            M24,4
-            L84,4
-            Q104,4 104,24
-            L104,84
-            Q104,104 84,104
-            L24,104
-            Q4,104 4,84
-            L4,24
-            Q4,4 24,4
-            Z" />
-
-    <!-- Four white tiles -->
+        android:pathData="M24,4 L84,4 Q104,4 104,24 L104,84 Q104,104 84,104 L24,104 Q4,104 4,84 L4,24 Q4,4 24,4 Z" />
+    <!-- Three white keys; the lit one is the chord tone. -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="
-            M30,26 L44,26 Q50,26 50,32 L50,44 Q50,50 44,50 L32,50 Q26,50 26,44 L26,30 Q26,26 30,26 Z
-            M64,26 L76,26 Q82,26 82,32 L82,44 Q82,50 76,50 L64,50 Q58,50 58,44 L58,32 Q58,26 64,26 Z
-            M32,58 L44,58 Q50,58 50,64 L50,76 Q50,82 44,82 L32,82 Q26,82 26,76 L26,64 Q26,58 32,58 Z" />
-
-    <!-- Fourth tile as a circle -->
+        android:pathData="M24,28 L42,28 L42,80 Q42,84 38,84 L28,84 Q24,84 24,80 Z M66,28 L84,28 L84,80 Q84,84 80,84 L70,84 Q66,84 66,80 Z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="
-            M70,58
-            A12,12 0 1,1 70,82
-            A12,12 0 1,1 70,58
-            Z" />
-
+        android:fillColor="#FFC857"
+        android:pathData="M45,28 L63,28 L63,80 Q63,84 59,84 L49,84 Q45,84 45,80 Z" />
+    <path
+        android:fillColor="#00201C"
+        android:pathData="M37,28 L50,28 L50,58 L37,58 Z M58,28 L71,28 L71,58 L58,58 Z" />
 </vector>

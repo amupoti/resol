@@ -38,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.marcel.harmoningo.model.AppLanguage
 import com.marcel.harmoningo.model.ReminderSettings
 import com.marcel.harmoningo.model.ThemePreference
 import java.time.LocalTime
@@ -48,6 +49,8 @@ import kotlinx.coroutines.launch
 fun SettingsScreen(
     settings: ReminderSettings,
     themePreference: ThemePreference,
+    language: AppLanguage,
+    onLanguageChange: (AppLanguage) -> Unit,
     onEnabledChange: (Boolean) -> Unit,
     onTimeChange: (Int, LocalTime) -> Unit,
     onThemePreferenceChange: (ThemePreference) -> Unit,
@@ -74,13 +77,62 @@ fun SettingsScreen(
             .fillMaxSize()
             .padding(horizontal = 20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
-        contentPadding = PaddingValues(bottom = 20.dp),
+        contentPadding = PaddingValues(vertical = 20.dp),
     ) {
         item {
             Text(
                 text = stringResource(R.string.navigation_settings),
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.headlineLarge,
             )
+        }
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.medium,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                ),
+                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+            ) {
+                Column(modifier = Modifier.padding(18.dp)) {
+                    Text(
+                        text = stringResource(R.string.language),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.language_description),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.secondary,
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                        AppLanguage.entries.forEachIndexed { index, option ->
+                            SegmentedButton(
+                                selected = language == option,
+                                onClick = { onLanguageChange(option) },
+                                shape = SegmentedButtonDefaults.itemShape(
+                                    index = index,
+                                    count = AppLanguage.entries.size,
+                                ),
+                                label = {
+                                    Text(
+                                        stringResource(
+                                            when (option) {
+                                                AppLanguage.CATALAN -> R.string.language_ca
+                                                AppLanguage.SPANISH -> R.string.language_es
+                                                AppLanguage.ENGLISH -> R.string.language_en
+                                            },
+                                        ),
+                                        maxLines = 1,
+                                    )
+                                },
+                                icon = {},
+                            )
+                        }
+                    }
+                }
+            }
         }
         item {
             Card(

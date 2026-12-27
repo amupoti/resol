@@ -1,10 +1,12 @@
 package com.marcel.harmoningo
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -12,28 +14,19 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Shapes
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -41,7 +34,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -49,16 +42,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.marcel.harmoningo.data.SettingsRepository
+import com.marcel.harmoningo.model.AppLanguage
 import com.marcel.harmoningo.model.ThemePreference
+import com.marcel.harmoningo.ui.AppLanguageController
 import com.marcel.harmoningo.ui.AppUiState
 import com.marcel.harmoningo.ui.AppViewModel
 import com.marcel.harmoningo.ui.AppViewModelFactory
+import com.marcel.harmoningo.ui.LearningHomeScreen
 import java.time.LocalTime
 
 class MainActivity : ComponentActivity() {
@@ -67,6 +62,10 @@ class MainActivity : ComponentActivity() {
             repository = SettingsRepository(applicationContext),
             reminderScheduler = ReminderScheduler(applicationContext),
         )
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguageController.wrap(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -82,8 +81,14 @@ class MainActivity : ComponentActivity() {
                         viewModel.setRemindersEnabled(true)
                     }
                 }
-                ReusableApp(
+                HarmoningoApp(
                     state = state,
+                    onLanguageChange = { language ->
+                        if (language != state.language) {
+                            viewModel.setLanguage(language)
+                            recreate()
+                        }
+                    },
                     onRemindersEnabledChange = { enabled ->
                         if (
                             !enabled ||
@@ -188,18 +193,18 @@ private fun AppTheme(
     )
 }
 
+private enum class Tab { LEARN, SETTINGS }
+
 @Composable
-private fun ReusableApp(
+private fun HarmoningoApp(
     state: AppUiState,
+    onLanguageChange: (AppLanguage) -> Unit,
     onRemindersEnabledChange: (Boolean) -> Unit,
     onReminderTimeChange: (Int, LocalTime) -> Unit,
     onThemePreferenceChange: (ThemePreference) -> Unit,
 ) {
-    var selectedView by rememberSaveable { mutableIntStateOf(0) }
-    val destinations = listOf(
-        Pair(stringResource(R.string.navigation_home), Icons.Rounded.Home),
-        Pair(stringResource(R.string.navigation_settings), Icons.Rounded.Settings),
-    )
+    var tab by rememberSaveable { mutableStateOf(Tab.LEARN) }
+    BackHandler(enabled = tab != Tab.LEARN) { tab = Tab.LEARN }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
@@ -207,111 +212,34 @@ private fun ReusableApp(
                 containerColor = MaterialTheme.colorScheme.surface,
                 tonalElevation = 2.dp,
             ) {
-                destinations.forEachIndexed { index, destination ->
-                    NavigationBarItem(
-                        selected = selectedView == index,
-                        onClick = { selectedView = index },
-                        icon = {
-                            Icon(
-                                imageVector = destination.second,
-                                contentDescription = destination.first,
-                            )
-                        },
-                        label = { Text(destination.first) },
-                    )
-                }
+                NavigationBarItem(
+                    selected = tab == Tab.LEARN,
+                    onClick = { tab = Tab.LEARN },
+                    icon = { Icon(Icons.Rounded.Home, contentDescription = null) },
+                    label = { Text(stringResource(R.string.navigation_learn)) },
+                )
+                NavigationBarItem(
+                    selected = tab == Tab.SETTINGS,
+                    onClick = { tab = Tab.SETTINGS },
+                    icon = { Icon(Icons.Rounded.Settings, contentDescription = null) },
+                    label = { Text(stringResource(R.string.navigation_settings)) },
+                )
             }
         },
     ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
-        ) {
-            Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.headlineLarge,
-                )
-                Text(
-                    text = stringResource(R.string.app_subtitle),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.secondary,
-                )
-            }
-            if (selectedView == 0) {
-                HomeScreen()
-            } else {
-                SettingsScreen(
+        Box(modifier = Modifier.fillMaxSize().padding(padding)) {
+            when (tab) {
+                Tab.LEARN -> LearningHomeScreen()
+                Tab.SETTINGS -> SettingsScreen(
                     settings = state.reminderSettings,
                     themePreference = state.themePreference,
+                    language = state.language,
+                    onLanguageChange = onLanguageChange,
                     onEnabledChange = onRemindersEnabledChange,
                     onTimeChange = onReminderTimeChange,
                     onThemePreferenceChange = onThemePreferenceChange,
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun HomeScreen() {
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-        contentPadding = PaddingValues(bottom = 20.dp),
-    ) {
-        item {
-            Surface(
-                color = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                shape = MaterialTheme.shapes.large,
-            ) {
-                Column(modifier = Modifier.padding(20.dp)) {
-                    Text(
-                        text = stringResource(R.string.home_title),
-                        style = MaterialTheme.typography.headlineMedium,
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(R.string.home_description),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                }
-            }
-        }
-        item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium,
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                ),
-                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-            ) {
-                Column(modifier = Modifier.padding(18.dp)) {
-                    Text(
-                        text = stringResource(R.string.home_empty_title),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.home_empty_description),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.secondary,
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun HomeScreenPreview() {
-    AppTheme(themePreference = ThemePreference.LIGHT) {
-        HomeScreen()
     }
 }

@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T02**.
-- Tasques d'aplicació completades: **1 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T03**.
+- Tasques d'aplicació completades: **2 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -67,9 +67,16 @@
   0 errors i 18 avisos; build correcte. Instal·lada i oberta a l'emulador API 37.
 - Actualitzador buit i desactivat, amb test.
 
+### T02 — 2026-12-27, verificada
+
+- `test lint assembleDebug`: 10 tests passats; lint 0 errors, 16 avisos.
+- Emulador API 37 en anglès: primera obertura en català, canvi a castellà i tornada,
+  elecció conservada després de matar el procés, enrere des d'Ajustos i des d'Aprendre.
+- No provat a API 26 ni 36: no hi ha imatges instal·lades.
+
 ## Següent acció exacta
 
-1. T02, T02a i T02b: navegació, identitat i idiomes.
+1. Continuar amb T03.
 
 ## Protocol d'actualització al final d'una tasca
 
