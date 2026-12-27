@@ -31,14 +31,14 @@ fun ChordCard(
     val tones = ChordBuilder.build(chord)
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(musicText(chord.symbol), style = MaterialTheme.typography.headlineMedium)
+            Text(musicText(chord.symbol), style = MaterialTheme.typography.displayMedium)
             PianoKeyboard(PianoLayout.rangeFor(tones.map { it.note.midi }), toneMarks(tones))
             ToneRow(tones)
             actions()

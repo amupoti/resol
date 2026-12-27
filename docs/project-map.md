@@ -40,12 +40,13 @@ Paths under `app/src/main/java/com/marcel/harmoningo/`.
 - `data/`: `LearningProgressRepository` (one JSON file, atomic writes, unreadable files
   set aside) and `SettingsRepository` (preferences).
 - `audio/`: `NoteSynthesizer`, `ProgressionTimeline` and `ChordPlayer` (focus, headphones).
-- `ui/`: home, lesson screen, view models, language; `ui/components/` has the piano, the
-  note buttons and the progression view.
-- `MainActivity.kt`: theme and navigation. `HarmoningoApplication.kt`: the single player
+- `ui/`: `Theme` (colours and what each one means), home, `LessonScreen` (the activity) and
+  `LessonDock` (hint, correction and main button), view models, language. `ui/components/`
+  has the piano, `LessonKey` (a lesson as a key of the path), note buttons and progressions.
+- `MainActivity.kt`: navigation between home, settings and lesson. `HarmoningoApplication.kt`: the single player
   and the single progress repository.
 - `SettingsScreen.kt`, `AppUpdateChecker.kt`,
-  `ApkUpdateInstaller.kt`: from the template. The updater is off while
+  `ApkUpdateInstaller.kt`: from the template. The updater is hidden while
   `appGithubRepository` is empty.
 
 Texts: `res/values` is Catalan (the default), plus `values-es` and `values-en`.
@@ -56,6 +57,7 @@ route B questions. A test checks that the three languages have the same keys.
 
 - Code and stored data always use note letters. `NoteNaming` writes them as Do, Re, Mi on
   screen: use `musicText` for symbols, and `{C7}` in texts read with `musicResource`.
+- Yellow means "lit" (pressed key, choice, current lesson). Do not use it as decoration.
 - `LessonId` and `Concept` names are stored with the progress: never rename them.
 - Changing the activities of a lesson: raise `CONTENT_VERSION` in its lessons file.
 - New fields in `LearningProgress` need a default value.

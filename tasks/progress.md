@@ -229,6 +229,19 @@
   la targeta d'Ajustos i els textos. On `plan.md` i `todo.md` en parlen, ja no aplica.
 - 95 proves unitàries (una menys, la dels recordatoris) i 27 instrumentades passen; lint sense errors.
 
+### Disseny nou i UX revisada — 2026-12-27, verificada
+
+- Demanat per l'usuari: que no s'assembli a les seves altres apps i que la UX tingui sentit.
+- Idea visual: blanc, negre i un sol color, el groc de la tecla encesa. Les lliçons són
+  tecles d'un teclat vist de costat.
+- Inici: una sola acció principal, amb el mode de pràctica al costat; repàs just a sota;
+  llista compacta amb progrés per ruta. Fora la barra inferior: Ajustos és una icona.
+- Lliçó: la correcció surt sempre a la vista, al costat del botó; «Torna-ho a provar» funciona
+  i conserva les tecles bones; els acords de la pregunta queden ressaltats.
+- Ajustos sense descripcions sobreres; les actualitzacions només es mostren si estan configurades.
+- 95 proves unitàries i 28 instrumentades passen; lint sense errors. Captures revisades en
+  clar i fosc, amb text al 100, 150 i 200 %, i una lliçó sencera recorreguda a l'emulador.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.

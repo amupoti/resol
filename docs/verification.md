@@ -6,8 +6,8 @@
 
 | Comprovació | Resultat |
 | --- | --- |
-| Tests unitaris (`./gradlew test`) | 90 passats |
-| Tests d'instrumentació | 26 passats, també amb l'emulador sense xarxa |
+| Tests unitaris (`./gradlew test`) | 95 passats |
+| Tests d'instrumentació | 28 passats (els 26 d'abans del redisseny, també sense xarxa) |
 | Lint | 0 errors, 19 avisos (sobretot versions noves disponibles) |
 
 Dispositiu: emulador API 37, 360 dp d'ample.

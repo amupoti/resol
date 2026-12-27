@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.platform.app.InstrumentationRegistry
-import com.marcel.harmoningo.AppTheme
+import com.marcel.harmoningo.SettingsScreen
 import com.marcel.harmoningo.learning.Activity
 import com.marcel.harmoningo.learning.ChoiceExercise
 import com.marcel.harmoningo.learning.Concept
@@ -46,6 +46,7 @@ import com.marcel.harmoningo.learning.LessonSession
 import com.marcel.harmoningo.learning.Modality
 import com.marcel.harmoningo.learning.Outcome
 import com.marcel.harmoningo.learning.PracticeMode
+import com.marcel.harmoningo.model.AppLanguage
 import com.marcel.harmoningo.model.NoteNaming
 import com.marcel.harmoningo.model.ThemePreference
 import com.marcel.harmoningo.music.ChordBuilder
@@ -112,6 +113,10 @@ class AccessibilityTest {
                         key(scene) {
                             if (scene == 0) {
                                 LearningHomeScreen(home, PracticeMode.SOUND, {}, { _, _ -> }, {})
+                            } else if (scene > lessons.size) {
+                                SettingsScreen(
+                                    ThemePreference.SYSTEM, {}, AppLanguage.CATALAN, {}, naming, {}, {},
+                                )
                             } else {
                                 val viewModel = lessons[scene - 1]
                                 val ui by viewModel.state.collectAsStateWithLifecycle()
@@ -125,7 +130,7 @@ class AccessibilityTest {
         }
         val images = mutableListOf<Bitmap>()
         val small = mutableListOf<String>()
-        for (index in 0..lessons.size) {
+        for (index in 0..lessons.size + 1) {
             scene = index
             rule.waitForIdle()
             images += rule.onNodeWithTag("screen").captureToImage().asAndroidBitmap()
@@ -139,7 +144,7 @@ class AccessibilityTest {
                 // Black piano keys are narrow by nature; the buttons are the alternative.
                 if ("key_" !in name && minOf(width, height) < 47.5f) small += "$index: $width x $height $name"
             }
-            if (index > 0) rule.onNodeWithTag("primary").assertIsDisplayed().assertWidthIsAtLeast(180.dp)
+            if (index in 1..lessons.size) rule.onNodeWithTag("primary").assertIsDisplayed().assertWidthIsAtLeast(180.dp)
         }
         save("$language-${if (dark) "dark" else "light"}-$fontScale", images)
         assertEquals("touch areas under 48 dp", emptyList<String>(), small)
@@ -169,6 +174,29 @@ class AccessibilityTest {
 
     @Test
     fun englishInDarkMode() = check("en", dark = true, fontScale = 1f, NoteNaming.SOLFEGE)
+
+    @Test
+    fun tryingAgainKeepsTheRightKeys() {
+        val viewModel = at(LessonId.A01) { it is KeysExercise }
+        val exercise = viewModel.state.value!!.session.current as KeysExercise
+        val tones = ChordBuilder.build(exercise.chord).map { 60 + it.note.pitchClass }
+        val extra = (60..71).first { it !in tones }
+        rule.setContent {
+            val ui by viewModel.state.collectAsStateWithLifecycle()
+            ui?.let { LessonScreen(it, viewModel) {} }
+        }
+        rule.runOnIdle {
+            viewModel.toggleKey(tones[0])
+            viewModel.toggleKey(extra)
+        }
+        rule.onNodeWithTag("primary").performClick()
+        rule.runOnIdle { assertEquals(setOf(extra), viewModel.state.value!!.feedback!!.extraKeys) }
+        rule.onNodeWithTag("primary").assertIsEnabled().performClick()
+        rule.runOnIdle {
+            assertEquals(setOf(tones[0]), viewModel.state.value!!.selectedKeys)
+            assertEquals(null, viewModel.state.value!!.feedback)
+        }
+    }
 
     @Test
     fun aChordCanBeAnsweredWithButtonsOnly() {

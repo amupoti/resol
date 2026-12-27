@@ -116,6 +116,16 @@ class LessonViewModel(
         ui.copy(session = session, feedback = feedback)
     }
 
+    /** Clears what was wrong and keeps the keys that do belong to the chord. */
+    fun retry() = update { ui ->
+        val wrong = ui.feedback?.takeIf { !it.correct } ?: return@update ui
+        ui.copy(
+            selectedOption = null,
+            selectedKeys = ui.selectedKeys - wrong.extraKeys,
+            feedback = null,
+        )
+    }
+
     fun showHint() = update { ui ->
         val session = ui.session.useHint()
         repository.update { it.copy(session = session.save()) }

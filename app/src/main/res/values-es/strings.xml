@@ -1,11 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="es">
-    <string name="navigation_learn">Aprender</string>
     <string name="navigation_settings">Ajustes</string>
-    <string name="app_subtitle">Lee y entiende los acordes</string>
     <string name="language">Idioma</string>
-    <string name="language_description">Los símbolos de los acordes no cambian.</string>
     <string name="appearance">Apariencia</string>
-    <string name="theme_description">Elige el aspecto de la aplicación.</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
     <string name="theme_system">Sistema</string>
@@ -23,10 +19,7 @@
     <string name="update_download_description">Descargando la actualización</string>
     <string name="app_is_up_to_date">La aplicación está actualizada</string>
     <string name="update_check_failed">No se han podido buscar actualizaciones</string>
-    <string name="updates_not_configured">Las actualizaciones no están disponibles en esta versión de prueba.</string>
     <string name="changelog">Registro de cambios</string>
-    <string name="changelog_description">Consulta qué ha cambiado en cada versión.</string>
-    <string name="view_changelog">Ver los cambios</string>
     <string name="close">Cerrar</string>
     <string name="changelog_item">- %1$s</string>
     <string name="changelog_v100_initial_release">Dieciséis lecciones para leer acordes y entender progresiones, con piano, sonido, repaso y tres idiomas.</string>
@@ -59,7 +52,7 @@
     <string name="lesson_progress">Paso %1$s de %2$s</string>
     <string name="lesson_finished">Lección completada</string>
     <string name="lesson_summary">Has resuelto %1$s ejercicios y %2$s los has acertado a la primera, sin pistas.</string>
-    <string name="lesson_back_home">Volver a Aprender</string>
+    <string name="lesson_back_home">Volver a las lecciones</string>
     <string name="lesson_start">Empezar</string>
     <string name="lesson_resume">Continúa donde lo dejaste</string>
     <string name="progress_unreadable">No se ha podido leer el progreso guardado. Hemos guardado una copia y empezado de nuevo.</string>
@@ -123,7 +116,6 @@
     <string name="review_title">Repaso de hoy</string>
     <string name="review_due">Conceptos que toca repasar: %1$s</string>
     <string name="review_unfinished">Tienes un repaso a medias.</string>
-    <string name="review_start">Repasar</string>
     <string name="review_finished">Repaso completado</string>
     <string name="route_harmony">Entender progresiones</string>
     <string name="progression_key">Tonalidad: %1$s mayor</string>
@@ -137,4 +129,6 @@
     <string name="keys_help_bass_buttons">Aquí importa cuál es la nota más grave.</string>
     <string name="note_naming">Nombre de las notas</string>
     <string name="note_naming_example">Así se verán las notas y los acordes: {G}, {Bb}, {Am}, {C7}.</string>
+    <string name="path_finished">Todo el camino hecho</string>
+    <string name="path_finished_description">El repaso te irá trayendo lo que toque. Puedes repetir cualquier lección.</string>
 </resources>

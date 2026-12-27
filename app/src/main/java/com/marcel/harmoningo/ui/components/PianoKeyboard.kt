@@ -1,10 +1,12 @@
 package com.marcel.harmoningo.ui.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -13,12 +15,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,10 +34,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.times
 import com.marcel.harmoningo.R
+import com.marcel.harmoningo.ui.Ink
+import com.marcel.harmoningo.ui.Lit
 import com.marcel.harmoningo.ui.musicText
 
 enum class KeyMark { TONE, SELECTED, EXTRA, MISSING }
@@ -58,6 +63,7 @@ fun PianoKeyboard(
         val whiteWidth =
             if (onToggle != null) ANSWER_KEY else minOf(maxWidth / whites.size, ANSWER_KEY)
         val blackWidth = whiteWidth * 0.68f
+        val bodyWidth = minOf(maxWidth, whiteWidth * whites.size)
         val scroll = rememberScrollState()
         val firstMark = marks.keys.minOrNull()
         val keyPx = with(LocalDensity.current) { whiteWidth.toPx() }
@@ -71,19 +77,22 @@ fun PianoKeyboard(
                 }
             }
         }
-        Box(
-            Modifier
-                .horizontalScroll(scroll)
-                .width(whiteWidth * whites.size)
-                .height(KEY_HEIGHT)
-                .testTag("piano"),
-        ) {
-            whites.forEachIndexed { index, midi ->
-                Key(midi, marks[midi], whiteWidth, KEY_HEIGHT, index * whiteWidth, false, onToggle)
-            }
-            range.filterNot(PianoLayout::isWhite).forEach { midi ->
-                val x = PianoLayout.whitesBefore(midi, range) * whiteWidth - blackWidth / 2
-                Key(midi, marks[midi], blackWidth, KEY_HEIGHT * 0.62f, x, true, onToggle)
+        Column(Modifier.clip(MaterialTheme.shapes.small)) {
+            Box(Modifier.width(bodyWidth).height(10.dp).background(BODY))
+            Box(
+                Modifier
+                    .horizontalScroll(scroll)
+                    .width(whiteWidth * whites.size)
+                    .height(KEY_HEIGHT)
+                    .testTag("piano"),
+            ) {
+                whites.forEachIndexed { index, midi ->
+                    Key(midi, marks[midi], whiteWidth, KEY_HEIGHT, index * whiteWidth, false, onToggle)
+                }
+                range.filterNot(PianoLayout::isWhite).forEach { midi ->
+                    val x = PianoLayout.whitesBefore(midi, range) * whiteWidth - blackWidth / 2
+                    Key(midi, marks[midi], blackWidth, KEY_HEIGHT * 0.62f, x, true, onToggle)
+                }
             }
         }
     }
@@ -123,64 +132,65 @@ private fun Key(
         marked == null -> Modifier.clearAndSetSemantics {}
         else -> description
     }
+    val background by animateColorAsState(
+        when (marked?.mark) {
+            KeyMark.TONE, KeyMark.SELECTED -> Lit
+            KeyMark.EXTRA -> WRONG
+            KeyMark.MISSING, null -> if (black) Ink else Color.White
+        },
+        label = "key",
+    )
     Box(
         Modifier
             .offset(x = x)
             .size(width, height)
             .testTag("key_$midi")
             .clip(shape)
-            .background(if (black) Color(0xFF1B2220) else Color.White)
-            .border(1.dp, Color(0xFF6F7976), shape)
+            .background(background)
+            .border(1.dp, if (black) Ink else Color(0xFF8B8F9B), shape)
             .then(interaction),
         contentAlignment = Alignment.BottomCenter,
     ) {
-        if (marked != null) Mark(marked, minOf(width - 2.dp, 36.dp))
+        if (marked != null) KeyName(marked, minOf(width - 2.dp, 40.dp), black)
     }
 }
 
-/** Colour is never the only signal: every mark also has text or a symbol. */
+/** Colour is never the only signal: a lit key also has its name, and a wrong one a cross. */
 @Composable
-private fun Mark(marked: MarkedKey, size: Dp) {
-    val colors = MaterialTheme.colorScheme
-    val (background, content) = when (marked.mark) {
-        KeyMark.TONE, KeyMark.SELECTED -> Color(0xFF00796B) to Color.White
-        KeyMark.EXTRA -> colors.errorContainer to colors.onErrorContainer
-        KeyMark.MISSING -> Color(0xFFFFC857) to Color(0xFF241A00)
+private fun KeyName(marked: MarkedKey, size: Dp, black: Boolean) {
+    val color = when (marked.mark) {
+        KeyMark.TONE, KeyMark.SELECTED -> Ink
+        KeyMark.EXTRA -> Color.White
+        KeyMark.MISSING -> if (black) Color.White else Ink
     }
     val prefix = when (marked.mark) {
-        KeyMark.EXTRA -> "✕"
-        KeyMark.MISSING -> "+"
+        KeyMark.EXTRA -> "✕\n"
+        KeyMark.MISSING -> "+\n"
         else -> ""
     }
     // Neutral names such as A#/Bb do not fit in one line of a key.
-    val label = musicText(marked.name).replace("/", "\n")
+    val label = prefix + musicText(marked.name).replace("/", "\n")
     val fontSize = with(LocalDensity.current) {
-                val factor = when ((prefix + label).lines().maxOf { it.length }) {
-            0, 1, 2 -> 0.42f
-            3 -> 0.34f
-            else -> 0.26f
+        val factor = when (label.lines().maxOf { it.length }) {
+            0, 1, 2 -> 0.46f
+            3 -> 0.42f
+            else -> 0.34f
         }
         (size * factor).toSp()
     }
-    Box(
-        Modifier
-            .padding(bottom = 8.dp)
-            .size(size)
-            .clip(CircleShape)
-            .background(background)
-            .clearAndSetSemantics {},
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = prefix + label,
-            color = content,
-            fontSize = fontSize,
-            lineHeight = fontSize,
-            fontWeight = FontWeight.Bold,
-            maxLines = 2,
-        )
-    }
+    Text(
+        text = label,
+        modifier = Modifier.padding(bottom = 10.dp).clearAndSetSemantics {},
+        color = color,
+        fontSize = fontSize,
+        lineHeight = fontSize * 1.1f,
+        fontWeight = FontWeight.Black,
+        textAlign = TextAlign.Center,
+        softWrap = false,
+    )
 }
 
+private val WRONG = Color(0xFFC3301C)
+private val BODY = Color(0xFF2B2E37)
 private val ANSWER_KEY = 48.dp
 private val KEY_HEIGHT = 168.dp

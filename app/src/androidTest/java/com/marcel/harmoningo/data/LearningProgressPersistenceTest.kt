@@ -44,12 +44,12 @@ class LearningProgressPersistenceTest {
                 rule.onNodeWithTag("primary").performClick()
                 val before = app.progressRepository.progress.value
                 rule.onNodeWithContentDescription("Surt de la lliçó").performClick()
-                rule.onNodeWithText("Ajustos").performClick()
+                rule.onNodeWithContentDescription("Ajustos").performClick()
                 rule.onNodeWithText("English").performClick()
                 rule.waitUntil(5_000) {
                     rule.onAllNodesWithText("Settings").fetchSemanticsNodes().isNotEmpty()
                 }
-                rule.onNodeWithText("Learn").performClick()
+                rule.onNodeWithContentDescription("Back to lessons").performClick()
                 rule.onNodeWithTag("recommended").performScrollTo().performClick()
                 rule.onNodeWithTag("option_0").assertExists()
                 assertEquals(before, app.progressRepository.progress.value)
@@ -64,9 +64,9 @@ class LearningProgressPersistenceTest {
         val settings = SettingsRepository(app)
         try {
             ActivityScenario.launch(MainActivity::class.java).use {
-                rule.onNodeWithText("Ajustos").performClick()
+                rule.onNodeWithContentDescription("Ajustos").performClick()
                 rule.onNodeWithTag("naming_SOLFEGE").performScrollTo().performClick()
-                rule.onNodeWithText("Aprendre").performClick()
+                rule.onNodeWithContentDescription("Torna a les lliçons").performClick()
                 rule.onNodeWithText("Do7 i Domaj7").assertExists()
                 assertEquals(NoteNaming.SOLFEGE, settings.noteNaming())
             }

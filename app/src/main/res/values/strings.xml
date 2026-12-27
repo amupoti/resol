@@ -3,13 +3,9 @@
     <string name="language_ca" translatable="false">Català</string>
     <string name="language_es" translatable="false">Español</string>
     <string name="language_en" translatable="false">English</string>
-    <string name="navigation_learn">Aprendre</string>
     <string name="navigation_settings">Ajustos</string>
-    <string name="app_subtitle">Llegeix i entén els acords</string>
     <string name="language">Idioma</string>
-    <string name="language_description">Els símbols dels acords no canvien.</string>
     <string name="appearance">Aparença</string>
-    <string name="theme_description">Tria l\'aspecte de l\'aplicació.</string>
     <string name="theme_light">Clar</string>
     <string name="theme_dark">Fosc</string>
     <string name="theme_system">Sistema</string>
@@ -27,10 +23,7 @@
     <string name="update_download_description">S\'està baixant l\'actualització</string>
     <string name="app_is_up_to_date">L\'aplicació està actualitzada</string>
     <string name="update_check_failed">No s\'han pogut cercar actualitzacions</string>
-    <string name="updates_not_configured">Les actualitzacions no estan disponibles en aquesta versió de prova.</string>
     <string name="changelog">Registre de canvis</string>
-    <string name="changelog_description">Consulta què ha canviat a cada versió.</string>
-    <string name="view_changelog">Mostra els canvis</string>
     <string name="close">Tanca</string>
     <string name="changelog_item">- %1$s</string>
     <string name="changelog_v100_initial_release">Setze lliçons per llegir acords i entendre progressions, amb piano, so, repàs i tres idiomes.</string>
@@ -63,7 +56,7 @@
     <string name="lesson_progress">Pas %1$s de %2$s</string>
     <string name="lesson_finished">Lliçó completada</string>
     <string name="lesson_summary">Has resolt %1$s exercicis i %2$s els has encertat a la primera, sense pistes.</string>
-    <string name="lesson_back_home">Torna a Aprendre</string>
+    <string name="lesson_back_home">Torna a les lliçons</string>
     <string name="lesson_start">Comença</string>
     <string name="lesson_resume">Continua on ho vas deixar</string>
     <string name="progress_unreadable">No s\'ha pogut llegir el progrés desat. N\'hem guardat una còpia i hem començat de nou.</string>
@@ -127,7 +120,6 @@
     <string name="review_title">Repàs d\'avui</string>
     <string name="review_due">Conceptes que toca repassar: %1$s</string>
     <string name="review_unfinished">Tens un repàs a mitges.</string>
-    <string name="review_start">Repassa</string>
     <string name="review_finished">Repàs completat</string>
     <string name="route_harmony">Entendre progressions</string>
     <string name="progression_key">Tonalitat: %1$s major</string>
@@ -141,4 +133,7 @@
     <string name="keys_help_bass_buttons">Aquí compta quina és la nota més greu.</string>
     <string name="note_naming">Nom de les notes</string>
     <string name="note_naming_example">Així es veuran les notes i els acords: {G}, {Bb}, {Am}, {C7}.</string>
+    <string name="path_finished">Tot el camí fet</string>
+    <string name="path_finished_description">El repàs t\'anirà portant el que toqui. Pots repetir qualsevol lliçó.</string>
+    <string name="route_progress" translatable="false">%1$s/%2$s</string>
 </resources>

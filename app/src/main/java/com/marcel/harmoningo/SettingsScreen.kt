@@ -3,25 +3,34 @@ package com.marcel.harmoningo
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -30,10 +39,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.marcel.harmoningo.model.AppLanguage
 import com.marcel.harmoningo.model.NoteNaming
@@ -43,19 +59,164 @@ import kotlinx.coroutines.launch
 @Composable
 fun SettingsScreen(
     themePreference: ThemePreference,
+    onThemePreferenceChange: (ThemePreference) -> Unit,
     language: AppLanguage,
     onLanguageChange: (AppLanguage) -> Unit,
     noteNaming: NoteNaming,
     onNoteNamingChange: (NoteNaming) -> Unit,
-    onThemePreferenceChange: (ThemePreference) -> Unit,
+    onBack: () -> Unit,
 ) {
+    var showingChangelog by remember { mutableStateOf(false) }
+    Column(
+        Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .verticalScroll(rememberScrollState())
+            .navigationBarsPadding()
+            .padding(bottom = 24.dp),
+    ) {
+        Row(Modifier.padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.lesson_back_home))
+            }
+            Text(
+                stringResource(R.string.navigation_settings),
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.semantics { heading() },
+            )
+        }
+        Section(stringResource(R.string.note_naming)) {
+            Choice(NoteNaming.entries, noteNaming, onNoteNamingChange, { "naming_$it" }) {
+                it.write("C, D, E")
+            }
+            Text(
+                noteNaming.fill(stringResource(R.string.note_naming_example)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+        }
+        Section(stringResource(R.string.language)) {
+            Choice(AppLanguage.entries, language, onLanguageChange, { "language_$it" }) {
+                stringResource(
+                    when (it) {
+                        AppLanguage.CATALAN -> R.string.language_ca
+                        AppLanguage.SPANISH -> R.string.language_es
+                        AppLanguage.ENGLISH -> R.string.language_en
+                    },
+                )
+            }
+        }
+        Section(stringResource(R.string.appearance)) {
+            Choice(ThemePreference.entries, themePreference, onThemePreferenceChange, { "theme_$it" }) {
+                stringResource(
+                    when (it) {
+                        ThemePreference.LIGHT -> R.string.theme_light
+                        ThemePreference.DARK -> R.string.theme_dark
+                        ThemePreference.SYSTEM -> R.string.theme_system
+                    },
+                )
+            }
+        }
+        if (AppUpdateChecker.isConfigured) {
+            Section(stringResource(R.string.app_updates)) { AppUpdate() }
+        }
+        HorizontalDivider(Modifier.padding(horizontal = 20.dp))
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable { showingChangelog = true }
+                .padding(20.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.changelog), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.current_version, BuildConfig.VERSION_NAME),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
+            }
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
+        }
+    }
+
+    if (showingChangelog) {
+        ChangelogDialog(onDismiss = { showingChangelog = false })
+    }
+}
+
+@Composable
+private fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
+    HorizontalDivider(Modifier.padding(horizontal = 20.dp))
+    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            title,
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { heading() },
+        )
+        content()
+    }
+}
+
+@Composable
+private fun <T> Choice(
+    options: List<T>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    tag: (T) -> String,
+    name: @Composable (T) -> String,
+) {
+    // Enlarged words would be cut in the middle if they shared a row.
+    if (LocalDensity.current.fontScale > 1.3f) {
+        Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            options.forEach {
+                ChoiceButton(name(it), it == selected, Modifier.fillMaxWidth().testTag(tag(it))) {
+                    onSelect(it)
+                }
+            }
+        }
+    } else {
+        Row(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            options.forEach {
+                ChoiceButton(name(it), it == selected, Modifier.weight(1f).testTag(tag(it))) {
+                    onSelect(it)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChoiceButton(text: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val content = if (selected) colors.onSecondaryContainer else colors.onSurface
+    Surface(
+        selected = selected,
+        onClick = onClick,
+        modifier = modifier.heightIn(min = 52.dp).semantics { role = Role.RadioButton },
+        shape = MaterialTheme.shapes.medium,
+        color = if (selected) colors.secondaryContainer else colors.surfaceContainerLow,
+        contentColor = content,
+        border = BorderStroke(
+            if (selected) 2.dp else 1.dp,
+            if (selected) content else colors.outline,
+        ),
+    ) {
+        Box(Modifier.padding(horizontal = 4.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
+            Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+/** Only when a repository with releases has been configured. */
+@Composable
+private fun AppUpdate() {
     val context = LocalContext.current
     val updateInstaller = remember(context) {
         ApkUpdateInstaller(context.applicationContext)
     }
     val scope = rememberCoroutineScope()
     var updateState by remember { mutableStateOf<UpdateState>(UpdateState.Idle) }
-    var showingChangelog by remember { mutableStateOf(false) }
     val installPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
     ) {
@@ -66,328 +227,114 @@ fun SettingsScreen(
         }
     }
 
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-        contentPadding = PaddingValues(vertical = 20.dp),
-    ) {
-        item {
+    Column {
+        OutlinedButton(
+            enabled = updateState !is UpdateState.Checking &&
+                updateState !is UpdateState.Downloading,
+            onClick = {
+                updateState = UpdateState.Checking
+                scope.launch {
+                    updateState = try {
+                        val release = AppUpdateChecker.fetchLatestRelease()
+                        if (
+                            isNewerVersion(
+                                release.versionName,
+                                BuildConfig.VERSION_NAME,
+                            )
+                        ) {
+                            UpdateState.Available(release)
+                        } else {
+                            UpdateState.UpToDate
+                        }
+                    } catch (_: Exception) {
+                        UpdateState.CheckError
+                    }
+                }
+            },
+        ) {
             Text(
-                text = stringResource(R.string.navigation_settings),
-                style = MaterialTheme.typography.headlineLarge,
+                if (updateState is UpdateState.Checking) {
+                    stringResource(R.string.checking_for_updates)
+                } else {
+                    stringResource(R.string.check_for_updates)
+                },
             )
         }
-        item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium,
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                ),
-                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-            ) {
-                Column(modifier = Modifier.padding(18.dp)) {
-                    Text(
-                        text = stringResource(R.string.language),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.language_description),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.secondary,
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                        AppLanguage.entries.forEachIndexed { index, option ->
-                            SegmentedButton(
-                                selected = language == option,
-                                onClick = { onLanguageChange(option) },
-                                shape = SegmentedButtonDefaults.itemShape(
-                                    index = index,
-                                    count = AppLanguage.entries.size,
-                                ),
-                                label = {
-                                    Text(
-                                        stringResource(
-                                            when (option) {
-                                                AppLanguage.CATALAN -> R.string.language_ca
-                                                AppLanguage.SPANISH -> R.string.language_es
-                                                AppLanguage.ENGLISH -> R.string.language_en
-                                            },
-                                        ),
-                                        maxLines = 1,
+        when (val state = updateState) {
+            is UpdateState.Available -> {
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.update_available, state.release.versionName))
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton(
+                    onClick = {
+                        updateState = UpdateState.Downloading
+                        scope.launch {
+                            updateState = try {
+                                val apkUri = updateInstaller.download(state.release)
+                                val readyState = UpdateState.ReadyToInstall(apkUri)
+                                if (updateInstaller.canInstallPackages()) {
+                                    updateInstaller.install(apkUri)
+                                } else {
+                                    installPermissionLauncher.launch(
+                                        updateInstaller.installPermissionIntent(),
                                     )
-                                },
-                                icon = {},
-                            )
-                        }
-                    }
-                }
-            }
-        }
-        item { NoteNamingCard(noteNaming, onNoteNamingChange) }
-        item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium,
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                ),
-                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-            ) {
-                Column(modifier = Modifier.padding(18.dp)) {
-                    Text(
-                        text = stringResource(R.string.appearance),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.theme_description),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.secondary,
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    SingleChoiceSegmentedButtonRow(
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        ThemePreference.entries.forEachIndexed { index, preference ->
-                            SegmentedButton(
-                                selected = themePreference == preference,
-                                onClick = { onThemePreferenceChange(preference) },
-                                shape = SegmentedButtonDefaults.itemShape(
-                                    index = index,
-                                    count = ThemePreference.entries.size,
-                                ),
-                                label = {
-                                    Text(
-                                        stringResource(
-                                            when (preference) {
-                                                ThemePreference.LIGHT -> R.string.theme_light
-                                                ThemePreference.DARK -> R.string.theme_dark
-                                                ThemePreference.SYSTEM -> R.string.theme_system
-                                            },
-                                        ),
-                                    )
-                                },
-                            )
-                        }
-                    }
-                }
-            }
-        }
-        item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium,
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                ),
-                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-            ) {
-                Column(modifier = Modifier.padding(18.dp)) {
-                    Text(
-                        text = stringResource(R.string.app_updates),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(
-                            R.string.current_version,
-                            BuildConfig.VERSION_NAME,
-                        ),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.secondary,
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    OutlinedButton(
-                        enabled = AppUpdateChecker.isConfigured &&
-                            updateState !is UpdateState.Checking &&
-                            updateState !is UpdateState.Downloading,
-                        onClick = {
-                            updateState = UpdateState.Checking
-                            scope.launch {
-                                updateState = try {
-                                    val release = AppUpdateChecker.fetchLatestRelease()
-                                    if (
-                                        isNewerVersion(
-                                            release.versionName,
-                                            BuildConfig.VERSION_NAME,
-                                        )
-                                    ) {
-                                        UpdateState.Available(release)
-                                    } else {
-                                        UpdateState.UpToDate
-                                    }
-                                } catch (_: Exception) {
-                                    UpdateState.CheckError
                                 }
-                            }
-                        },
-                    ) {
-                        Text(
-                            if (updateState is UpdateState.Checking) {
-                                stringResource(R.string.checking_for_updates)
-                            } else {
-                                stringResource(R.string.check_for_updates)
-                            },
-                        )
-                    }
-                    if (!AppUpdateChecker.isConfigured) {
-                        Spacer(Modifier.height(8.dp))
-                        Text(
-                            text = stringResource(R.string.updates_not_configured),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.secondary,
-                        )
-                    }
-                    when (val state = updateState) {
-                        is UpdateState.Available -> {
-                            Spacer(Modifier.height(8.dp))
-                            Text(stringResource(R.string.update_available, state.release.versionName))
-                            Spacer(Modifier.height(8.dp))
-                            OutlinedButton(
-                                onClick = {
-                                    updateState = UpdateState.Downloading
-                                    scope.launch {
-                                        updateState = try {
-                                            val apkUri = updateInstaller.download(state.release)
-                                            val readyState = UpdateState.ReadyToInstall(apkUri)
-                                            if (updateInstaller.canInstallPackages()) {
-                                                updateInstaller.install(apkUri)
-                                            } else {
-                                                installPermissionLauncher.launch(
-                                                    updateInstaller.installPermissionIntent(),
-                                                )
-                                            }
-                                            readyState
-                                        } catch (_: Exception) {
-                                            UpdateState.DownloadError
-                                        }
-                                    }
-                                },
-                            ) {
-                                Text(stringResource(R.string.download_and_install_update))
+                                readyState
+                            } catch (_: Exception) {
+                                UpdateState.DownloadError
                             }
                         }
-
-                        UpdateState.Downloading -> {
-                            Spacer(Modifier.height(8.dp))
-                            Text(stringResource(R.string.downloading_update))
-                        }
-
-                        is UpdateState.ReadyToInstall -> {
-                            Spacer(Modifier.height(8.dp))
-                            Text(stringResource(R.string.update_downloaded))
-                            Spacer(Modifier.height(8.dp))
-                            OutlinedButton(
-                                onClick = {
-                                    if (updateInstaller.canInstallPackages()) {
-                                        runCatching { updateInstaller.install(state.apkUri) }
-                                            .onFailure {
-                                                updateState = UpdateState.DownloadError
-                                            }
-                                    } else {
-                                        installPermissionLauncher.launch(
-                                            updateInstaller.installPermissionIntent(),
-                                        )
-                                    }
-                                },
-                            ) {
-                                Text(stringResource(R.string.install_update))
-                            }
-                        }
-
-                        UpdateState.UpToDate -> {
-                            Spacer(Modifier.height(8.dp))
-                            Text(stringResource(R.string.app_is_up_to_date))
-                        }
-
-                        UpdateState.CheckError -> {
-                            Spacer(Modifier.height(8.dp))
-                            Text(stringResource(R.string.update_check_failed))
-                        }
-
-                        UpdateState.DownloadError -> {
-                            Spacer(Modifier.height(8.dp))
-                            Text(stringResource(R.string.update_download_failed))
-                        }
-
-                        UpdateState.Checking,
-                        UpdateState.Idle,
-                        -> Unit
-                    }
+                    },
+                ) {
+                    Text(stringResource(R.string.download_and_install_update))
                 }
             }
-        }
-        item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium,
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                ),
-                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-            ) {
-                Column(modifier = Modifier.padding(18.dp)) {
-                    Text(
-                        text = stringResource(R.string.changelog),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.changelog_description),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.secondary,
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    OutlinedButton(onClick = { showingChangelog = true }) {
-                        Text(stringResource(R.string.view_changelog))
-                    }
+
+            UpdateState.Downloading -> {
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.downloading_update))
+            }
+
+            is UpdateState.ReadyToInstall -> {
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.update_downloaded))
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton(
+                    onClick = {
+                        if (updateInstaller.canInstallPackages()) {
+                            runCatching { updateInstaller.install(state.apkUri) }
+                                .onFailure {
+                                    updateState = UpdateState.DownloadError
+                                }
+                        } else {
+                            installPermissionLauncher.launch(
+                                updateInstaller.installPermissionIntent(),
+                            )
+                        }
+                    },
+                ) {
+                    Text(stringResource(R.string.install_update))
                 }
             }
-        }
-    }
 
-    if (showingChangelog) {
-        ChangelogDialog(onDismiss = { showingChangelog = false })
-    }
-}
-
-@Composable
-private fun NoteNamingCard(selected: NoteNaming, onChange: (NoteNaming) -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-    ) {
-        Column(modifier = Modifier.padding(18.dp)) {
-            Text(
-                text = stringResource(R.string.note_naming),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = selected.fill(stringResource(R.string.note_naming_example)),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.secondary,
-            )
-            Spacer(Modifier.height(12.dp))
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                NoteNaming.entries.forEachIndexed { index, option ->
-                    SegmentedButton(
-                        selected = selected == option,
-                        onClick = { onChange(option) },
-                        shape = SegmentedButtonDefaults.itemShape(index, NoteNaming.entries.size),
-                        label = { Text(option.write("C, D, E")) },
-                        icon = {},
-                        modifier = Modifier.testTag("naming_$option"),
-                    )
-                }
+            UpdateState.UpToDate -> {
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.app_is_up_to_date))
             }
+
+            UpdateState.CheckError -> {
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.update_check_failed))
+            }
+
+            UpdateState.DownloadError -> {
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.update_download_failed))
+            }
+
+            UpdateState.Checking,
+            UpdateState.Idle,
+            -> Unit
         }
     }
 }

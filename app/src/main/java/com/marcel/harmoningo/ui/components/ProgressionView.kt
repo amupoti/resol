@@ -8,11 +8,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -90,22 +85,16 @@ fun ProgressionView(
             ),
             style = MaterialTheme.typography.bodyLarge,
         )
-        FilledTonalButton(
+        PlayButton(
+            text = stringResource(
+                if (playingStep == null) R.string.progression_play else R.string.progression_stop,
+            ),
+            playing = playingStep != null,
             onClick = {
                 if (playingStep == null) onPlay(ProgressionTimeline.steps(visible)) else onStop()
             },
-            modifier = Modifier.heightIn(min = 48.dp).testTag("play_progression"),
-        ) {
-            Icon(
-                if (playingStep == null) Icons.Rounded.PlayArrow else Icons.Rounded.Close,
-                contentDescription = null,
-            )
-            Text(
-                stringResource(
-                    if (playingStep == null) R.string.progression_play else R.string.progression_stop,
-                ),
-            )
-        }
+            modifier = Modifier.testTag("play_progression"),
+        )
     }
 }
 
@@ -129,9 +118,9 @@ private fun ChordChip(
                 onClick = onClick ?: {},
             ),
         shape = MaterialTheme.shapes.small,
-        color = if (selected) colors.primary else colors.surfaceContainerLow,
-        contentColor = if (selected) colors.onPrimary else colors.onSurface,
-        border = BorderStroke(1.dp, if (selected) colors.primary else colors.outline),
+        color = if (selected) colors.secondaryContainer else colors.surfaceContainerLow,
+        contentColor = if (selected) colors.onSecondaryContainer else colors.onSurface,
+        border = BorderStroke(1.dp, if (selected) colors.onSecondaryContainer else colors.outline),
     ) {
         Column(
             Modifier.padding(horizontal = 12.dp, vertical = 8.dp),

@@ -1,11 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
-    <string name="navigation_learn">Learn</string>
     <string name="navigation_settings">Settings</string>
-    <string name="app_subtitle">Read and understand chords</string>
     <string name="language">Language</string>
-    <string name="language_description">Chord symbols stay the same.</string>
     <string name="appearance">Appearance</string>
-    <string name="theme_description">Choose how the app looks.</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
@@ -23,10 +19,7 @@
     <string name="update_download_description">Downloading app update</string>
     <string name="app_is_up_to_date">The app is up to date</string>
     <string name="update_check_failed">Could not check for updates</string>
-    <string name="updates_not_configured">Updates are not available in this test version.</string>
     <string name="changelog">Changelog</string>
-    <string name="changelog_description">See what changed in each version.</string>
-    <string name="view_changelog">View changelog</string>
     <string name="close">Close</string>
     <string name="changelog_item">- %1$s</string>
     <string name="changelog_v100_initial_release">Sixteen lessons to read chords and understand progressions, with piano, sound, review and three languages.</string>
@@ -59,7 +52,7 @@
     <string name="lesson_progress">Step %1$s of %2$s</string>
     <string name="lesson_finished">Lesson completed</string>
     <string name="lesson_summary">You solved %1$s exercises and got %2$s right first time, without hints.</string>
-    <string name="lesson_back_home">Back to Learn</string>
+    <string name="lesson_back_home">Back to lessons</string>
     <string name="lesson_start">Start</string>
     <string name="lesson_resume">Pick up where you left off</string>
     <string name="progress_unreadable">Your saved progress could not be read. We kept a copy and started again.</string>
@@ -123,7 +116,6 @@
     <string name="review_title">Today\'s review</string>
     <string name="review_due">Concepts to review: %1$s</string>
     <string name="review_unfinished">You have an unfinished review.</string>
-    <string name="review_start">Review</string>
     <string name="review_finished">Review finished</string>
     <string name="route_harmony">Understand progressions</string>
     <string name="progression_key">Key: %1$s major</string>
@@ -137,4 +129,6 @@
     <string name="keys_help_bass_buttons">Here the lowest note matters.</string>
     <string name="note_naming">Note names</string>
     <string name="note_naming_example">Notes and chords will look like this: {G}, {Bb}, {Am}, {C7}.</string>
+    <string name="path_finished">The whole path, done</string>
+    <string name="path_finished_description">The review will bring back what is due. You can repeat any lesson.</string>
 </resources>
