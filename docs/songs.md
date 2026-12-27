@@ -1,7 +1,7 @@
 # Songs of route L
 
 Marcel asked on 2026-12-27 to analyse the chords of well-known songs, with YouTube links.
-This changes the plan, which left songs out of V1. It is not an import from Tabs: the songs are
+The V1 plan had left songs out. It is not an import from Tabs: the songs are
 a fixed list in `learning/SongQuestions.kt`.
 
 - The repository is public: only title, artist and a short simplified progression. No lyrics,

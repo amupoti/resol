@@ -43,7 +43,8 @@
 
 ## Documents de treball
 
-- [plan.md](plan.md): requisits, propostes, decisions musicals/tècniques i abast.
+- El pla i `docs/verification.md` es van esborrar en acabar la V1; són a l'historial de git.
+  El que quedava pendent és a `docs/backlog.md`.
 - [todo.md](todo.md): T01–T22, dependències, acceptació, fitxers i comprovacions.
 - Aquest fitxer: estat real, evidència i següent acció.
 
@@ -206,7 +207,7 @@
 - 90 tests unitaris i 26 d'instrumentació passats, també sense xarxa; lint 0 errors.
 - La primera passada en mode avió no era vàlida: l'emulador encara tenia connexió. Es va
   repetir amb wifi i dades desactivats i sense cap xarxa activa.
-- Pendent, detallat a `docs/verification.md`: mòbil real, TalkBack i API 26 i 36.
+- Pendent, detallat a `docs/backlog.md`: mòbil real, TalkBack i API 26 i 36.
 
 ### T22 — 2026-12-27, verificada
 
@@ -354,7 +355,7 @@ sense repetir una petició de permís, respectant les instruccions de la sessió
 
 ## Missatge per reprendre en un altre xat
 
-> Continua Harmoningo llegint tasks/progress.md, tasks/plan.md i tasks/todo.md;
+> Continua Harmoningo llegint docs/project-map.md, tasks/progress.md i docs/backlog.md;
 > comprova l'aprovació registrada i reprèn la primera tasca pendent amb
 > dependències completes, executa les proves, actualitza l'estat i fes un commit
 > local per tasca, sense push.

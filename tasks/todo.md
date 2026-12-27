@@ -1,6 +1,6 @@
 # Harmoningo — Tasques executables V1
 
-Font: [plan.md](plan.md). Estat d'execució: [progress.md](progress.md).
+El pla es va esborrar en acabar la V1 i és a l'historial de git. Estat d'execució: [progress.md](progress.md).
 
 **Implementació aprovada el 2026-12-27.** L'estat de cada tasca és a progress.md.
 Una casella només es marca quan hi ha evidència de verificació.
