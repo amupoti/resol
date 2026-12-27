@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ca">
+    <string name="a02_name">C7 i Cmaj7</string>
+    <string name="a02_goal">Canviar i explicar la setena correcta</string>
+    <string name="a02_intro_title">Una sola nota de diferència</string>
+    <string name="a02_intro_body">C7 i Cmaj7 comparteixen C, E i G. Només canvia la quarta nota, la setena: Bb a C7 i B a Cmaj7. Escolta\'ls i compara\'ls.</string>
+    <string name="a02_rule_title">Què diu «maj»</string>
+    <string name="a02_rule_body">«maj» parla de la setena, no de la tercera. La tríada és major en tots dos casos.\n\n7 → setena menor, a 2 semitons de la fonamental de dalt.\nmaj7 → setena major, a només 1 semitò.</string>
+</resources>

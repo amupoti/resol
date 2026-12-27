@@ -139,7 +139,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
   real de C7/Cmaj7; comprovar pulsacions ràpides, segon pla i auriculars.
 - **Mida:** M; separar backend Android de síntesi en T05a/T05b si excedeix l'abast.
 
-### [ ] T06 — Completar una lliçó de C7 i Cmaj7
+### [x] T06 — Completar una lliçó de C7 i Cmaj7
 
 - **Objectiu:** primer recorregut d'aprenentatge de principi a fi.
 - **Dependències:** T04, T05.

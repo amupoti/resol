@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="es">
+    <string name="a02_name">C7 y Cmaj7</string>
+    <string name="a02_goal">Cambiar y explicar la séptima correcta</string>
+    <string name="a02_intro_title">Una sola nota de diferencia</string>
+    <string name="a02_intro_body">C7 y Cmaj7 comparten C, E y G. Solo cambia la cuarta nota, la séptima: Bb en C7 y B en Cmaj7. Escúchalos y compáralos.</string>
+    <string name="a02_rule_title">Qué dice «maj»</string>
+    <string name="a02_rule_body">«maj» habla de la séptima, no de la tercera. La tríada es mayor en ambos casos.\n\n7 → séptima menor, a 2 semitonos de la fundamental de arriba.\nmaj7 → séptima mayor, a solo 1 semitono.</string>
+</resources>

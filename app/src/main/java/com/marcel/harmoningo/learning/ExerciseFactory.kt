@@ -1,0 +1,152 @@
+package com.marcel.harmoningo.learning
+
+import com.marcel.harmoningo.R
+import com.marcel.harmoningo.music.Chord
+import com.marcel.harmoningo.music.ChordBuilder
+import com.marcel.harmoningo.music.ChordQuality
+import com.marcel.harmoningo.music.Interval
+import com.marcel.harmoningo.music.Letter
+import com.marcel.harmoningo.music.NoteName
+import kotlin.math.abs
+import kotlin.random.Random
+
+/** Builds chord questions. The same seed always gives the same questions. */
+class ExerciseFactory(private val random: Random) {
+    private var lastRoot: NoteName? = null
+
+    /** A comfortable root, different from the previous one, without double accidentals. */
+    fun chord(quality: ChordQuality): Chord {
+        val candidates = ROOTS.filter { root ->
+            root != lastRoot && ChordBuilder.build(Chord(root, quality)).all { isSimple(it.note.name) }
+        }
+        val root = candidates.random(random)
+        lastRoot = root
+        return Chord(root, quality)
+    }
+
+    fun formula(
+        id: String,
+        concept: Concept,
+        quality: ChordQuality,
+        known: List<ChordQuality>,
+    ): ChoiceExercise {
+        val chord = chord(quality)
+        return choice(
+            id, concept, chord,
+            prompt = res(R.string.ask_formula, raw(chord.symbol)),
+            options = qualityOptions(quality, known).map {
+                Option(raw(it.formula), mixedUp(chord, Chord(chord.root, it)))
+            },
+            right = raw(quality.formula),
+            type = "formula",
+        )
+    }
+
+    /** From the keys to the symbol. */
+    fun symbol(
+        id: String,
+        concept: Concept,
+        quality: ChordQuality,
+        known: List<ChordQuality>,
+    ): ChoiceExercise {
+        val chord = chord(quality)
+        return choice(
+            id, concept, chord,
+            prompt = res(R.string.ask_symbol),
+            options = qualityOptions(quality, known).map {
+                Chord(chord.root, it).let { c -> Option(raw(c.symbol), mixedUp(chord, c)) }
+            },
+            right = raw(chord.symbol),
+            type = "symbol",
+        ).copy(shownChord = chord)
+    }
+
+    /** Which note plays the given role: the third, the fifth, the seventh… */
+    fun tone(id: String, concept: Concept, quality: ChordQuality, number: Int): ChoiceExercise {
+        val chord = chord(quality)
+        val tones = ChordBuilder.build(chord)
+        val target = tones.first { it.interval.number == number }
+        val root = tones.first().note
+        val variants = listOf(-1, 1).map {
+            root.up(Interval(number, target.interval.semitones + it)).name
+        }.filter(::isSimple)
+        val others = tones.map { it.note.name }.filter { it != target.note.name && it != chord.root }
+        val names = (listOf(target.note.name) + variants + others).distinct().take(4)
+        return choice(
+            id, concept, chord,
+            prompt = res(R.string.ask_tone, res(degreeName(number)), raw(chord.symbol)),
+            options = names.map { Option(raw(it.toString())) },
+            right = raw(target.note.name.toString()),
+            type = "tone$number",
+        )
+    }
+
+    private fun choice(
+        id: String,
+        concept: Concept,
+        chord: Chord,
+        prompt: Label,
+        options: List<Option>,
+        right: Label,
+        type: String,
+    ): ChoiceExercise {
+        val shuffled = options.shuffled(random)
+        return ChoiceExercise(
+            id = id,
+            concept = concept,
+            prompt = prompt,
+            options = shuffled,
+            correct = shuffled.indexOfFirst { it.label == right },
+            hint = res(chord.quality.hint),
+            explanation = explain(chord),
+            key = "$type:${chord.symbol}",
+        )
+    }
+
+    /** The right quality and up to three already introduced ones, closest first. */
+    private fun qualityOptions(right: ChordQuality, known: List<ChordQuality>): List<ChordQuality> =
+        listOf(right) + (known - right).shuffled(random)
+            .sortedByDescending { it.intervals.size == right.intervals.size }
+            .take(3)
+
+    private fun mixedUp(right: Chord, chosen: Chord): Label? =
+        if (right == chosen) null else res(R.string.wrong_chord, raw(chosen.symbol), notes(chosen))
+
+    companion object {
+        private val ROOTS = listOf("C", "D", "E", "F", "G", "A", "B", "Bb", "Eb", "Ab", "Db", "F#")
+            .map(NoteName::parse)
+
+        private fun isSimple(name: NoteName) =
+            abs(name.accidental) <= 1 && name !in ODD_NAMES
+
+        /** Correct but confusing at this level: they are white keys with an accidental. */
+        private val ODD_NAMES = listOf(
+            NoteName(Letter.E, 1), NoteName(Letter.B, 1), NoteName(Letter.F, -1), NoteName(Letter.C, -1),
+        )
+
+        fun notes(chord: Chord): Label = raw(ChordBuilder.names(chord).joinToString(" "))
+
+        fun explain(chord: Chord): Label = res(
+            R.string.explain_chord,
+            raw(chord.symbol),
+            notes(chord),
+            raw(chord.quality.formula),
+            res(chord.quality.hint),
+        )
+
+        fun degreeName(number: Int): Int = when (number) {
+            3 -> R.string.degree_third
+            5 -> R.string.degree_fifth
+            7 -> R.string.degree_seventh
+            else -> error("No name for degree $number")
+        }
+
+        val ChordQuality.hint: Int
+            get() = when (this) {
+                ChordQuality.MAJOR -> R.string.hint_major
+                ChordQuality.MINOR -> R.string.hint_minor
+                ChordQuality.DOMINANT_SEVENTH -> R.string.hint_dominant_seventh
+                ChordQuality.MAJOR_SEVENTH -> R.string.hint_major_seventh
+            }
+    }
+}

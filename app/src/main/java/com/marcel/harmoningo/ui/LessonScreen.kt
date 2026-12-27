@@ -1,0 +1,255 @@
+package com.marcel.harmoningo.ui
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.marcel.harmoningo.R
+import com.marcel.harmoningo.learning.ChoiceExercise
+import com.marcel.harmoningo.learning.Exercise
+import com.marcel.harmoningo.learning.Explanation
+import com.marcel.harmoningo.learning.Feedback
+import com.marcel.harmoningo.learning.Label
+import com.marcel.harmoningo.music.ChordBuilder
+import com.marcel.harmoningo.ui.components.ChordCard
+import com.marcel.harmoningo.ui.components.ListenButtons
+import com.marcel.harmoningo.ui.components.PianoKeyboard
+import com.marcel.harmoningo.ui.components.PianoLayout
+import com.marcel.harmoningo.ui.components.toneMarks
+
+@Composable
+fun Label.resolve(): String = when (this) {
+    is Label.Raw -> text
+    is Label.Res -> stringResource(id, *args.map { it.resolve() }.toTypedArray())
+}
+
+@Composable
+fun LessonScreen(ui: LessonUiState, viewModel: LessonViewModel, onExit: () -> Unit) {
+    val session = ui.session
+    Column(
+        Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding(),
+    ) {
+        LessonTopBar(session.index, session.lesson.activities.size, onExit)
+        val scroll = rememberScrollState()
+        LaunchedEffect(session.index) { scroll.scrollTo(0) }
+        LaunchedEffect(ui.feedback, ui.hintShown) {
+            if (ui.feedback != null || ui.hintShown) scroll.animateScrollTo(scroll.maxValue)
+        }
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(scroll)
+                .padding(horizontal = 20.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            when (val activity = session.current) {
+                is Explanation -> ExplanationContent(activity, viewModel)
+                is ChoiceExercise -> ChoiceContent(activity, ui, viewModel)
+                null -> Summary(ui)
+            }
+            (session.current as? Exercise)?.let { exercise ->
+                if (ui.hintShown && ui.feedback == null) Panel(exercise.hint.resolve())
+                ui.feedback?.let { FeedbackPanel(it, exercise) }
+            }
+        }
+        BottomActions(ui, viewModel, onExit)
+    }
+}
+
+@Composable
+private fun LessonTopBar(index: Int, total: Int, onExit: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(end = 20.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconButton(onClick = onExit) {
+            Icon(Icons.Rounded.Close, stringResource(R.string.lesson_exit))
+        }
+        val description = stringResource(
+            R.string.lesson_progress, (index + 1).coerceAtMost(total).toString(), total.toString(),
+        )
+        LinearProgressIndicator(
+            progress = { index / total.toFloat() },
+            modifier = Modifier.weight(1f).semantics { contentDescription = description },
+        )
+    }
+}
+
+@Composable
+private fun ExplanationContent(activity: Explanation, viewModel: LessonViewModel) {
+    Heading(activity.title.resolve())
+    Text(activity.body.resolve(), style = MaterialTheme.typography.bodyLarge)
+    activity.chords.forEach { chord ->
+        ChordCard(chord) {
+            ListenButtons(ChordBuilder.build(chord).map { it.note }, viewModel::play)
+        }
+    }
+}
+
+@Composable
+private fun ChoiceContent(
+    exercise: ChoiceExercise,
+    ui: LessonUiState,
+    viewModel: LessonViewModel,
+) {
+    Heading(exercise.prompt.resolve())
+    exercise.shownChord?.let { chord ->
+        val tones = ChordBuilder.build(chord)
+        PianoKeyboard(PianoLayout.rangeFor(tones.map { it.note.midi }), toneMarks(tones))
+    }
+    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        exercise.options.forEachIndexed { index, option ->
+            val selected = ui.selectedOption == index
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp)
+                    .testTag("option_$index")
+                    .selectable(
+                        selected = selected,
+                        enabled = !ui.session.currentResult.solved,
+                        role = Role.RadioButton,
+                        onClick = { viewModel.selectOption(index) },
+                    ),
+                shape = MaterialTheme.shapes.small,
+                color = if (selected) {
+                    MaterialTheme.colorScheme.secondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surface
+                },
+                border = BorderStroke(
+                    if (selected) 2.dp else 1.dp,
+                    if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                ),
+            ) {
+                Text(
+                    option.label.resolve(),
+                    Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun FeedbackPanel(feedback: Feedback, exercise: Exercise) {
+    val title =
+        stringResource(if (feedback.correct) R.string.lesson_correct else R.string.lesson_not_yet)
+    val body = if (feedback.correct) {
+        exercise.explanation.resolve()
+    } else {
+        // A wrong answer explains the difference without giving the solution away.
+        listOfNotNull(feedback.detail, exercise.hint).map { it.resolve() }.joinToString("\n")
+    }
+    Panel(body, title, isError = !feedback.correct)
+}
+
+@Composable
+private fun Panel(body: String, title: String? = null, isError: Boolean = false) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+        shape = MaterialTheme.shapes.medium,
+        color = if (isError) colors.errorContainer else colors.primaryContainer,
+        contentColor = if (isError) colors.onErrorContainer else colors.onPrimaryContainer,
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (title != null) Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(body, style = MaterialTheme.typography.bodyLarge)
+        }
+    }
+}
+
+@Composable
+private fun Summary(ui: LessonUiState) {
+    Heading(stringResource(R.string.lesson_finished))
+    Text(
+        stringResource(
+            R.string.lesson_summary,
+            ui.session.exerciseCount.toString(),
+            ui.session.firstTryCount.toString(),
+        ),
+        style = MaterialTheme.typography.bodyLarge,
+    )
+}
+
+@Composable
+private fun Heading(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.headlineSmall,
+        modifier = Modifier.semantics { heading() },
+    )
+}
+
+@Composable
+private fun BottomActions(ui: LessonUiState, viewModel: LessonViewModel, onExit: () -> Unit) {
+    val session = ui.session
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(20.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (session.current is Exercise && session.currentResult.attempts == 0 && !ui.hintShown) {
+            TextButton(onClick = viewModel::showHint) { Text(stringResource(R.string.lesson_hint)) }
+        }
+        Button(
+            modifier = Modifier.weight(1f).heightIn(min = 52.dp).testTag("primary"),
+            enabled = session.finished || session.canContinue ||
+                (ui.selectedOption != null && ui.feedback == null),
+            onClick = when {
+                session.finished -> onExit
+                session.canContinue -> viewModel::next
+                else -> viewModel::check
+            },
+        ) {
+            Text(
+                stringResource(
+                    when {
+                        session.finished -> R.string.lesson_back_home
+                        session.canContinue -> R.string.lesson_continue
+                        ui.feedback != null -> R.string.lesson_retry
+                        else -> R.string.lesson_check
+                    },
+                ),
+            )
+        }
+    }
+}

@@ -1,0 +1,79 @@
+package com.marcel.harmoningo.learning
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class LessonSessionTest {
+    private val start = LessonSession(SymbolLessons.create(LessonId.A02, seed = 7)).next()
+    private val exercise = start.current as ChoiceExercise
+    private val right = Answer.Choice(exercise.correct)
+    private val wrong = Answer.Choice((exercise.correct + 1) % exercise.options.size)
+
+    @Test
+    fun explanationsAreReadAndExercisesMustBeSolved() {
+        assertFalse(start.canContinue)
+        assertEquals(start, start.next())
+        val (solved, feedback) = start.submit(right)
+        assertTrue(feedback!!.correct)
+        assertEquals(start.index + 1, solved.next().index)
+    }
+
+    @Test
+    fun aCorrectedMistakeIsNotAFirstTry() {
+        val (failed, feedback) = start.submit(wrong)
+        assertFalse(feedback!!.correct)
+        assertFalse(failed.canContinue)
+        val (solved, _) = failed.submit(right)
+        assertEquals(ActivityResult(2, firstTryCorrect = false, solved = true), solved.currentResult)
+        assertEquals(1, solved.exerciseCount)
+        assertEquals(0, solved.firstTryCount)
+    }
+
+    @Test
+    fun checkingTwiceCountsOnce() {
+        val (solved, _) = start.submit(right)
+        val (again, feedback) = solved.submit(right)
+        assertNull(feedback)
+        assertEquals(solved, again)
+        assertEquals(1, again.currentResult.attempts)
+    }
+
+    @Test
+    fun aHintIsRecordedOnlyBeforeAnswering() {
+        val (helped, _) = start.useHint().submit(right)
+        assertTrue(helped.currentResult.helped)
+        assertEquals(0, helped.firstTryCount)
+        val (failed, _) = start.submit(wrong)
+        assertFalse(failed.useHint().currentResult.helped)
+    }
+
+    @Test
+    fun wholeLessonCanBeFinished() {
+        var session = LessonSession(SymbolLessons.create(LessonId.A02, seed = 3))
+        while (!session.finished) {
+            (session.current as? ChoiceExercise)?.let {
+                session = session.submit(Answer.Choice(it.correct)).first
+            }
+            session = session.next()
+        }
+        assertEquals(5, session.exerciseCount)
+        assertEquals(5, session.firstTryCount)
+    }
+
+    @Test
+    fun everySeedGivesDistinctOptionsAndOneRightAnswer() {
+        for (seed in 0L..300L) {
+            val lesson = SymbolLessons.create(LessonId.A02, seed)
+            assertEquals(lesson, SymbolLessons.create(LessonId.A02, seed))
+            assertEquals(lesson.activities.size, lesson.activities.map { it.id }.distinct().size)
+            lesson.activities.filterIsInstance<ChoiceExercise>().forEach {
+                assertTrue("${it.key} $seed", it.correct in it.options.indices)
+                assertTrue(it.options.size >= 2)
+                assertEquals(it.options.size, it.options.map { o -> o.label }.distinct().size)
+            }
+        }
+    }
+}

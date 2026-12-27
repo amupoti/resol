@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T06**.
-- Tasques d'aplicació completades: **4 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T07**.
+- Tasques d'aplicació completades: **5 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -92,9 +92,15 @@
   30 pulsacions seguides, aturada immediata i aturada en passar a segon pla.
 - **Pendent:** qualitat sonora, volum i desconnexió d'auriculars en un mòbil real.
 
+### T06 — 2026-12-27, verificada
+
+- 28 tests unitaris i 4 d'instrumentació passats; lint 0 errors.
+- Recorregut a l'emulador: explicació, pista, error amb explicació, correcció i sortida
+  amb enrere cap a Aprendre. 300 llavors comprovades: una resposta i opcions diferents.
+
 ## Següent acció exacta
 
-1. Continuar amb T06.
+1. Continuar amb T07.
 
 ## Protocol d'actualització al final d'una tasca
 

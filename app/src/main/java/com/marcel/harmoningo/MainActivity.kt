@@ -27,6 +27,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Shapes
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -46,7 +47,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.marcel.harmoningo.audio.SoundStep
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.marcel.harmoningo.data.SettingsRepository
 import com.marcel.harmoningo.model.AppLanguage
 import com.marcel.harmoningo.model.ThemePreference
@@ -55,6 +57,8 @@ import com.marcel.harmoningo.ui.AppUiState
 import com.marcel.harmoningo.ui.AppViewModel
 import com.marcel.harmoningo.ui.AppViewModelFactory
 import com.marcel.harmoningo.ui.LearningHomeScreen
+import com.marcel.harmoningo.ui.LessonScreen
+import com.marcel.harmoningo.ui.LessonViewModel
 import java.time.LocalTime
 
 class MainActivity : ComponentActivity() {
@@ -69,6 +73,9 @@ class MainActivity : ComponentActivity() {
         super.attachBaseContext(AppLanguageController.wrap(newBase))
     }
 
+    private val lessonViewModel: LessonViewModel by viewModels {
+        viewModelFactory { initializer { LessonViewModel(soundPlayer) } }
+    }
     private val soundPlayer get() = (application as HarmoningoApplication).soundPlayer
 
     override fun onStop() {
@@ -97,7 +104,7 @@ class MainActivity : ComponentActivity() {
                             recreate()
                         }
                     },
-                    onPlay = soundPlayer::play,
+                    lessonViewModel = lessonViewModel,
                     onRemindersEnabledChange = { enabled ->
                         if (
                             !enabled ||
@@ -212,13 +219,21 @@ private enum class Tab { LEARN, SETTINGS }
 private fun HarmoningoApp(
     state: AppUiState,
     onLanguageChange: (AppLanguage) -> Unit,
-    onPlay: (List<SoundStep>) -> Unit,
+    lessonViewModel: LessonViewModel,
     onRemindersEnabledChange: (Boolean) -> Unit,
     onReminderTimeChange: (Int, LocalTime) -> Unit,
     onThemePreferenceChange: (ThemePreference) -> Unit,
 ) {
     var tab by rememberSaveable { mutableStateOf(Tab.LEARN) }
     BackHandler(enabled = tab != Tab.LEARN) { tab = Tab.LEARN }
+    val lesson by lessonViewModel.state.collectAsStateWithLifecycle()
+    lesson?.let { ui ->
+        BackHandler { lessonViewModel.close() }
+        Surface(color = MaterialTheme.colorScheme.background) {
+            LessonScreen(ui, lessonViewModel, onExit = lessonViewModel::close)
+        }
+        return
+    }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
@@ -243,7 +258,7 @@ private fun HarmoningoApp(
     ) { padding ->
         Box(modifier = Modifier.fillMaxSize().padding(padding)) {
             when (tab) {
-                Tab.LEARN -> LearningHomeScreen(onPlay)
+                Tab.LEARN -> LearningHomeScreen(onOpenLesson = { lessonViewModel.open(it) })
                 Tab.SETTINGS -> SettingsScreen(
                     settings = state.reminderSettings,
                     themePreference = state.themePreference,

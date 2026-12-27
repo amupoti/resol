@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="a02_name">C7 and Cmaj7</string>
+    <string name="a02_goal">Change and explain the right seventh</string>
+    <string name="a02_intro_title">Just one note apart</string>
+    <string name="a02_intro_body">C7 and Cmaj7 share C, E and G. Only the fourth note changes, the seventh: Bb in C7 and B in Cmaj7. Listen and compare them.</string>
+    <string name="a02_rule_title">What “maj” tells you</string>
+    <string name="a02_rule_body">“maj” is about the seventh, not the third. The triad is major in both cases.\n\n7 → minor seventh, 2 semitones below the upper root.\nmaj7 → major seventh, only 1 semitone below.</string>
+</resources>
