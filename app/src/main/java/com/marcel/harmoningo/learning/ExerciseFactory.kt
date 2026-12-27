@@ -18,6 +18,8 @@ class ExerciseFactory(private val random: Random) {
 
     fun <T> pick(from: List<T>): T = from.random(random)
 
+    fun <T> shuffle(items: List<T>): List<T> = items.shuffled(random)
+
     /** A comfortable root, different from the previous one, without double accidentals. */
     fun chord(quality: ChordQuality): Chord {
         val candidates = ROOTS.filter { root ->
@@ -122,6 +124,54 @@ class ExerciseFactory(private val random: Random) {
         )
     }
 
+    /** A triad with its third or its fifth in the bass. */
+    private fun inversion(quality: ChordQuality): Chord {
+        val chord = chord(quality)
+        val bass = ChordBuilder.build(chord).drop(1).random(random).note.name
+        return chord.copy(bass = bass)
+    }
+
+    /** Asks for the lowest note, or for the root, of a slash chord. */
+    fun slashNote(id: String, concept: Concept, askBass: Boolean): ChoiceExercise {
+        val chord = inversion(pick(TRIADS))
+        val right = if (askBass) chord.bass!! else chord.root
+        return choice(
+            id, concept, chord,
+            prompt = res(if (askBass) R.string.ask_bass else R.string.ask_root, raw(chord.symbol)),
+            options = ChordBuilder.names(chord).map { Option(raw(it)) },
+            right = raw(right.toString()),
+            type = if (askBass) "bass" else "root",
+        ).copy(hint = res(R.string.hint_slash))
+    }
+
+    /** Same notes, different lowest one: which symbol is it? */
+    fun slashSymbol(id: String, concept: Concept): ChoiceExercise {
+        val chord = inversion(pick(TRIADS))
+        val plain = chord.copy(bass = null)
+        val symbols = listOf(plain) +
+            ChordBuilder.build(plain).drop(1).map { plain.copy(bass = it.note.name) }
+        return choice(
+            id, concept, chord,
+            prompt = res(R.string.ask_symbol),
+            options = symbols.map { Option(raw(it.symbol)) },
+            right = raw(chord.symbol),
+            type = "slash",
+        ).copy(shownChord = chord, hint = res(R.string.hint_slash))
+    }
+
+    fun slashKeys(id: String, concept: Concept): KeysExercise {
+        val chord = inversion(pick(TRIADS))
+        return KeysExercise(
+            id = id,
+            concept = concept,
+            prompt = res(R.string.ask_keys, raw(chord.symbol)),
+            chord = chord,
+            hint = res(R.string.hint_slash),
+            explanation = explain(chord),
+            key = "keys:${chord.symbol}",
+        )
+    }
+
     private fun choice(
         id: String,
         concept: Concept,
@@ -154,6 +204,7 @@ class ExerciseFactory(private val random: Random) {
         if (right == chosen) null else res(R.string.wrong_chord, raw(chosen.symbol), notes(chosen))
 
     companion object {
+        private val TRIADS = listOf(ChordQuality.MAJOR, ChordQuality.MINOR)
         private val ROOTS = listOf("C", "D", "E", "F", "G", "A", "B", "Bb", "Eb", "Ab", "Db", "F#")
             .map(NoteName::parse)
 
@@ -167,7 +218,15 @@ class ExerciseFactory(private val random: Random) {
 
         fun notes(chord: Chord): Label = raw(ChordBuilder.names(chord).joinToString(" "))
 
-        fun explain(chord: Chord): Label = res(
+        fun explain(chord: Chord): Label = if (chord.bass != null) {
+            res(
+                R.string.explain_slash,
+                raw(chord.symbol),
+                raw(chord.copy(bass = null).symbol),
+                raw(chord.bass.toString()),
+                notes(chord),
+            )
+        } else res(
             R.string.explain_chord,
             raw(chord.symbol),
             notes(chord),

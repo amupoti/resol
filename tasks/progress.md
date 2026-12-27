@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T14**.
-- Tasques d'aplicació completades: **12 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T15**.
+- Tasques d'aplicació completades: **13 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -147,9 +147,15 @@
 - La novena queda una octava per sobre de la segona i Badd9 (fins a C#6) es veu sencer
   a 328 dp. Les lliçons contrasten add9 amb sus2 i maj7.
 
+### T14 — 2026-12-27, verificada
+
+- 66 tests unitaris i 9 d'instrumentació passats; lint 0 errors.
+- C/E amb E al baix és correcte; les mateixes notes amb C al baix, no, i es diu que falla
+  el baix. El repàs cobreix sempre els nou conceptes de l'itinerari A.
+
 ## Següent acció exacta
 
-1. Continuar amb T14.
+1. Continuar amb T15.
 
 ## Protocol d'actualització al final d'una tasca
 

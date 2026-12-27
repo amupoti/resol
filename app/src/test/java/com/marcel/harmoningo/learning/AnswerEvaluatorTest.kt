@@ -37,6 +37,19 @@ class AnswerEvaluatorTest {
     }
 
     @Test
+    fun aSlashChordNeedsItsBassAndAPlainOneDoesNot() {
+        val chord = Chord(NoteName.parse("C"), ChordQuality.MAJOR, NoteName.parse("E"))
+        val cOverE = c7.copy(chord = chord)
+        assertTrue(check(cOverE, 64, 67, 72).correct)
+        assertTrue(check(cOverE, 64, 72, 79).correct)
+        val rootPosition = check(cOverE, 60, 64, 67)
+        assertFalse(rootPosition.correct)
+        assertTrue(rootPosition.extraKeys.isEmpty())
+        assertFalse(check(cOverE, 64, 67).correct)
+        assertTrue(check(exercise("C", ChordQuality.MAJOR), 64, 67, 72).correct)
+    }
+
+    @Test
     fun pressingEverythingIsWrong() {
         assertFalse(check(c7, *(60..83).toList().toIntArray()).correct)
     }

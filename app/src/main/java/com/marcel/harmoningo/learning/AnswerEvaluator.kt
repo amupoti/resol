@@ -15,6 +15,7 @@ object AnswerEvaluator {
     /**
      * Compares pitch classes: the octave and repeated notes do not matter, and on
      * a keyboard C# and Db are the same key. Any foreign note makes it wrong.
+     * Only slash chords care about the order, and only about the lowest note.
      */
     private fun keys(exercise: KeysExercise, midis: Set<Int>): Feedback {
         val tones = ChordBuilder.build(exercise.chord)
@@ -29,6 +30,10 @@ object AnswerEvaluator {
                 add(res(R.string.keys_missing, Label.Joined(roles, ", ")))
             }
             if (extra.isNotEmpty()) add(res(R.string.keys_extra, raw(extra.size.toString())))
+            val bass = exercise.chord.bass
+            if (isEmpty() && bass != null && midis.min().mod(12) != bass.pitchClass) {
+                add(res(R.string.keys_wrong_bass))
+            }
         }
         return Feedback(
             correct = details.isEmpty(),

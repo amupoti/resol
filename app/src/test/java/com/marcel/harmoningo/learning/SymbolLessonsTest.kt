@@ -13,7 +13,7 @@ class SymbolLessonsTest {
         for (id in ids) for (seed in 0L..150L) {
             val lesson = SymbolLessons.create(id, seed)
             val where = "$id seed $seed"
-            assertTrue(where, lesson.activities.first() is Explanation || id == LAST_REVIEW)
+            assertTrue(where, lesson.activities.first() is Explanation)
             assertEquals(where, lesson.activities.size, lesson.activities.map { it.id }.toSet().size)
             val exercises = lesson.activities.filterIsInstance<Exercise>()
             assertTrue(where, exercises.size in 5..12)
@@ -39,7 +39,12 @@ class SymbolLessonsTest {
         }
     }
 
-    private companion object {
-        val LAST_REVIEW = LessonId.entries.find { it.name == "A10" }
+    @Test
+    fun theReviewCoversEveryConceptOfTheItinerary() {
+        for (seed in 0L..40L) {
+            val concepts = SymbolLessons.create(LessonId.A10, seed).activities
+                .filterIsInstance<Exercise>().map { it.concept }.toSet()
+            assertEquals(SymbolLessons.CONCEPT_QUALITIES.keys + Concept.INVERSION, concepts)
+        }
     }
 }

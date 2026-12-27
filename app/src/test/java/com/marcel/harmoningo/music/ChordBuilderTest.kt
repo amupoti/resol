@@ -51,6 +51,21 @@ class ChordBuilderTest {
     }
 
     @Test
+    fun inversionsKeepTheNotesAndChangeTheBass() {
+        val c = NoteName.parse("C")
+        val first = Chord(c, ChordQuality.MAJOR, NoteName.parse("E"))
+        assertEquals("C/E", first.symbol)
+        assertEquals(listOf(64, 67, 72), ChordBuilder.build(first).map { it.note.midi })
+        assertEquals(listOf("3", "5", "1"), ChordBuilder.build(first).map { it.interval.label })
+        val second = Chord(c, ChordQuality.MINOR, NoteName.parse("G"))
+        assertEquals("Cm/G", second.symbol)
+        assertEquals(listOf(67, 72, 75), ChordBuilder.build(second).map { it.note.midi })
+        assertThrows(IllegalArgumentException::class.java) {
+            ChordBuilder.build(Chord(c, ChordQuality.MAJOR, NoteName.parse("D")))
+        }
+    }
+
+    @Test
     fun spellsOtherRootsByLetter() {
         assertChord("D", ChordQuality.MAJOR, "D", "D F# A")
         assertChord("F", ChordQuality.MINOR, "Fm", "F Ab C")

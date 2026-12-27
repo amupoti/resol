@@ -122,4 +122,10 @@
     <string name="degree_second">second</string>
     <string name="degree_fourth">fourth</string>
     <string name="degree_ninth">ninth</string>
+    <string name="ask_bass">What is the lowest note of %1$s?</string>
+    <string name="ask_root">What is the root of %1$s?</string>
+    <string name="hint_slash">The chord comes before the slash; after it, the note at the very bottom.</string>
+    <string name="explain_slash">%1$s is the chord %2$s with %3$s in the bass. From low to high: %4$s.</string>
+    <string name="keys_wrong_bass">The notes are right, but the lowest one is not what the symbol asks for.</string>
+    <string name="keys_help_bass">Here the leftmost note matters. Swipe to see more keys.</string>
 </resources>

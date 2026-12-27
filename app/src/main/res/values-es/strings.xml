@@ -122,4 +122,10 @@
     <string name="degree_second">segunda</string>
     <string name="degree_fourth">cuarta</string>
     <string name="degree_ninth">novena</string>
+    <string name="ask_bass">¿Cuál es la nota más grave de %1$s?</string>
+    <string name="ask_root">¿Cuál es la fundamental de %1$s?</string>
+    <string name="hint_slash">Antes de la barra está el acorde; después, la nota que va abajo del todo.</string>
+    <string name="explain_slash">%1$s es el acorde %2$s con %3$s en el bajo. De grave a agudo: %4$s.</string>
+    <string name="keys_wrong_bass">Las notas son correctas, pero la más grave no es la que pide el símbolo.</string>
+    <string name="keys_help_bass">Aquí importa qué nota queda más a la izquierda. Desliza para ver más teclas.</string>
 </resources>

@@ -33,4 +33,12 @@
     <string name="a08_goal">Entender add9 y distinguirlo de sus2 y de las séptimas</string>
     <string name="a08_intro_title">Añadir no es sustituir</string>
     <string name="a08_intro_body">Cadd9 es C, E, G con una D arriba. La D es la novena: la segunda, una octava más arriba.\n\nEn Csus2 también hay D, pero ha echado a la E. Y add9 no lleva séptima: si la hubiera, el símbolo sería otro.</string>
+    <string name="a09_name">Bajo e inversiones</string>
+    <string name="a09_goal">Interpretar un símbolo con barra, como C/E</string>
+    <string name="a09_intro_title">La barra habla del bajo</string>
+    <string name="a09_intro_body">C/E es el acorde C con la E abajo del todo. Las notas son las mismas, C, E y G, pero ahora la más grave es E.\n\nLa fundamental sigue siendo C. La fundamental da nombre al acorde; el bajo es solo la nota que suena más abajo.</string>
+    <string name="a10_name">Repaso de lectura</string>
+    <string name="a10_goal">Resolver todos los símbolos con otras fundamentales</string>
+    <string name="a10_intro_title">Lee el símbolo por partes</string>
+    <string name="a10_intro_body">1. La letra: la fundamental.\n2. La tríada: nada, m, dim, aug o sus.\n3. La séptima: 7, maj7 o ninguna.\n4. Notas añadidas y bajo: add9, /E.\n\nAhora lo mezclamos todo.</string>
 </resources>

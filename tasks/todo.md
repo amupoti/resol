@@ -274,7 +274,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
   i contrast explícit entre afegir una nota i substituir-ne una.
 - **Mida:** M.
 
-### [ ] T14 — Ensenyar inversions i completar el repàs de símbols
+### [x] T14 — Ensenyar inversions i completar el repàs de símbols
 
 - **Objectiu:** lliçons A09–A10 amb criteri de baix explícit.
 - **Dependències:** T13.

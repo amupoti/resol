@@ -126,4 +126,10 @@
     <string name="degree_second">segona</string>
     <string name="degree_fourth">quarta</string>
     <string name="degree_ninth">novena</string>
+    <string name="ask_bass">Quina és la nota més greu de %1$s?</string>
+    <string name="ask_root">Quina és la fonamental de %1$s?</string>
+    <string name="hint_slash">Abans de la barra hi ha l\'acord; després, la nota que va a baix de tot.</string>
+    <string name="explain_slash">%1$s és l\'acord %2$s amb %3$s al baix. De greu a agut: %4$s.</string>
+    <string name="keys_wrong_bass">Les notes són correctes, però la més greu no és la que demana el símbol.</string>
+    <string name="keys_help_bass">Aquí compta quina nota queda més a l\'esquerra. Llisca per veure més tecles.</string>
 </resources>

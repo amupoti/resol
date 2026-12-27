@@ -226,7 +226,9 @@ private fun KeysContent(exercise: KeysExercise, ui: LessonUiState, viewModel: Le
     }
     PianoKeyboard(ANSWER_RANGE, marks, onToggle = viewModel::toggleKey)
     Text(
-        stringResource(R.string.keys_help),
+        stringResource(
+            if (exercise.chord.bass == null) R.string.keys_help else R.string.keys_help_bass,
+        ),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.secondary,
     )

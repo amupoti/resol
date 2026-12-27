@@ -19,8 +19,9 @@ enum class ChordQuality(val suffix: String, vararg val intervals: Interval) {
     val formula: String get() = intervals.joinToString(" – ") { it.label }
 }
 
-data class Chord(val root: NoteName, val quality: ChordQuality) {
-    val symbol: String get() = "$root${quality.suffix}"
+/** [bass] is the lowest note when it is not the root, as in C/E. */
+data class Chord(val root: NoteName, val quality: ChordQuality, val bass: NoteName? = null) {
+    val symbol: String get() = "$root${quality.suffix}" + if (bass != null) "/$bass" else ""
 }
 
 /** A sounding note together with its role in the chord. */

@@ -74,6 +74,8 @@ object SymbolLessons {
                 examples = listOf(ADDED_NINTH, SUSPENDED_SECOND), number = 9,
                 ear = listOf(ADDED_NINTH, MAJOR, MAJOR_SEVENTH),
             )
+            LessonId.A09 -> inversions(make)
+            LessonId.A10 -> review(make)
         }
         return Lesson(
             id = id,
@@ -118,6 +120,57 @@ object SymbolLessons {
             RealPianoPractice("piano", examples.map { Chord(NoteName(examplesRoot), it) }),
         )
     }
+
+    private fun inversions(make: ExerciseFactory): List<Activity> {
+        val concept = Concept.INVERSION
+        val c = NoteName(Letter.C)
+        val examples = listOf(Chord(c, MAJOR), Chord(c, MAJOR, bass = NoteName(Letter.E)))
+        return listOf(
+            Explanation(
+                "intro", res(R.string.a09_intro_title), res(R.string.a09_intro_body), examples,
+            ),
+            make.slashNote("bass", concept, askBass = true),
+            make.slashNote("root", concept, askBass = false),
+            make.slashSymbol("symbol", concept),
+            make.slashKeys("keys1", concept),
+            make.slashSymbol("symbol2", concept),
+            make.slashKeys("keys2", concept),
+            RealPianoPractice("piano", examples),
+        )
+    }
+
+    /** Every concept of the itinerary once, with other roots and in another order. */
+    private fun review(make: ExerciseFactory): List<Activity> {
+        val reading = CONCEPT_QUALITIES.entries.mapIndexed { index, (concept, qualities) ->
+            val quality = make.pick(qualities)
+            when ((index + make.pick(listOf(0, 1, 2))) % 3) {
+                0 -> make.keys("r_$concept", concept, quality)
+                1 -> make.symbol("r_$concept", concept, quality, ChordQuality.entries)
+                else -> make.formula("r_$concept", concept, quality, ChordQuality.entries)
+            }
+        } + make.slashKeys("r_INVERSION", Concept.INVERSION)
+        return listOf(
+            Explanation("intro", res(R.string.a10_intro_title), res(R.string.a10_intro_body)),
+        ) + make.shuffle(reading) + listOf(
+            make.ear("ear1", Concept.SEVENTHS, make.pick(SEVENTHS), SEVENTHS),
+            make.ear("ear2", Concept.TRIADS, make.pick(TRIADS), TRIADS),
+        )
+    }
+
+    private val TRIADS = listOf(MAJOR, MINOR)
+    private val SEVENTHS = listOf(DOMINANT_SEVENTH, MAJOR_SEVENTH)
+
+    /** The qualities that each concept practises. */
+    val CONCEPT_QUALITIES: Map<Concept, List<ChordQuality>> = linkedMapOf(
+        Concept.TRIADS to TRIADS,
+        Concept.SEVENTHS to SEVENTHS,
+        Concept.MINOR_SEVENTH to listOf(MINOR_SEVENTH),
+        Concept.DIMINISHED to listOf(DIMINISHED),
+        Concept.AUGMENTED to listOf(AUGMENTED),
+        Concept.HALF_AND_FULL_DIMINISHED to listOf(HALF_DIMINISHED, DIMINISHED_SEVENTH),
+        Concept.SUSPENDED to listOf(SUSPENDED_SECOND, SUSPENDED_FOURTH),
+        Concept.ADDED_NOTE to listOf(ADDED_NINTH),
+    )
 
     private fun triads(make: ExerciseFactory): List<Activity> {
         val known = listOf(MAJOR, MINOR)

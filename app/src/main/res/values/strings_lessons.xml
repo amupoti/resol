@@ -33,4 +33,12 @@
     <string name="a08_goal">Entendre add9 i diferenciar-lo de sus2 i de les setenes</string>
     <string name="a08_intro_title">Afegir no és substituir</string>
     <string name="a08_intro_body">Cadd9 és C, E, G amb una D a dalt. La D és la novena: la segona, una octava més amunt.\n\nA Csus2 també hi ha D, però ha fet fora la E. I add9 no porta setena: si n\'hi hagués, el símbol seria un altre.</string>
+    <string name="a09_name">Baix i inversions</string>
+    <string name="a09_goal">Interpretar un símbol amb barra, com C/E</string>
+    <string name="a09_intro_title">La barra parla del baix</string>
+    <string name="a09_intro_body">C/E és l\'acord C amb la E a baix de tot. Les notes són les mateixes, C, E i G, però ara la més greu és E.\n\nLa fonamental continua sent C. La fonamental dona nom a l\'acord; el baix és només la nota que sona més avall.</string>
+    <string name="a10_name">Repàs de lectura</string>
+    <string name="a10_goal">Resoldre tots els símbols amb altres fonamentals</string>
+    <string name="a10_intro_title">Llegeix el símbol per parts</string>
+    <string name="a10_intro_body">1. La lletra: la fonamental.\n2. La tríada: res, m, dim, aug o sus.\n3. La setena: 7, maj7 o cap.\n4. Notes afegides i baix: add9, /E.\n\nAra ho barregem tot.</string>
 </resources>

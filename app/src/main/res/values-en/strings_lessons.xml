@@ -33,4 +33,12 @@
     <string name="a08_goal">Understand add9 and tell it from sus2 and sevenths</string>
     <string name="a08_intro_title">Adding is not replacing</string>
     <string name="a08_intro_body">Cadd9 is C, E, G with a D on top. That D is the ninth: the second, one octave higher.\n\nCsus2 has a D too, but it pushed the E out. And add9 has no seventh: with one, the symbol would be different.</string>
+    <string name="a09_name">Bass and inversions</string>
+    <string name="a09_goal">Read a slash symbol such as C/E</string>
+    <string name="a09_intro_title">The slash is about the bass</string>
+    <string name="a09_intro_body">C/E is the chord C with E at the very bottom. The notes are the same, C, E and G, but now the lowest one is E.\n\nThe root is still C. The root names the chord; the bass is simply the lowest sounding note.</string>
+    <string name="a10_name">Reading review</string>
+    <string name="a10_goal">Work out every symbol on other roots</string>
+    <string name="a10_intro_title">Read the symbol piece by piece</string>
+    <string name="a10_intro_body">1. The letter: the root.\n2. The triad: nothing, m, dim, aug or sus.\n3. The seventh: 7, maj7 or none.\n4. Added notes and bass: add9, /E.\n\nNow everything is mixed.</string>
 </resources>
