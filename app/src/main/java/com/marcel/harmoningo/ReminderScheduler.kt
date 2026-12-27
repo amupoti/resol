@@ -92,7 +92,9 @@ private fun showReminderNotification(context: Context) {
         return
     }
     createNotificationChannel(context)
+    // Reuses the open screen instead of stacking a second one over a lesson.
     val intent = Intent(context, MainActivity::class.java)
+        .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     val pendingIntent = PendingIntent.getActivity(
         context,
         0,

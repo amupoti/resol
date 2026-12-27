@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T07**.
-- Tasques d'aplicació completades: **5 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T08**.
+- Tasques d'aplicació completades: **6 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -98,9 +98,19 @@
 - Recorregut a l'emulador: explicació, pista, error amb explicació, correcció i sortida
   amb enrere cap a Aprendre. 300 llavors comprovades: una resposta i opcions diferents.
 
+### T07 — 2026-12-27, verificada
+
+- 42 tests unitaris i 5 d'instrumentació passats; lint 0 errors.
+- Provats: fitxer malmès, buit, de format futur i antic, escriptura interrompuda, error
+  de disc, rotació, mort del procés a mitja lliçó i obertura des d'un recordatori.
+- Els 5 nivells i dates de repàs (0–3; 1, 3 i 7 dies) ja s'apliquen en respondre.
+- Les suites s'executen en un emulador temporal aïllat (360 dp, API 37, adb al port
+  5038), perquè l'usuari fa servir `Medium_Phone` des d'Android Studio i la suite hi
+  desinstal·laria l'app.
+
 ## Següent acció exacta
 
-1. Continuar amb T07.
+1. Continuar amb T08.
 
 ## Protocol d'actualització al final d'una tasca
 

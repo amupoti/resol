@@ -154,7 +154,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
   garantir que tornar a prémer «Comprovar» no duplica el resultat.
 - **Mida:** M; dividir integració de pantalla i motor si cal.
 
-### [ ] T07 — Recuperar una lliçó interrompuda
+### [x] T07 — Recuperar una lliçó interrompuda
 
 - **Objectiu:** progrés local segur des de la primera lliçó útil.
 - **Dependències:** T06.

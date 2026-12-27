@@ -1,5 +1,7 @@
 package com.marcel.harmoningo.learning
 
+import kotlinx.serialization.Serializable
+
 sealed interface Answer {
     data class Choice(val option: Int) : Answer
 }
@@ -7,6 +9,7 @@ sealed interface Answer {
 data class Feedback(val correct: Boolean, val detail: Label?)
 
 /** The first answer is kept apart: finishing an activity is not mastering it. */
+@Serializable
 data class ActivityResult(
     val attempts: Int = 0,
     val firstTryCorrect: Boolean = false,
@@ -17,6 +20,7 @@ data class ActivityResult(
 /** Immutable state of one run through a lesson. */
 data class LessonSession(
     val lesson: Lesson,
+    val seed: Long,
     val index: Int = 0,
     val results: Map<String, ActivityResult> = emptyMap(),
 ) {
@@ -51,5 +55,33 @@ data class LessonSession(
         return copy(results = results + (exercise.id to currentResult.copy(helped = true)))
     }
 
+    /** How the first answer counts for the mastery of its concept. */
+    val firstOutcome: Outcome
+        get() = when {
+            !currentResult.firstTryCorrect -> Outcome.WRONG
+            currentResult.helped -> Outcome.HELPED
+            else -> Outcome.CORRECT
+        }
+
+    fun save() = SavedSession(
+        lesson.id.name, lesson.contentVersion, seed, index, results, questions(lesson),
+    )
+
     fun next(): LessonSession = if (canContinue) copy(index = index + 1) else this
+
+    companion object {
+        fun start(id: LessonId, seed: Long) = LessonSession(SymbolLessons.create(id, seed), seed)
+
+        /** Null when the content has changed and the same questions no longer exist. */
+        fun restore(saved: SavedSession): LessonSession? {
+            val id = LessonId.entries.find { it.name == saved.lessonId } ?: return null
+            val lesson = SymbolLessons.create(id, saved.seed)
+            val same = lesson.contentVersion == saved.contentVersion &&
+                questions(lesson) == saved.questions && saved.index in lesson.activities.indices
+            return if (same) LessonSession(lesson, saved.seed, saved.index, saved.results) else null
+        }
+
+        private fun questions(lesson: Lesson) =
+            lesson.activities.map { if (it is Exercise) "${it.id}=${it.key}" else it.id }
+    }
 }

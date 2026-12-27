@@ -16,14 +16,24 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.marcel.harmoningo.R
+import com.marcel.harmoningo.data.LearningProgressRepository
 import com.marcel.harmoningo.learning.LessonId
 
 @Composable
-fun LearningHomeScreen(onOpenLesson: (LessonId) -> Unit, modifier: Modifier = Modifier) {
+fun LearningHomeScreen(
+    repository: LearningProgressRepository,
+    onOpenLesson: (LessonId) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val progress by repository.progress.collectAsStateWithLifecycle()
+    val saveFailed by repository.saveFailed.collectAsStateWithLifecycle()
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -41,6 +51,15 @@ fun LearningHomeScreen(onOpenLesson: (LessonId) -> Unit, modifier: Modifier = Mo
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.secondary,
             )
+        }
+        if (repository.startedFromUnreadableFile || saveFailed) {
+            item {
+                Notice(
+                    stringResource(
+                        if (saveFailed) R.string.progress_save_failed else R.string.progress_unreadable,
+                    ),
+                )
+            }
         }
         item {
             Surface(
@@ -76,11 +95,31 @@ fun LearningHomeScreen(onOpenLesson: (LessonId) -> Unit, modifier: Modifier = Mo
                         color = MaterialTheme.colorScheme.secondary,
                     )
                     Spacer(Modifier.height(12.dp))
-                    Button(onClick = { onOpenLesson(LessonId.A02) }) {
-                        Text(stringResource(R.string.lesson_start))
+                    Button(
+                        onClick = { onOpenLesson(LessonId.A02) },
+                        modifier = Modifier.testTag("open_A02"),
+                    ) {
+                        val status = when {
+                            progress.session?.lessonId == LessonId.A02.name -> R.string.lesson_resume
+                            progress.isCompleted(LessonId.A02) -> R.string.lesson_repeat
+                            else -> R.string.lesson_start
+                        }
+                        Text(stringResource(status))
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun Notice(text: String) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.errorContainer,
+        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        shape = MaterialTheme.shapes.medium,
+    ) {
+        Text(text, Modifier.padding(16.dp), style = MaterialTheme.typography.bodyLarge)
     }
 }

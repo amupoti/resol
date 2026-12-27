@@ -49,6 +49,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.marcel.harmoningo.data.LearningProgressRepository
 import com.marcel.harmoningo.data.SettingsRepository
 import com.marcel.harmoningo.model.AppLanguage
 import com.marcel.harmoningo.model.ThemePreference
@@ -74,8 +75,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private val lessonViewModel: LessonViewModel by viewModels {
-        viewModelFactory { initializer { LessonViewModel(soundPlayer) } }
+        viewModelFactory { initializer { LessonViewModel(soundPlayer, progressRepository) } }
     }
+    private val progressRepository get() =
+        (application as HarmoningoApplication).progressRepository
     private val soundPlayer get() = (application as HarmoningoApplication).soundPlayer
 
     override fun onStop() {
@@ -105,6 +108,7 @@ class MainActivity : ComponentActivity() {
                         }
                     },
                     lessonViewModel = lessonViewModel,
+                    progress = progressRepository,
                     onRemindersEnabledChange = { enabled ->
                         if (
                             !enabled ||
@@ -220,6 +224,7 @@ private fun HarmoningoApp(
     state: AppUiState,
     onLanguageChange: (AppLanguage) -> Unit,
     lessonViewModel: LessonViewModel,
+    progress: LearningProgressRepository,
     onRemindersEnabledChange: (Boolean) -> Unit,
     onReminderTimeChange: (Int, LocalTime) -> Unit,
     onThemePreferenceChange: (ThemePreference) -> Unit,
@@ -258,7 +263,10 @@ private fun HarmoningoApp(
     ) { padding ->
         Box(modifier = Modifier.fillMaxSize().padding(padding)) {
             when (tab) {
-                Tab.LEARN -> LearningHomeScreen(onOpenLesson = { lessonViewModel.open(it) })
+                Tab.LEARN -> LearningHomeScreen(
+                    repository = progress,
+                    onOpenLesson = { lessonViewModel.open(it) },
+                )
                 Tab.SETTINGS -> SettingsScreen(
                     settings = state.reminderSettings,
                     themePreference = state.themePreference,

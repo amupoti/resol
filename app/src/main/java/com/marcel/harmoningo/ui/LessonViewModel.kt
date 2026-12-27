@@ -3,11 +3,14 @@ package com.marcel.harmoningo.ui
 import androidx.lifecycle.ViewModel
 import com.marcel.harmoningo.audio.SoundPlayer
 import com.marcel.harmoningo.audio.SoundStep
+import com.marcel.harmoningo.data.LearningProgressRepository
 import com.marcel.harmoningo.learning.Answer
+import com.marcel.harmoningo.learning.Exercise
 import com.marcel.harmoningo.learning.Feedback
 import com.marcel.harmoningo.learning.LessonId
 import com.marcel.harmoningo.learning.LessonSession
-import com.marcel.harmoningo.learning.SymbolLessons
+import com.marcel.harmoningo.learning.Modality
+import java.time.LocalDate
 import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,14 +22,24 @@ data class LessonUiState(
     val hintShown: Boolean = false,
 )
 
-class LessonViewModel(private val player: SoundPlayer) : ViewModel() {
+class LessonViewModel(
+    private val player: SoundPlayer,
+    private val repository: LearningProgressRepository,
+    private val today: () -> LocalDate = LocalDate::now,
+) : ViewModel() {
     private val _state = MutableStateFlow<LessonUiState?>(null)
 
     /** Null while no lesson is open. */
     val state: StateFlow<LessonUiState?> = _state
 
+    /** Resumes the interrupted session of this lesson, or starts a new one. */
     fun open(id: LessonId, seed: Long = Random.nextLong()) {
-        _state.value = LessonUiState(LessonSession(SymbolLessons.create(id, seed)))
+        val session = repository.progress.value.session
+            ?.takeIf { it.lessonId == id.name }
+            ?.let(LessonSession::restore)
+            ?: LessonSession.start(id, seed)
+        _state.value = LessonUiState(session)
+        repository.update { it.copy(session = session.save()) }
     }
 
     fun close() {
@@ -43,15 +56,34 @@ class LessonViewModel(private val player: SoundPlayer) : ViewModel() {
     fun check() = update { ui ->
         val answer = ui.selectedOption?.let { Answer.Choice(it) } ?: return@update ui
         val (session, feedback) = ui.session.submit(answer)
-        if (feedback == null) ui else ui.copy(session = session, feedback = feedback)
+        if (feedback == null) return@update ui
+        val exercise = session.current as Exercise
+        repository.update { progress ->
+            val saved = progress.copy(session = session.save())
+            if (session.currentResult.attempts > 1) return@update saved
+            saved.recordAnswer(exercise.concept, Modality.THEORY, session.firstOutcome, today())
+        }
+        ui.copy(session = session, feedback = feedback)
     }
 
-    fun showHint() = update { it.copy(session = it.session.useHint(), hintShown = true) }
+    fun showHint() = update { ui ->
+        val session = ui.session.useHint()
+        repository.update { it.copy(session = session.save()) }
+        ui.copy(session = session, hintShown = true)
+    }
 
     fun next() = update { ui ->
         if (!ui.session.canContinue) return@update ui
         player.stop()
-        LessonUiState(ui.session.next())
+        val session = ui.session.next()
+        repository.update {
+            if (session.finished) {
+                it.recordCompletion(session).copy(session = null)
+            } else {
+                it.copy(session = session.save())
+            }
+        }
+        LessonUiState(session)
     }
 
     private inline fun update(change: (LessonUiState) -> LessonUiState) {

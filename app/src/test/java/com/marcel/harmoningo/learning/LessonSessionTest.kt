@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LessonSessionTest {
-    private val start = LessonSession(SymbolLessons.create(LessonId.A02, seed = 7)).next()
+    private val start = LessonSession.start(LessonId.A02, seed = 7).next()
     private val exercise = start.current as ChoiceExercise
     private val right = Answer.Choice(exercise.correct)
     private val wrong = Answer.Choice((exercise.correct + 1) % exercise.options.size)
@@ -52,7 +52,7 @@ class LessonSessionTest {
 
     @Test
     fun wholeLessonCanBeFinished() {
-        var session = LessonSession(SymbolLessons.create(LessonId.A02, seed = 3))
+        var session = LessonSession.start(LessonId.A02, seed = 3)
         while (!session.finished) {
             (session.current as? ChoiceExercise)?.let {
                 session = session.submit(Answer.Choice(it.correct)).first
@@ -75,5 +75,20 @@ class LessonSessionTest {
                 assertEquals(it.options.size, it.options.map { o -> o.label }.distinct().size)
             }
         }
+    }
+
+    @Test
+    fun aSavedSessionContinuesWithTheSameQuestions() {
+        val failed = start.submit(wrong).first
+        assertEquals(failed, LessonSession.restore(failed.save()))
+    }
+
+    @Test
+    fun aSessionFromOtherContentIsNotResumed() {
+        val saved = start.save()
+        assertNull(LessonSession.restore(saved.copy(contentVersion = saved.contentVersion + 1)))
+        assertNull(LessonSession.restore(saved.copy(questions = saved.questions.drop(1))))
+        assertNull(LessonSession.restore(saved.copy(lessonId = "Z99")))
+        assertNull(LessonSession.restore(saved.copy(index = 99)))
     }
 }

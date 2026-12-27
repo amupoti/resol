@@ -75,4 +75,8 @@
     <string name="lesson_summary">Has resolt %1$s exercicis i %2$s els has encertat a la primera, sense pistes.</string>
     <string name="lesson_back_home">Torna a Aprendre</string>
     <string name="lesson_start">Comença</string>
+    <string name="lesson_resume">Continua on ho vas deixar</string>
+    <string name="lesson_repeat">Torna-hi</string>
+    <string name="progress_unreadable">No s\'ha pogut llegir el progrés desat. N\'hem guardat una còpia i hem començat de nou.</string>
+    <string name="progress_save_failed">No s\'ha pogut desar el progrés. Comprova que quedi espai lliure al mòbil.</string>
 </resources>
