@@ -58,6 +58,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.amupoti.resol.R
 import com.amupoti.resol.data.LearningProgressRepository
 import com.amupoti.resol.learning.Curriculum
+import com.amupoti.resol.learning.Halfway
 import com.amupoti.resol.learning.LessonId
 import com.amupoti.resol.learning.LessonInfo
 import com.amupoti.resol.learning.PracticeMode
@@ -65,6 +66,7 @@ import com.amupoti.resol.learning.ReviewScheduler
 import com.amupoti.resol.learning.Route
 import com.amupoti.resol.learning.SessionKind
 import com.amupoti.resol.ui.components.LessonKey
+import com.amupoti.resol.ui.components.StepBar
 import java.time.LocalDate
 
 /** One thing to do now, and below it the whole path drawn as a keyboard. */
@@ -88,6 +90,9 @@ fun LearningHomeScreen(
         onPauseOrDispose {}
     }
     val due = remember(progress, day, mode) { ReviewScheduler.queue(progress, day, mode).size }
+    val halfway = remember(progress) {
+        Curriculum.lessons.mapNotNull { info -> progress.halfway(info.id)?.let { info.id to it } }.toMap()
+    }
     val open = { id: LessonId -> onOpenLesson(id, SessionKind.LESSON) }
     val recommended = Curriculum.recommended(progress)
     // The route being followed is open; the others open and close with a touch.
@@ -115,7 +120,7 @@ fun LearningHomeScreen(
             val resuming = recommended != null &&
                 progress.unfinished(SessionKind.LESSON, recommended.id) != null
             NowPanel(
-                recommended, resuming, mode, onModeChange,
+                recommended, resuming, recommended?.let { halfway[it.id] }, mode, onModeChange,
                 onOpen = { recommended?.let { open(it.id) } },
                 modifier = inset,
             )
@@ -136,8 +141,9 @@ fun LearningHomeScreen(
                         opened = if (expanded) opened - route.name else opened + route.name
                         closed = if (expanded) closed + route.name else closed - route.name
                     },
-                    done = lessons.count { progress.isCompleted(it.id) },
-                    total = lessons.size,
+                    parts = lessons.map {
+                        if (progress.isCompleted(it.id)) 1f else halfway[it.id]?.fraction ?: 0f
+                    },
                 )
             }
             if (expanded) itemsIndexed(lessons, key = { _, info -> info.id.name }) { index, info ->
@@ -145,7 +151,8 @@ fun LearningHomeScreen(
                     info = info,
                     index = index,
                     last = index == lessons.lastIndex,
-                    completed = progress.isCompleted(info.id),
+                    done = progress.lesson(info.id)?.takeIf { it.timesCompleted > 0 },
+                    halfway = halfway[info.id],
                     lit = info == recommended,
                     onOpen = { open(info.id) },
                     onOpenEar = { onOpenLesson(info.id, SessionKind.EAR) }
@@ -185,6 +192,7 @@ private fun TopRow(onOpenSettings: () -> Unit) {
 private fun NowPanel(
     lesson: LessonInfo?,
     resuming: Boolean,
+    halfway: Halfway?,
     mode: PracticeMode,
     onModeChange: (PracticeMode) -> Unit,
     onOpen: () -> Unit,
@@ -218,6 +226,18 @@ private fun NowPanel(
                 Modifier.padding(top = 4.dp, bottom = 20.dp),
                 style = MaterialTheme.typography.bodyLarge,
             )
+            if (halfway != null) {
+                Text(
+                    stringResource(R.string.lesson_progress, halfway.step.toString(), halfway.total.toString()),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+                StepBar(
+                    List(halfway.total) { if (it < halfway.step - 1) 1f else 0f },
+                    Modifier.padding(top = 6.dp, bottom = 20.dp),
+                    full = colors.inversePrimary,
+                    track = colors.inverseOnSurface.copy(alpha = 0.25f),
+                )
+            }
             PracticeModePicker(mode, onModeChange)
             if (lesson != null) {
                 Button(
@@ -331,11 +351,12 @@ private fun RouteHeader(
     route: Route,
     expanded: Boolean,
     onToggle: () -> Unit,
-    done: Int,
-    total: Int,
+    /** How much of each lesson is done, from 0 to 1. */
+    parts: List<Float>,
 ) {
+    val done = parts.count { it >= 1f }
     val state = stringResource(if (expanded) R.string.route_expanded else R.string.route_collapsed)
-    Row(
+    Column(
         Modifier
             .padding(top = 12.dp)
             .fillMaxWidth()
@@ -344,23 +365,25 @@ private fun RouteHeader(
             .testTag("route_${route.name}")
             .heightIn(min = 56.dp)
             .padding(start = 20.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            stringResource(route.title),
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.weight(1f).semantics { heading() },
-        )
-        Text(
-            stringResource(R.string.route_progress, done.toString(), total.toString()),
-            Modifier.padding(horizontal = 8.dp),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.secondary,
-        )
-        Icon(
-            if (expanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
-            contentDescription = null,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(route.title),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.weight(1f).semantics { heading() },
+            )
+            Text(
+                stringResource(R.string.route_progress, done.toString(), parts.size.toString()),
+                Modifier.padding(horizontal = 8.dp),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            Icon(
+                if (expanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
+                contentDescription = null,
+            )
+        }
+        StepBar(parts, Modifier.padding(top = 8.dp))
     }
 }
 

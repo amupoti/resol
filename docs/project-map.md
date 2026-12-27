@@ -48,7 +48,7 @@ Paths under `app/src/main/java/com/amupoti/resol/`.
 - `audio/`: `NoteSynthesizer`, `ProgressionTimeline` and `ChordPlayer` (focus, headphones).
 - `ui/`: `Theme` (colours and what each one means), home, `LessonScreen` (the activity) and
   `LessonDock` (hint, correction and main button; the answers stay fixed just above it), view models, language. `ui/components/`
-  has the piano, `LessonKey` (a lesson as a key of the path), note buttons, progressions and the circle of fifths.
+  has the piano, `LessonKey` (a lesson as a key of the path), `StepBar` (progress of a route or a lesson), note buttons, progressions and the circle of fifths.
 - `MainActivity.kt`: navigation between home, settings and lesson. `ReSolApplication.kt`: the single player
   and the single progress repository.
 - `SettingsScreen.kt`, `AppUpdateChecker.kt`,

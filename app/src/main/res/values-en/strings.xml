@@ -86,6 +86,7 @@
     <string name="route_symbols">Read and build chords</string>
     <string name="next_lesson">Next lesson</string>
     <string name="lesson_completed">Completed</string>
+    <string name="lesson_first_try">%1$s of %2$s right first time</string>
     <string name="quality_minor_seventh">Minor seventh (m7)</string>
     <string name="quality_diminished">Diminished (dim)</string>
     <string name="quality_augmented">Augmented (aug)</string>

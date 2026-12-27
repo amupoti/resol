@@ -92,6 +92,7 @@
     <string name="route_symbols">Llegir i construir acords</string>
     <string name="next_lesson">Següent lliçó</string>
     <string name="lesson_completed">Completada</string>
+    <string name="lesson_first_try">%1$s de %2$s a la primera</string>
     <string name="quality_minor_seventh">Menor amb setena (m7)</string>
     <string name="quality_diminished">Disminuït (dim)</string>
     <string name="quality_augmented">Augmentat (aug)</string>

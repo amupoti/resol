@@ -51,6 +51,21 @@ class LearningProgressTest {
     }
 
     @Test
+    fun aLessonLeftHalfwayTellsItsNextStep() {
+        val session = LessonSession.start(LessonId.A01, 1)
+        val total = session.lesson.activities.size
+        fun after(saved: SavedSession) = LearningProgress().withSession(saved).halfway(LessonId.A01)
+
+        assertEquals(null, LearningProgress().halfway(LessonId.A01))
+        assertEquals("only opened", null, after(session.save()))
+        val third = session.copy(index = 2)
+        assertEquals(Halfway(3, total), after(third.save()))
+        val solved = third.copy(results = mapOf(third.current!!.id to ActivityResult(1, solved = true)))
+        assertEquals("it opens at the next one", Halfway(4, total), after(solved.save()))
+        assertEquals("the lesson has changed", null, after(third.save().copy(contentVersion = -1)))
+    }
+
+    @Test
     fun repeatingTheSameDayOrTooEarlyDoesNotRaiseTheLevel() {
         var skill = SkillProgress()
         repeat(3) { skill = skill.on(0, Outcome.CORRECT) }

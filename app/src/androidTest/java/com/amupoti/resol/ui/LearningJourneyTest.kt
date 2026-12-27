@@ -7,6 +7,7 @@ import androidx.compose.ui.test.Locales
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -157,6 +158,24 @@ class LearningJourneyTest {
             openLesson(id)
             rule.runOnIdle { viewModel.close() }
         }
+    }
+
+    @Test
+    fun theHomeScreenShowsWhatIsDoneAndWhatIsHalfway() {
+        start("ca", PracticeMode.SOUND)
+        openLesson(LessonId.A01)
+        answerEverything()
+        openLesson(LessonId.A03)
+        tapPrimary()
+        val total = session().lesson.activities.size
+        rule.runOnIdle { viewModel.close() }
+
+        rule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("open_A01"))
+        val exercises = repository.progress.value.lesson(LessonId.A01)!!.lastExercises
+        rule.onNodeWithText("$exercises de $exercises a la primera").assertIsDisplayed()
+        rule.onNodeWithText("1/10").assertExists()
+        rule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("open_A03"))
+        rule.onNode(hasTestTag("open_A03") and hasText("Pas 2 de $total")).assertIsDisplayed()
     }
 
     private fun lessonCorrectionAndReview(language: String, reviewTitle: String) {

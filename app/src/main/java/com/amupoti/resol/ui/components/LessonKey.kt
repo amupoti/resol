@@ -29,7 +29,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.amupoti.resol.R
+import com.amupoti.resol.learning.Halfway
 import com.amupoti.resol.learning.LessonInfo
+import com.amupoti.resol.learning.LessonProgress
 import com.amupoti.resol.ui.Ink
 import com.amupoti.resol.ui.Lit
 import com.amupoti.resol.ui.musicResource
@@ -43,7 +45,9 @@ fun LessonKey(
     info: LessonInfo,
     index: Int,
     last: Boolean,
-    completed: Boolean,
+    /** The last time it was finished, if ever. */
+    done: LessonProgress?,
+    halfway: Halfway?,
     /** The next one to play. */
     lit: Boolean,
     onOpen: () -> Unit,
@@ -82,8 +86,30 @@ fun LessonKey(
     ) {
         Column(Modifier.weight(1f).padding(end = 8.dp)) {
             Text(musicResource(info.name), color = content, style = MaterialTheme.typography.titleMedium)
-            if (!completed && !lit) {
+            if (done == null && halfway == null && !lit) {
                 Text(musicResource(info.goal), color = content, style = MaterialTheme.typography.bodyMedium)
+            }
+            if (done != null && done.lastExercises > 0) {
+                Text(
+                    stringResource(
+                        R.string.lesson_first_try, done.lastFirstTry.toString(), done.lastExercises.toString(),
+                    ),
+                    color = content,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            if (halfway != null) {
+                Text(
+                    stringResource(R.string.lesson_progress, halfway.step.toString(), halfway.total.toString()),
+                    color = content,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                StepBar(
+                    List(halfway.total) { if (it < halfway.step - 1) 1f else 0f },
+                    Modifier.padding(top = 6.dp).testTag("halfway_${info.id}"),
+                    full = content,
+                    track = if (lit) Ink.copy(alpha = 0.25f) else colors.outlineVariant,
+                )
             }
             if (onOpenEar != null) {
                 OutlinedButton(
@@ -93,7 +119,7 @@ fun LessonKey(
                 ) { Text(stringResource(R.string.lesson_practice_ear)) }
             }
         }
-        if (completed) {
+        if (done != null) {
             Icon(
                 Icons.Rounded.Check,
                 stringResource(R.string.lesson_completed),

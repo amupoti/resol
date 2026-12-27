@@ -105,6 +105,11 @@ data class SavedSession(
     }
 }
 
+/** The [step] of a lesson left halfway that comes next, counted from 1. */
+data class Halfway(val step: Int, val total: Int) {
+    val fraction: Float get() = (step - 1).toFloat() / total
+}
+
 /** The whole stored document. New fields need a default value. */
 @Serializable
 data class LearningProgress(
@@ -126,6 +131,15 @@ data class LearningProgress(
         val before = session?.takeIf { it.slot != current.slot && it.started }
         val others = if (before == null) paused else paused + (before.slot to before)
         return copy(session = current, paused = others - current.slot)
+    }
+
+    /** Null as well when the lesson has changed since: opening it starts again. */
+    fun halfway(id: LessonId): Halfway? {
+        val session = unfinished(SessionKind.LESSON, id)?.takeIf { it.started }
+            ?.let(LessonSession::restore) ?: return null
+        val done = session.index + if (session.currentResult.solved) 1 else 0
+        val total = session.lesson.activities.size
+        return Halfway((done + 1).coerceAtMost(total), total)
     }
 
     fun lesson(id: LessonId): LessonProgress? = lessons[id.name]
