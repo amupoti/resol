@@ -11,12 +11,17 @@ intercanvi modal, modulació, jazz i harmonia cromàtica. És per a ús personal
   més difícil. Cap lliçó es bloqueja.
 - **Tres modes**: sense so (pel carrer), amb so (inclou l'oïda) i al piano (afegeix
   pràctica que valores tu mateix).
-- **Repàs**: els conceptes tornen al cap d'1, 3 i 7 dies; els errors, l'endemà.
+- **Repàs**: els conceptes tornen cada vegada més tard, d'un dia a dos mesos; els errors, l'endemà.
 - **Català, castellà i anglès**, amb selector a Ajustos.
 - **Notes en lletres o en síl·labes**: C, D, E o Do, Re, Mi, també a Ajustos.
 
 Tot el progrés es desa al dispositiu. No hi ha comptes ni servidor. A Ajustos es pot
 exportar a un fitxer i importar-lo en un altre dispositiu.
+
+## Baixar-la
+
+L'APK de l'última versió és a [Releases](https://github.com/amupoti/resol/releases/latest).
+Obre'l al mòbil i permet instal·lar apps d'aquesta font. Cal Android 8 o posterior.
 
 ## Compilar
 
@@ -70,8 +75,8 @@ només amb un emulador, mai amb el mòbil on practiques.
 - L'app no escolta el piano real: la pràctica al piano la valores tu.
 - A K07 pots harmonitzar una melodia com vulguis i totes les respostes bones compten.
   Compondre i improvisar lliurement no es corregeix.
-- Les actualitzacions des de l'app estan desactivades fins que hi hagi un repositori
-  publicat (`appGithubRepository` a `gradle.properties`).
+- Buscar actualitzacions des de l'app només funciona amb l'APK publicat, no amb els que
+  es compilen en local.
 
 Més detall: [mapa del projecte](docs/project-map.md),
 [verificació](docs/verification.md) i [pla](tasks/plan.md).

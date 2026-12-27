@@ -309,6 +309,10 @@
 - `ReviewFindingsTest` comprova cada cas en moltes versions. 137 proves unitàries i 34
   instrumentades passen; lint sense errors.
 
+### Explicar com es baixa ReSol — 2026-12-27, verificada
+
+- README: enllaç a l'última versió publicada.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.
