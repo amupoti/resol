@@ -38,6 +38,7 @@ object Songs {
         Song("Stand by Me", "Ben E. King", major("A"), "I vi IV V", R.string.song_whole, "eJ4i-QbXG54"),
         Song("Take Me Home, Country Roads", "John Denver", major("A"), "I vi V IV", R.string.song_verse, "1vrEljMfXYo"),
         Song("Bohemian Rhapsody", "Queen", major("Bb"), "I vi ii V7", R.string.song_verse, "fJ9rUzIMcZQ"),
+        Song("Viva La Vida", "Coldplay", major("Ab"), "IV V I vi", R.string.song_whole, "dvgZkm1xWPE"),
     )
     val MINOR = listOf(
         Song("Zombie", "The Cranberries", minor("E"), "i VI III VII", R.string.song_whole, "6Ejga4kJUts"),
@@ -45,12 +46,14 @@ object Songs {
         Song("Ain't No Sunshine", "Bill Withers", minor("A"), "i v VII i", R.string.song_verse, "YuKfiH0Scao"),
         Song("House of the Rising Sun", "The Animals", minor("A"), "i III IV VI", R.string.song_verse, "MJkr0DWbhTk"),
         Song("Hotel California", "Eagles", minor("B"), "i V7 VII IV VI III iv V7", R.string.song_verse, "BciS5krYL80"),
+        Song("Wicked Game", "Chris Isaak", minor("B"), "i VII IV", R.string.song_whole, "jd-qI62gNJM"),
     )
     val APPLIED = listOf(
         Song("Yesterday", "The Beatles", major("F"), "I ii7/vi V7/vi vi", R.string.song_verse, "NrgmdOz227I"),
         Song("Hallelujah", "Leonard Cohen", major("C"), "IV V V7/vi vi", R.string.song_verse_end, "ttEMYvpoR-k"),
         Song("Georgia on My Mind", "Ray Charles", major("G"), "I V7/vi vi IV", R.string.song_verse, "ggGzE5KfCio"),
         Song("Can't Help Falling in Love", "Elvis Presley", major("D"), "iii V7/ii ii7 V7", R.string.song_bridge_end, "vGJTaP6anOU"),
+        Song("Don't Look Back in Anger", "Oasis", major("C"), "I V vi V7/vi IV V I", R.string.song_verse, "r8OipmKFDeM"),
     )
     val BORROWED = listOf(
         Song("Creep", "Radiohead", major("G"), "I III IV iv", R.string.song_whole, "XFkzRNyygfk"),
@@ -58,6 +61,7 @@ object Songs {
         Song("In My Life", "The Beatles", major("A"), "I V vi V7/IV IV iv I", R.string.song_verse, "YBcdt6DsLQA"),
         Song("Wake Me Up When September Ends", "Green Day", major("G"), "IV iv I", R.string.song_verse_end, "NU9JoFKlaZ0"),
         Song("Sympathy for the Devil", "The Rolling Stones", major("E"), "I bVII IV I", R.string.song_verse, "GgnClrx8N2k"),
+        Song("When I Was Your Man", "Bruno Mars", major("C"), "vi V7/V IV iv I", R.string.song_chorus_end, "ekzHIouo8Q4"),
     )
     val ALL = MAJOR + MINOR + APPLIED + BORROWED
 
@@ -158,5 +162,5 @@ private fun confused(key: TonalContext, numeral: String): String =
 private val CONFUSED = mapOf(
     "ii" to "iii", "iii" to "ii", "IV" to "V", "V" to "IV", "vi" to "iii", "V7" to "V7/V", "ii7" to "vi7",
     "iv" to "ii", "bVII" to "bVI", "III" to "bIII", "v" to "iv", "VI" to "VII", "VII" to "VI",
-    "V7/vi" to "V7/V", "V7/ii" to "V7/V", "V7/IV" to "V7/ii", "ii7/vi" to "ii7",
+    "V7/vi" to "V7/V", "V7/ii" to "V7/V", "V7/IV" to "V7/ii", "V7/V" to "V7/ii", "ii7/vi" to "ii7",
 )

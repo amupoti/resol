@@ -186,6 +186,7 @@
     <string name="song_verse">verse</string>
     <string name="song_verse_end">end of the verse</string>
     <string name="song_bridge_end">end of the bridge</string>
+    <string name="song_chorus_end">end of the chorus</string>
     <string name="song_ending">ending</string>
     <string name="song_whole">whole song</string>
 </resources>

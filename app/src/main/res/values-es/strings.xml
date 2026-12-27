@@ -186,6 +186,7 @@
     <string name="song_verse">estrofa</string>
     <string name="song_verse_end">final de la estrofa</string>
     <string name="song_bridge_end">final del puente</string>
+    <string name="song_chorus_end">final del estribillo</string>
     <string name="song_ending">final</string>
     <string name="song_whole">toda la canción</string>
 </resources>

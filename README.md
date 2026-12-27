@@ -11,7 +11,7 @@ offline.
 - **Advanced harmony** (C01–K07): 51 lessons in nine routes, from easier to harder.
   No lesson is ever locked.
 - **Well-known songs** (L01–L04): find the key and the degrees of a few chords from
-  19 songs, each with a YouTube link.
+  23 songs, each with a YouTube link.
 - **Three modes**: silent (on the go), with sound (includes ear training) and at the piano
   (adds practice that you assess yourself).
 - **Review**: concepts come back at growing intervals, from one day to two months; mistakes

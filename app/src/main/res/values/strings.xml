@@ -193,6 +193,7 @@
     <string name="song_verse">estrofa</string>
     <string name="song_verse_end">final de l\'estrofa</string>
     <string name="song_bridge_end">final del pont</string>
+    <string name="song_chorus_end">final de la tornada</string>
     <string name="song_ending">final</string>
     <string name="song_whole">tota la cançó</string>
 </resources>
