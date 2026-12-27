@@ -3,6 +3,7 @@ package com.marcel.harmoningo.ui
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,6 +32,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -58,6 +60,7 @@ import com.marcel.harmoningo.ui.components.ChordCard
 import com.marcel.harmoningo.ui.components.KeyMark
 import com.marcel.harmoningo.ui.components.ListenButtons
 import com.marcel.harmoningo.ui.components.MarkedKey
+import com.marcel.harmoningo.ui.components.NotePicker
 import com.marcel.harmoningo.ui.components.PianoKeyboard
 import com.marcel.harmoningo.ui.components.PianoLayout
 import com.marcel.harmoningo.ui.components.ProgressionView
@@ -205,7 +208,7 @@ private fun EarPrompt(sound: SoundPrompt, viewModel: LessonViewModel) {
     val playing by viewModel.playingStep.collectAsStateWithLifecycle()
     FilledTonalButton(
         onClick = { if (playing == null) viewModel.play(sound.steps) else viewModel.stopSound() },
-        modifier = Modifier.testTag("listen_question"),
+        modifier = Modifier.heightIn(min = 48.dp).testTag("listen_question"),
     ) {
         Text(
             stringResource(
@@ -259,10 +262,29 @@ private fun KeysContent(exercise: KeysExercise, ui: LessonUiState, viewModel: Le
             else -> MarkedKey(KeyMark.SELECTED, PianoLayout.neutralName(midi))
         }
     }
-    PianoKeyboard(ANSWER_RANGE, marks, onToggle = viewModel::toggleKey)
+    if (ui.notesAsButtons) {
+        NotePicker(ANSWER_RANGE, marks, viewModel::toggleKey)
+    } else {
+        PianoKeyboard(ANSWER_RANGE, marks, onToggle = viewModel::toggleKey)
+    }
+    TextButton(
+        onClick = viewModel::switchKeyboard,
+        modifier = Modifier.testTag("switch_keyboard"),
+    ) {
+        Text(
+            stringResource(
+                if (ui.notesAsButtons) R.string.keys_as_piano else R.string.keys_as_buttons,
+            ),
+        )
+    }
     Text(
         stringResource(
-            if (exercise.chord.bass == null) R.string.keys_help else R.string.keys_help_bass,
+            when {
+                exercise.chord.bass != null && ui.notesAsButtons -> R.string.keys_help_bass_buttons
+                exercise.chord.bass != null -> R.string.keys_help_bass
+                ui.notesAsButtons -> R.string.keys_help_buttons
+                else -> R.string.keys_help
+            },
         ),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.secondary,
@@ -334,22 +356,22 @@ private fun Heading(text: String) {
 @Composable
 private fun BottomActions(ui: LessonUiState, viewModel: LessonViewModel, onExit: () -> Unit) {
     val session = ui.session
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(20.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val exercise = session.current as? Exercise
-        if (exercise?.modality == Modality.EAR && !session.currentResult.solved) {
+    val exercise = session.current as? Exercise
+    val canSkip = exercise?.modality == Modality.EAR && !session.currentResult.solved
+    val canHint = exercise != null && session.currentResult.attempts == 0 && !ui.hintShown
+    val secondary: @Composable () -> Unit = {
+        if (canSkip) {
             TextButton(onClick = { viewModel.skipEar() }, modifier = Modifier.testTag("skip_ear")) {
                 Text(stringResource(R.string.lesson_skip_ear))
             }
         }
-        if (exercise != null && session.currentResult.attempts == 0 && !ui.hintShown) {
+        if (canHint) {
             TextButton(onClick = viewModel::showHint) { Text(stringResource(R.string.lesson_hint)) }
         }
+    }
+    val primary: @Composable (Modifier) -> Unit = { modifier ->
         Button(
-            modifier = Modifier.weight(1f).heightIn(min = 52.dp).testTag("primary"),
+            modifier = modifier.heightIn(min = 52.dp).testTag("primary"),
             enabled = session.finished || session.canContinue ||
                 (ui.answer != null && ui.feedback == null),
             onClick = when {
@@ -369,6 +391,23 @@ private fun BottomActions(ui: LessonUiState, viewModel: LessonViewModel, onExit:
                     },
                 ),
             )
+        }
+    }
+    // Side by side the main button would be squeezed by long or enlarged texts.
+    val stacked = (canSkip && canHint) || LocalDensity.current.fontScale > 1.3f
+    if (stacked) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp)) {
+            FlowRow { secondary() }
+            primary(Modifier.fillMaxWidth())
+        }
+    } else {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(20.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            secondary()
+            primary(Modifier.weight(1f))
         }
     }
 }

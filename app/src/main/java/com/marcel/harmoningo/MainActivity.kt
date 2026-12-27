@@ -136,7 +136,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun AppTheme(
+internal fun AppTheme(
     themePreference: ThemePreference,
     content: @Composable () -> Unit,
 ) {

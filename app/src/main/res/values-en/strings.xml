@@ -138,4 +138,9 @@
     <string name="progression_notes">%1$s, from low to high: %2$s</string>
     <string name="progression_play">Play the progression</string>
     <string name="progression_stop">Stop</string>
+    <string name="octave">Octave %1$s</string>
+    <string name="keys_as_buttons">Choose the notes with buttons</string>
+    <string name="keys_as_piano">Back to the piano</string>
+    <string name="keys_help_buttons">You can choose each note in any octave.</string>
+    <string name="keys_help_bass_buttons">Here the lowest note matters.</string>
 </resources>

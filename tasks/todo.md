@@ -372,7 +372,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
 
 ## Fase 5 — Validació per a ús quotidià
 
-### [ ] T20 — Validar accessibilitat i ús en mòbil
+### [x] T20 — Validar accessibilitat i ús en mòbil
 
 - **Objectiu:** assegurar que el piano i les lliçons són còmodes i accessibles.
 - **Dependències:** T19.

@@ -24,6 +24,8 @@ data class LessonUiState(
     val selectedKeys: Set<Int> = emptySet(),
     val feedback: Feedback? = null,
     val hintShown: Boolean = false,
+    /** Buttons with note names instead of piano keys; kept for the whole lesson. */
+    val notesAsButtons: Boolean = false,
 ) {
     val answer: Answer?
         get() = when (session.current) {
@@ -99,6 +101,8 @@ class LessonViewModel(
         ui.copy(selectedKeys = if (midi in keys) keys - midi else keys + midi, feedback = null)
     }
 
+    fun switchKeyboard() = update { it.copy(notesAsButtons = !it.notesAsButtons) }
+
     fun check() = update { ui ->
         val answer = ui.answer ?: return@update ui
         val (session, feedback) = ui.session.submit(answer)
@@ -133,7 +137,8 @@ class LessonViewModel(
                 it.copy(session = session.save())
             }
         }
-        _state.value = LessonUiState(session)
+        _state.value =
+            LessonUiState(session, notesAsButtons = _state.value?.notesAsButtons ?: false)
     }
 
     private inline fun update(change: (LessonUiState) -> LessonUiState) {

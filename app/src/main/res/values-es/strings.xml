@@ -138,4 +138,9 @@
     <string name="progression_notes">%1$s, de grave a agudo: %2$s</string>
     <string name="progression_play">Escucha la progresión</string>
     <string name="progression_stop">Parar</string>
+    <string name="octave">Octava %1$s</string>
+    <string name="keys_as_buttons">Elige las notas con botones</string>
+    <string name="keys_as_piano">Volver al piano</string>
+    <string name="keys_help_buttons">Puedes elegir cada nota en cualquier octava.</string>
+    <string name="keys_help_bass_buttons">Aquí importa cuál es la nota más grave.</string>
 </resources>

@@ -142,4 +142,9 @@
     <string name="progression_notes">%1$s, de greu a agut: %2$s</string>
     <string name="progression_play">Escolta la progressió</string>
     <string name="progression_stop">Atura</string>
+    <string name="octave">Octava %1$s</string>
+    <string name="keys_as_buttons">Tria les notes amb botons</string>
+    <string name="keys_as_piano">Torna al piano</string>
+    <string name="keys_help_buttons">Pots triar cada nota a qualsevol octava.</string>
+    <string name="keys_help_bass_buttons">Aquí compta quina és la nota més greu.</string>
 </resources>

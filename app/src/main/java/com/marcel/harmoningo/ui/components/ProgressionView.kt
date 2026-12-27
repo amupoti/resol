@@ -93,7 +93,7 @@ fun ProgressionView(
             onClick = {
                 if (playingStep == null) onPlay(ProgressionTimeline.steps(visible)) else onStop()
             },
-            modifier = Modifier.testTag("play_progression"),
+            modifier = Modifier.heightIn(min = 48.dp).testTag("play_progression"),
         ) {
             Icon(
                 if (playingStep == null) Icons.Rounded.PlayArrow else Icons.Rounded.Close,

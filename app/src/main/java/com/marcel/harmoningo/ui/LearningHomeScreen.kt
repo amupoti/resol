@@ -2,9 +2,11 @@ package com.marcel.harmoningo.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -250,14 +252,14 @@ private fun PracticeModePicker(mode: PracticeMode, onModeChange: (PracticeMode) 
             stringResource(R.string.practice_mode),
             style = MaterialTheme.typography.titleMedium,
         )
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
             PracticeMode.entries.forEachIndexed { index, option ->
                 SegmentedButton(
                     selected = mode == option,
                     onClick = { onModeChange(option) },
                     shape = SegmentedButtonDefaults.itemShape(index, PracticeMode.entries.size),
                     icon = {},
-                    modifier = Modifier.testTag("mode_$option"),
+                    modifier = Modifier.fillMaxHeight().testTag("mode_$option"),
                 ) {
                     Text(
                         stringResource(

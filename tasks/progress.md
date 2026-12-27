@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T20**.
-- Tasques d'aplicació completades: **18 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T21**.
+- Tasques d'aplicació completades: **19 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -190,9 +190,18 @@
   és V7 una quinta més amunt. Els errors de V/V entren al repàs existent.
 - Una asserció de T16 deia que G no té grau en F major; ara és V/V i s'ha actualitzat.
 
+### T20 — 2026-12-27, verificada
+
+- 90 tests unitaris i 17 d'instrumentació passats; lint 0 errors.
+- Pantalles principals revisades a 360 dp: català amb text al 200 %, castellà fosc al
+  150 % i anglès fosc. Corregit: el botó principal quedava aixafat amb text gran.
+- Àrees tàctils de 48 dp i contrast mínim de 4,5:1 en els textos. Les tecles negres són
+  més estretes; com a alternativa, les notes es poden triar amb botons.
+- Pendent: sessió real amb TalkBack; només s'ha comprovat la semàntica.
+
 ## Següent acció exacta
 
-1. Continuar amb T20.
+1. Continuar amb T21.
 
 ## Protocol d'actualització al final d'una tasca
 
