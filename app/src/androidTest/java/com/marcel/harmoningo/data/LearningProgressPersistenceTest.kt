@@ -1,7 +1,10 @@
 package com.marcel.harmoningo.data
 
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.lifecycle.Lifecycle
@@ -10,6 +13,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.marcel.harmoningo.HarmoningoApplication
 import com.marcel.harmoningo.MainActivity
 import com.marcel.harmoningo.learning.LearningProgress
+import com.marcel.harmoningo.model.AppLanguage
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -26,6 +30,33 @@ class LearningProgressPersistenceTest {
 
     @Before
     fun clean() = app.progressRepository.update { LearningProgress() }
+
+    @Test
+    fun changingTheLanguageKeepsTheLessonInProgress() {
+        val settings = SettingsRepository(app)
+        settings.saveLanguage(AppLanguage.CATALAN)
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use {
+                rule.onNodeWithTag("recommended").performScrollTo().performClick()
+                rule.onNodeWithTag("primary").performClick()
+                rule.onNodeWithTag("option_0").performClick()
+                rule.onNodeWithTag("primary").performClick()
+                val before = app.progressRepository.progress.value
+                rule.onNodeWithContentDescription("Surt de la lliçó").performClick()
+                rule.onNodeWithText("Ajustos").performClick()
+                rule.onNodeWithText("English").performClick()
+                rule.waitUntil(5_000) {
+                    rule.onAllNodesWithText("Settings").fetchSemanticsNodes().isNotEmpty()
+                }
+                rule.onNodeWithText("Learn").performClick()
+                rule.onNodeWithTag("recommended").performScrollTo().performClick()
+                rule.onNodeWithTag("option_0").assertExists()
+                assertEquals(before, app.progressRepository.progress.value)
+            }
+        } finally {
+            settings.saveLanguage(AppLanguage.CATALAN)
+        }
+    }
 
     @Test
     fun answersSurviveRotationAndAreOnDisk() {

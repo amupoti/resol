@@ -386,7 +386,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
   visual en català/castellà/anglès; confirmar que les solucions auditives continuen ocultes.
 - **Mida:** M per cada subtasca de remediació.
 
-### [ ] T21 — Provar el recorregut complet i les interrupcions
+### [x] T21 — Provar el recorregut complet i les interrupcions
 
 - **Objectiu:** verificar l'app completa amb contingut i dades reals locals.
 - **Dependències:** T20.

@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T21**.
-- Tasques d'aplicació completades: **19 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T22**.
+- Tasques d'aplicació completades: **20 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -199,9 +199,16 @@
   més estretes; com a alternativa, les notes es poden triar amb botons.
 - Pendent: sessió real amb TalkBack; només s'ha comprovat la semàntica.
 
+### T21 — 2026-12-27, verificada
+
+- 90 tests unitaris i 26 d'instrumentació passats, també sense xarxa; lint 0 errors.
+- La primera passada en mode avió no era vàlida: l'emulador encara tenia connexió. Es va
+  repetir amb wifi i dades desactivats i sense cap xarxa activa.
+- Pendent, detallat a `docs/verification.md`: mòbil real, TalkBack i API 26 i 36.
+
 ## Següent acció exacta
 
-1. Continuar amb T21.
+1. Continuar amb T22.
 
 ## Protocol d'actualització al final d'una tasca
 
