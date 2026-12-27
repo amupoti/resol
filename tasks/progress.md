@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T18**.
-- Tasques d'aplicació completades: **16 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T19**.
+- Tasques d'aplicació completades: **17 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -176,9 +176,16 @@
 - Revisió visual de B02 a 360 dp. L'escolta real amb altaveu i auriculars segueix pendent.
 - El test de rotació esperava 45 s en tancar una activitat aturada; ara triga segons.
 
+### T18 — 2026-12-27, verificada
+
+- 88 tests unitaris i 13 d'instrumentació passats; lint 0 errors.
+- Cap pregunta de funció surt sense progressió ni tonalitat; el mateix acord canvia de
+  funció en canviar de tonalitat; tot exercici d'oïda comença per la tònica.
+- Corregit abans de tancar: la taula d'acords de B02 ensenyava G7 on el text diu G.
+
 ## Següent acció exacta
 
-1. Continuar amb T18.
+1. Continuar amb T19.
 
 ## Protocol d'actualització al final d'una tasca
 

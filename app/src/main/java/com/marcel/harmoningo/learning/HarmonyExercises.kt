@@ -1,8 +1,13 @@
 package com.marcel.harmoningo.learning
 
 import com.marcel.harmoningo.R
+import com.marcel.harmoningo.audio.ProgressionTimeline
+import com.marcel.harmoningo.audio.SoundStep
 import com.marcel.harmoningo.music.Chord
 import com.marcel.harmoningo.music.ChordQuality
+import com.marcel.harmoningo.music.HarmonicFunction
+import com.marcel.harmoningo.music.Interval
+import com.marcel.harmoningo.music.Note
 import com.marcel.harmoningo.music.NoteName
 import com.marcel.harmoningo.music.TonalContext
 import kotlin.random.Random
@@ -116,6 +121,190 @@ class HarmonyExercises(private val random: Random) {
         return keys(id, Concept.DIATONIC_CHORDS, key, chord, res(R.string.hint_diatonic))
     }
 
+    /** Always about one chord of a visible progression, never about a chord on its own. */
+    fun functionOf(id: String): ChoiceExercise {
+        val key = key()
+        val degrees = listOf(listOf(1, 4, 5, 1), listOf(1, 2, 5, 1), listOf(1, 4, 7, 1)).random(random)
+        val focus = (1..3).random(random)
+        return functionQuestion(id, key, chords(key, degrees), focus)
+    }
+
+    /** A dominant that becomes the tonic, or the predominant, of another key. */
+    fun sameChord(id: String): ChoiceExercise {
+        val before = key()
+        val chord = before.triad(5)
+        val becomesTonic = random.nextBoolean()
+        val tonic =
+            if (becomesTonic) chord.root else Note(chord.root, 4).up(Interval(5, 7)).name
+        val key = TonalContext(tonic)
+        val question = functionQuestion(
+            id, key, chords(key, listOf(1, 4, 5, 1)), if (becomesTonic) 3 else 1,
+        )
+        return question.copy(
+            prompt = res(R.string.ask_same_chord, name(key), raw(chord.symbol), name(before)),
+            key = "same:${chord.symbol}:${key.tonic}",
+        )
+    }
+
+    private fun functionQuestion(
+        id: String,
+        key: TonalContext,
+        chords: List<Chord>,
+        focus: Int,
+    ): ChoiceExercise {
+        val chord = chords[focus]
+        val function = checkNotNull(key.function(chord))
+        return choice(
+            id, Concept.FUNCTIONS, "function$focus:${symbols(chords)}:${key.tonic}",
+            prompt = res(R.string.ask_function, name(key), raw(chord.symbol)),
+            right = label(function),
+            wrong = (HarmonicFunction.entries - function).map(::label),
+            hint = res(R.string.hint_function),
+            explanation = explainFunction(key, chord),
+            progression = Progression(key, chords, focus),
+        )
+    }
+
+    /** The type of a chord is in its notes; the function is in the key. */
+    fun functionSentence(id: String): ChoiceExercise {
+        val key = key()
+        val chords = chords(key, listOf(1, 4, 5, 1))
+        val dominant = chords[2]
+        return choice(
+            id, Concept.FUNCTIONS, "sentence:${key.tonic}",
+            prompt = res(R.string.ask_function_sentence, name(key), raw(dominant.symbol)),
+            right = res(R.string.sentence_function, raw(key.triad(1).symbol)),
+            wrong = listOf(
+                res(R.string.sentence_notes, ExerciseFactory.notes(dominant)),
+                res(R.string.sentence_formula, raw(dominant.quality.formula)),
+                res(R.string.sentence_quality),
+            ),
+            hint = res(R.string.hint_function_sentence),
+            explanation = res(
+                R.string.explain_function_sentence,
+                name(key), raw(dominant.symbol), raw(key.triad(1).symbol),
+            ),
+            progression = Progression(key, chords, focus = 2),
+        )
+    }
+
+    /** The key is established with I, IV, V7 and I before the chord in question. */
+    fun earFunction(id: String): ChoiceExercise {
+        val key = key()
+        val context = chords(key, listOf(1, 4, 5, 1))
+        val asked = chord(key, listOf(1, 4, 5).random(random))
+        val function = checkNotNull(key.function(asked))
+        return choice(
+            id, Concept.FUNCTIONS, "earfunction:${asked.symbol}:${key.tonic}",
+            prompt = res(R.string.ask_ear_function, name(key)),
+            right = label(function),
+            wrong = (HarmonicFunction.entries - function).map(::label),
+            hint = res(R.string.hint_ear_function),
+            explanation = explainFunction(key, asked),
+            progression = Progression(key, context + asked, focus = context.size),
+            sound = ProgressionTimeline.question(context, listOf(asked)),
+        )
+    }
+
+    fun completeCadence(id: String): ChoiceExercise {
+        val key = key()
+        val chords = chords(key, listOf(listOf(2, 5, 1), listOf(4, 5, 1), listOf(1, 4, 5, 1)).random(random))
+        return choice(
+            id, Concept.CADENCES, "complete:${symbols(chords)}",
+            prompt = res(R.string.ask_complete, name(key)),
+            right = raw(key.triad(1).symbol),
+            wrong = listOf(2, 4, 5, 7).shuffled(random).take(3).map { raw(key.triad(it).symbol) },
+            hint = res(R.string.hint_cadence),
+            explanation = res(
+                R.string.explain_complete,
+                raw(key.triad(1).symbol), name(key), raw(key.seventh(5).symbol),
+            ),
+            progression = Progression(key, chords, hideLast = true),
+        )
+    }
+
+    fun cadenceToRomans(id: String): ChoiceExercise {
+        val key = key()
+        val right = CADENCES.random(random)
+        val chords = chords(key, right)
+        return choice(
+            id, Concept.CADENCES, "cadenceromans:${symbols(chords)}:${key.tonic}",
+            prompt = res(R.string.ask_cadence_romans, name(key), raw(symbols(chords))),
+            right = romans(key, right),
+            wrong = (CADENCES - listOf(right).toSet()).shuffled(random).take(3).map { romans(key, it) },
+            hint = scale(key),
+            explanation = explainCadence(key, right),
+            progression = Progression(key, chords),
+        )
+    }
+
+    fun romansToCadence(id: String): ChoiceExercise {
+        val key = key()
+        val right = CADENCES.random(random)
+        return choice(
+            id, Concept.CADENCES, "romanscadence:${symbols(chords(key, right))}:${key.tonic}",
+            prompt = res(R.string.ask_cadence_chords, name(key), romans(key, right)),
+            right = raw(symbols(chords(key, right))),
+            wrong = (CADENCES - listOf(right).toSet()).shuffled(random).take(3)
+                .map { raw(symbols(chords(key, it))) },
+            hint = scale(key),
+            explanation = explainCadence(key, right),
+        )
+    }
+
+    /** The third of V is a semitone below the tonic. */
+    fun leadingNote(id: String): ChoiceExercise {
+        val key = key()
+        val chords = chords(key, listOf(5, 1))
+        val leading = key.scale[6]
+        return choice(
+            id, Concept.CADENCES, "leading:${key.tonic}",
+            prompt = res(
+                R.string.ask_leading,
+                name(key), raw(chords[0].symbol), raw(chords[1].symbol), raw("$leading"),
+            ),
+            right = raw("${key.tonic}"),
+            wrong = listOf(2, 5, 6).map { raw("${key.scale[it - 1]}") },
+            hint = scale(key),
+            explanation = res(R.string.explain_leading, raw("$leading"), name(key)),
+            progression = Progression(key, chords, focus = 0),
+        )
+    }
+
+    fun earCadence(id: String): ChoiceExercise {
+        val key = key()
+        val patterns = listOf(listOf(1, 5, 1), listOf(1, 4, 1), listOf(2, 5, 1))
+        val right = patterns.random(random)
+        return choice(
+            id, Concept.CADENCES, "earcadence:$right:${key.tonic}",
+            prompt = res(R.string.ask_ear_cadence, name(key)),
+            right = romans(key, right),
+            wrong = (patterns - listOf(right).toSet()).map { romans(key, it) },
+            hint = res(R.string.hint_ear_cadence),
+            explanation = explainCadence(key, right),
+            progression = Progression(key, chords(key, right)),
+            sound = ProgressionTimeline.question(chords(key, listOf(1)), chords(key, right)),
+        )
+    }
+
+    fun earEnding(id: String): ChoiceExercise {
+        val key = key()
+        val rests = random.nextBoolean()
+        val degrees = if (rests) listOf(1, 4, 5, 1) else listOf(1, 1, 4, 5)
+        val chords = chords(key, degrees)
+        val labels = listOf(res(R.string.ending_rest), res(R.string.ending_tension))
+        return choice(
+            id, Concept.CADENCES, "earending$rests:${key.tonic}",
+            prompt = res(R.string.ask_ear_ending, name(key)),
+            right = labels[if (rests) 0 else 1],
+            wrong = listOf(labels[if (rests) 1 else 0]),
+            hint = res(R.string.hint_ear_function),
+            explanation = explainCadence(key, degrees),
+            progression = Progression(key, chords),
+            sound = ProgressionTimeline.steps(chords),
+        )
+    }
+
     private fun keys(id: String, concept: Concept, key: TonalContext, chord: Chord, hint: Label) =
         KeysExercise(
             id = id,
@@ -136,6 +325,8 @@ class HarmonyExercises(private val random: Random) {
         wrong: List<Label>,
         hint: Label,
         explanation: Label,
+        progression: Progression? = null,
+        sound: List<SoundStep>? = null,
     ): ChoiceExercise {
         val options = (listOf(right) + wrong).shuffled(random)
         return ChoiceExercise(
@@ -146,6 +337,8 @@ class HarmonyExercises(private val random: Random) {
             correct = options.indexOf(right),
             hint = hint,
             explanation = explanation,
+            progression = progression,
+            sound = sound?.let(::SoundPrompt),
             key = key,
         )
     }
@@ -159,6 +352,38 @@ class HarmonyExercises(private val random: Random) {
 
         private fun scale(key: TonalContext): Label =
             res(R.string.hint_scale, name(key), raw(key.scale.joinToString(" ")))
+
+        /** Patterns whose numerals and chords are all different from each other. */
+        private val CADENCES =
+            listOf(listOf(2, 5, 1), listOf(4, 5, 1), listOf(1, 5, 1), listOf(1, 4, 5), listOf(1, 4, 1))
+
+        /** Triads, except for V, which carries its seventh. */
+        fun chord(key: TonalContext, degree: Int): Chord =
+            if (degree == 5) key.seventh(5) else key.triad(degree)
+
+        private fun chords(key: TonalContext, degrees: List<Int>) = degrees.map { chord(key, it) }
+
+        private fun symbols(chords: List<Chord>) = chords.joinToString(" – ") { it.symbol }
+
+        private fun romans(key: TonalContext, degrees: List<Int>): Label =
+            raw(chords(key, degrees).joinToString(" – ") { checkNotNull(key.roman(it)) })
+
+        private fun label(function: HarmonicFunction): Label = res(
+            when (function) {
+                HarmonicFunction.TONIC -> R.string.function_tonic
+                HarmonicFunction.PREDOMINANT -> R.string.function_predominant
+                HarmonicFunction.DOMINANT -> R.string.function_dominant
+            },
+        )
+
+        private fun explainFunction(key: TonalContext, chord: Chord): Label = res(
+            R.string.explain_function,
+            name(key), raw(chord.symbol), roman(key, chord), label(checkNotNull(key.function(chord))),
+        )
+
+        private fun explainCadence(key: TonalContext, degrees: List<Int>): Label = res(
+            R.string.explain_cadence, name(key), raw(symbols(chords(key, degrees))), romans(key, degrees),
+        )
 
         private fun explainDegree(key: TonalContext, degree: Int): Label = res(
             R.string.explain_degree,

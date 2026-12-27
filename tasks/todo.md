@@ -337,7 +337,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
   canvi de mode i escolta real de resolucions pedagògiques bàsiques.
 - **Mida:** M.
 
-### [ ] T18 — Ensenyar funcions i resolucions bàsiques
+### [x] T18 — Ensenyar funcions i resolucions bàsiques
 
 - **Objectiu:** lliçons B03–B04.
 - **Dependències:** T16, T17.

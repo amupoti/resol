@@ -11,7 +11,12 @@ object HarmonyLessons {
     const val CONTENT_VERSION = 1
 
     private fun inC(vararg degrees: Int) = TonalContext(NoteName(Letter.C)).let { key ->
-        Progression(key, degrees.map(key::triad), showNumerals = true)
+        Progression(key, degrees.map { HarmonyExercises.chord(key, it) }, showNumerals = true)
+    }
+
+    /** Every degree without sevenths, as the text explains them. */
+    private fun triadsOfC() = TonalContext(NoteName(Letter.C)).let { key ->
+        Progression(key, key.triads, showNumerals = true)
     }
 
     fun activities(id: LessonId, make: HarmonyExercises): List<Activity> = when (id) {
@@ -26,7 +31,7 @@ object HarmonyLessons {
             make.noteDegree("degree2"),
         )
         LessonId.B02 -> listOf(
-            Explanation("intro", res(R.string.b02_intro_title), res(R.string.b02_intro_body), progression = inC(1, 2, 3, 4, 5, 6, 7)),
+            Explanation("intro", res(R.string.b02_intro_title), res(R.string.b02_intro_body), progression = triadsOfC()),
             make.romanToChord("chord1"),
             make.chordToRoman("roman1"),
             make.outsider("outsider"),
@@ -35,6 +40,34 @@ object HarmonyLessons {
             make.romanKeys("keys2", dominantSeventh = true),
             make.chordToRoman("roman2"),
             make.romanToChord("chord2"),
+        )
+        LessonId.B03 -> listOf(
+            Explanation(
+                "intro", res(R.string.b03_intro_title), res(R.string.b03_intro_body),
+                progression = inC(1, 4, 5, 1),
+            ),
+            make.functionOf("function1"),
+            make.functionOf("function2"),
+            Explanation("context", res(R.string.b03_context_title), res(R.string.b03_context_body)),
+            make.sameChord("same"),
+            make.functionSentence("sentence"),
+            make.functionOf("function3"),
+            make.earFunction("ear1"),
+            make.earFunction("ear2"),
+        )
+        LessonId.B04 -> listOf(
+            Explanation(
+                "intro", res(R.string.b04_intro_title), res(R.string.b04_intro_body),
+                progression = inC(2, 5, 1),
+            ),
+            make.leadingNote("leading"),
+            make.completeCadence("complete"),
+            make.cadenceToRomans("romans1"),
+            make.romansToCadence("chords1"),
+            make.cadenceToRomans("romans2"),
+            make.earEnding("ear1"),
+            make.earCadence("ear2"),
+            RealPianoPractice("piano", inC(2, 5, 1).chords),
         )
         else -> error("$id is not a harmony lesson")
     }
@@ -52,6 +85,20 @@ object HarmonyLessons {
                 1 -> make.chordToRoman(id)
                 2 -> make.outsider(id)
                 else -> make.romanKeys(id, dominantSeventh = variant > 5)
+            }
+            Concept.FUNCTIONS -> when {
+                skill.modality == Modality.EAR -> make.earFunction(id)
+                variant % 3 == 0 -> make.sameChord(id)
+                variant % 3 == 1 -> make.functionSentence(id)
+                else -> make.functionOf(id)
+            }
+            Concept.CADENCES -> when {
+                skill.modality == Modality.EAR ->
+                    if (variant % 2 == 0) make.earEnding(id) else make.earCadence(id)
+                variant % 4 == 0 -> make.leadingNote(id)
+                variant % 4 == 1 -> make.completeCadence(id)
+                variant % 4 == 2 -> make.cadenceToRomans(id)
+                else -> make.romansToCadence(id)
             }
             else -> null
         }

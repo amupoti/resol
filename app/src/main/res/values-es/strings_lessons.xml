@@ -53,4 +53,14 @@
     <string name="b02_intro_body">Si construyes una tríada sobre cada grado, solo con notas de la tonalidad, salen los acordes diatónicos. Se escriben con números romanos: mayúscula si es mayor, minúscula si es menor y ° si es disminuido.\n\nEn C mayor: C es I, Dm es ii, Em es iii, F es IV, G es V, Am es vi y Bdim es vii°.\n\nEl orden de los tipos es el mismo en todas las tonalidades mayores.</string>
     <string name="b02_seventh_title">El quinto grado y la séptima</string>
     <string name="b02_seventh_body">Si añades la séptima sin salir de la tonalidad, I y IV quedan maj7, y ii, iii y vi quedan m7.\n\nSolo V da un acorde de tipo 7. En C mayor es G7: G, B, D, F. Por eso lo escribirás como V7.</string>
+    <string name="b03_name">Reposo, preparación y tensión</string>
+    <string name="b03_goal">Interpretar tónica, predominante y dominante en una tonalidad</string>
+    <string name="b03_intro_title">Qué hace cada acorde</string>
+    <string name="b03_intro_body">Dentro de una tonalidad, los acordes tienen una función.\n\nTónica: es el reposo. Sobre todo I.\nPredominante: se aleja del reposo y prepara la dominante. ii y IV.\nDominante: crea tensión y pide volver a I. V y vii°.\n\nEscucha C, F, G7, C y fíjate en cómo G7 pide volver a C.</string>
+    <string name="b03_context_title">La función depende de la tonalidad</string>
+    <string name="b03_context_body">G siempre tiene las mismas notas: G, B, D. Pero no siempre hace lo mismo.\n\nEn C mayor es V: tensión. En G mayor es I: reposo. En D mayor es IV: preparación.\n\nEl tipo de acorde lo dices mirando solo el acorde. La función solo la puedes decir si sabes la tonalidad.</string>
+    <string name="b04_name">Resoluciones y cadencias</string>
+    <string name="b04_goal">Reconocer V–I y ii–V–I</string>
+    <string name="b04_intro_title">De la tensión al reposo</string>
+    <string name="b04_intro_body">Cuando V va a I, la tensión se resuelve. En C mayor, dentro de G7, la B sube medio tono hasta C y la F baja medio tono hasta E.\n\nEste final se llama cadencia. La más habitual, con su preparación, es ii–V–I. En C mayor: Dm, G7, C.</string>
 </resources>

@@ -53,4 +53,14 @@
     <string name="b02_intro_body">Si construeixes una tríada sobre cada grau, només amb notes de la tonalitat, surten els acords diatònics. S\'escriuen amb números romans: majúscula si és major, minúscula si és menor i ° si és disminuït.\n\nEn C major: C és I, Dm és ii, Em és iii, F és IV, G és V, Am és vi i Bdim és vii°.\n\nL\'ordre dels tipus és el mateix en totes les tonalitats majors.</string>
     <string name="b02_seventh_title">El cinquè grau i la setena</string>
     <string name="b02_seventh_body">Si hi afegeixes la setena sense sortir de la tonalitat, I i IV queden maj7, i ii, iii i vi queden m7.\n\nNomés V dona un acord de tipus 7. En C major és G7: G, B, D, F. Per això l\'escriuràs com a V7.</string>
+    <string name="b03_name">Repòs, preparació i tensió</string>
+    <string name="b03_goal">Interpretar tònica, predominant i dominant dins d\'una tonalitat</string>
+    <string name="b03_intro_title">Què fa cada acord</string>
+    <string name="b03_intro_body">Dins d\'una tonalitat, els acords tenen una funció.\n\nTònica: és el repòs. Sobretot I.\nPredominant: s\'allunya del repòs i prepara la dominant. ii i IV.\nDominant: crea tensió i demana tornar a I. V i vii°.\n\nEscolta C, F, G7, C i fixa\'t en com G7 demana tornar a C.</string>
+    <string name="b03_context_title">La funció depèn de la tonalitat</string>
+    <string name="b03_context_body">G sempre té les mateixes notes: G, B, D. Però no sempre fa el mateix.\n\nEn C major és V: tensió. En G major és I: repòs. En D major és IV: preparació.\n\nEl tipus d\'acord el dius mirant només l\'acord. La funció només la pots dir si saps la tonalitat.</string>
+    <string name="b04_name">Resolucions i cadències</string>
+    <string name="b04_goal">Reconèixer V–I i ii–V–I</string>
+    <string name="b04_intro_title">De la tensió al repòs</string>
+    <string name="b04_intro_body">Quan V va a I, la tensió es resol. En C major, dins de G7, la B puja mig to fins a C i la F baixa mig to fins a E.\n\nAquest final es diu cadència. La més habitual, amb la seva preparació, és ii–V–I. En C major: Dm, G7, C.</string>
 </resources>

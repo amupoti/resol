@@ -45,7 +45,7 @@ class ProgressionPlaybackTest {
             rule.onNodeWithTag("chord_$step").assertIsSelected()
             for (note in steps[step].notes) rule.onNodeWithTag("key_${note.midi}").assertExists()
         }
-        rule.onNodeWithTag("chord_4").assertTextContains("V")
+        rule.onNodeWithTag("chord_4").assertTextContains("V").assertTextContains("G")
         // While it plays, the same button stops it.
         rule.onNodeWithTag("play_progression").performScrollTo().performClick()
         assertEquals(1, player.requests.size)

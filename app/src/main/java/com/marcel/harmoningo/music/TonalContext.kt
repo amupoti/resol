@@ -1,5 +1,8 @@
 package com.marcel.harmoningo.music
 
+/** What a chord does inside a key. The same chord does something else in another key. */
+enum class HarmonicFunction { TONIC, PREDOMINANT, DOMINANT }
+
 /** A major key: its scale, the chords made only of its notes, and their degrees. */
 data class TonalContext(val tonic: NoteName) {
     val scale: List<NoteName> = Interval.MAJOR_SCALE.mapIndexed { index, semitones ->
@@ -31,6 +34,16 @@ data class TonalContext(val tonic: NoteName) {
             ChordQuality.MINOR_SEVENTH -> numeral.lowercase() + "7"
             ChordQuality.DIMINISHED -> numeral.lowercase() + "°"
             else -> numeral.lowercase() + "ø7"
+        }
+    }
+
+    /** Null for chords that are not diatonic in this key. */
+    fun function(chord: Chord): HarmonicFunction? {
+        if (roman(chord) == null) return null
+        return when (degreeOf(chord.root)) {
+            2, 4 -> HarmonicFunction.PREDOMINANT
+            5, 7 -> HarmonicFunction.DOMINANT
+            else -> HarmonicFunction.TONIC
         }
     }
 
