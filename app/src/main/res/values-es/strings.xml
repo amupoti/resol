@@ -134,4 +134,8 @@
     <string name="review_start">Repasar</string>
     <string name="review_finished">Repaso completado</string>
     <string name="route_harmony">Entender progresiones</string>
+    <string name="progression_key">Tonalidad: %1$s mayor</string>
+    <string name="progression_notes">%1$s, de grave a agudo: %2$s</string>
+    <string name="progression_play">Escucha la progresión</string>
+    <string name="progression_stop">Parar</string>
 </resources>

@@ -19,13 +19,13 @@ class EarExerciseFactoryTest {
     fun soundsTheRightQualityInAComfortableRange() {
         val exercises = (0..200).map(::make)
         exercises.forEach { exercise ->
-            val midis = exercise.sound!!.chords.single().map { it.midi }
+            val midis = exercise.sound!!.steps.single().notes.map { it.midi }
             // A major seventh chord written by hand: 4, 7 and 11 semitones above the root.
             assertEquals(listOf(0, 4, 7, 11), midis.map { it - midis.first() })
             assertTrue("$midis", midis.first() >= 53 && midis.last() <= 84)
             assertEquals(Modality.EAR, exercise.modality)
         }
-        val roots = exercises.map { it.sound!!.chords.single().first().midi }.distinct()
+        val roots = exercises.map { it.sound!!.steps.single().notes.first().midi }.distinct()
         assertTrue("roots vary", roots.size >= 12)
     }
 

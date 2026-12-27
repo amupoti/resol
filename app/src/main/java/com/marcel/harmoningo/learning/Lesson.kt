@@ -1,8 +1,9 @@
 package com.marcel.harmoningo.learning
 
 import androidx.annotation.StringRes
+import com.marcel.harmoningo.audio.SoundStep
 import com.marcel.harmoningo.music.Chord
-import com.marcel.harmoningo.music.Note
+import com.marcel.harmoningo.music.TonalContext
 
 /** Stable identifiers: they are stored with the progress, so never rename them. */
 enum class LessonId { A01, A02, A03, A04, A05, A06, A07, A08, A09, A10, B01, B02 }
@@ -35,6 +36,7 @@ data class Explanation(
     val title: Label,
     val body: Label,
     val chords: List<Chord> = emptyList(),
+    val progression: Progression? = null,
 ) : Activity
 
 /** Played on a real piano. The app cannot check it, so it never affects mastery. */
@@ -52,6 +54,20 @@ sealed interface Exercise : Activity {
     val key: String
 }
 
+/** Chords of a key in order, to see and to hear. */
+data class Progression(
+    val key: TonalContext,
+    val chords: List<Chord>,
+    /** The chord that a question asks about. */
+    val focus: Int? = null,
+    /** Leaves out the last chord until the question is solved. */
+    val hideLast: Boolean = false,
+    /** Show the numerals from the start: only when they are not the answer. */
+    val showNumerals: Boolean = false,
+) {
+    val visibleChords: List<Chord> get() = if (hideLast) chords.dropLast(1) else chords
+}
+
 data class Option(val label: Label, val whyWrong: Label? = null)
 
 data class ChoiceExercise(
@@ -66,14 +82,16 @@ data class ChoiceExercise(
     val shownChord: Chord? = null,
     /** With sound this is an ear exercise: nothing on screen may reveal the answer. */
     val sound: SoundPrompt? = null,
+    /** In an ear exercise it appears only once solved. */
+    val progression: Progression? = null,
     override val key: String,
 ) : Exercise {
     override val modality: Modality
         get() = if (sound == null) Modality.THEORY else Modality.EAR
 }
 
-/** The chords to hear, in order, each one as concrete notes. */
-data class SoundPrompt(val chords: List<List<Note>>)
+/** What an ear exercise plays; the notes of a single chord can also be heard one by one. */
+data class SoundPrompt(val steps: List<SoundStep>)
 
 /** Build the chord on screen, in any octave. A slash chord also asks for its bass. */
 data class KeysExercise(

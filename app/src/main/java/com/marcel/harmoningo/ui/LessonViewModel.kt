@@ -84,6 +84,11 @@ class LessonViewModel(
 
     fun play(steps: List<SoundStep>) = player.play(steps)
 
+    fun stopSound() = player.stop()
+
+    /** Which step is sounding, so that the screen can follow a progression. */
+    val playingStep: StateFlow<Int?> get() = player.playingStep
+
     fun selectOption(index: Int) = update { ui ->
         if (ui.session.currentResult.solved) ui else ui.copy(selectedOption = index, feedback = null)
     }

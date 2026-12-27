@@ -17,6 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -27,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -38,6 +40,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.marcel.harmoningo.R
 import com.marcel.harmoningo.learning.ChoiceExercise
 import com.marcel.harmoningo.learning.Exercise
@@ -46,6 +49,7 @@ import com.marcel.harmoningo.learning.Feedback
 import com.marcel.harmoningo.learning.KeysExercise
 import com.marcel.harmoningo.learning.Label
 import com.marcel.harmoningo.learning.Modality
+import com.marcel.harmoningo.learning.Progression
 import com.marcel.harmoningo.learning.RealPianoPractice
 import com.marcel.harmoningo.learning.SessionKind
 import com.marcel.harmoningo.learning.SoundPrompt
@@ -56,6 +60,7 @@ import com.marcel.harmoningo.ui.components.ListenButtons
 import com.marcel.harmoningo.ui.components.MarkedKey
 import com.marcel.harmoningo.ui.components.PianoKeyboard
 import com.marcel.harmoningo.ui.components.PianoLayout
+import com.marcel.harmoningo.ui.components.ProgressionView
 import com.marcel.harmoningo.ui.components.ToneRow
 import com.marcel.harmoningo.ui.components.toneMarks
 
@@ -127,6 +132,7 @@ private fun LessonTopBar(index: Int, total: Int, onExit: () -> Unit) {
 private fun ExplanationContent(activity: Explanation, viewModel: LessonViewModel) {
     Heading(activity.title.resolve())
     Text(activity.body.resolve(), style = MaterialTheme.typography.bodyLarge)
+    activity.progression?.let { LessonProgression(it, solved = true, viewModel) }
     activity.chords.forEach { chord ->
         ChordCard(chord) {
             ListenButtons(ChordBuilder.build(chord).map { it.note }, viewModel::play)
@@ -141,11 +147,15 @@ private fun ChoiceContent(
     viewModel: LessonViewModel,
 ) {
     Heading(exercise.prompt.resolve())
-    exercise.sound?.let { sound -> EarPrompt(sound, viewModel) }
-    // The keys of an ear exercise appear only after it has been solved.
-    val chord = exercise.shownChord.takeIf {
-        exercise.sound == null || ui.session.currentResult.solved
+    val solved = ui.session.currentResult.solved
+    // Once solved, the progression takes over: it plays the same chords and shows them.
+    if (!solved || exercise.progression == null) {
+        exercise.sound?.let { sound -> EarPrompt(sound, viewModel) }
     }
+    // What an ear exercise is about appears only after it has been solved.
+    val revealed = exercise.sound == null || solved
+    if (revealed) exercise.progression?.let { LessonProgression(it, solved, viewModel) }
+    val chord = exercise.shownChord.takeIf { revealed }
     if (chord != null) {
         val tones = ChordBuilder.build(chord)
         PianoKeyboard(PianoLayout.rangeFor(tones.map { it.note.midi }), toneMarks(tones))
@@ -187,8 +197,32 @@ private fun ChoiceContent(
 
 @Composable
 private fun EarPrompt(sound: SoundPrompt, viewModel: LessonViewModel) {
-    val notes = sound.chords.single()
-    ListenButtons(notes, viewModel::play)
+    val single = sound.steps.singleOrNull()
+    if (single != null) {
+        ListenButtons(single.notes, viewModel::play)
+        return
+    }
+    val playing by viewModel.playingStep.collectAsStateWithLifecycle()
+    FilledTonalButton(
+        onClick = { if (playing == null) viewModel.play(sound.steps) else viewModel.stopSound() },
+        modifier = Modifier.testTag("listen_question"),
+    ) {
+        Text(
+            stringResource(
+                if (playing == null) R.string.progression_play else R.string.progression_stop,
+            ),
+        )
+    }
+}
+
+@Composable
+private fun LessonProgression(
+    progression: Progression,
+    solved: Boolean,
+    viewModel: LessonViewModel,
+) {
+    val playing by viewModel.playingStep.collectAsStateWithLifecycle()
+    ProgressionView(progression, solved, playing, viewModel::play, viewModel::stopSound)
 }
 
 @Composable

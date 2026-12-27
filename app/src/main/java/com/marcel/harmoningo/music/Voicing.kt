@@ -1,0 +1,46 @@
+package com.marcel.harmoningo.music
+
+import kotlin.math.abs
+
+/** Places the chords of a progression so that they connect smoothly. */
+object Voicing {
+    /** Lowest and highest key ever used: two octaves, so the keyboard fits on a phone. */
+    val RANGE = 48..71
+
+    /**
+     * The bass plays the root (or the slash note) between C3 and B3. Three upper voices
+     * stay as close as possible to the previous chord. In a seventh chord they are the
+     * third, the fifth and the seventh, because the bass already plays the root.
+     */
+    fun progression(chords: List<Chord>): List<List<Note>> {
+        var previous: List<Note>? = null
+        return chords.map { chord ->
+            val tones = ChordBuilder.build(chord.copy(bass = null)).map { it.note.name }
+            val bass = inOctaveFrom(chord.bass ?: chord.root, RANGE.first)
+            val candidates = positions(if (tones.size > 3) tones.drop(1) else tones)
+                .filter { it.first().midi > bass.midi }
+            val upper = candidates.minBy { distance(it, previous) }
+            previous = upper
+            listOf(bass) + upper
+        }
+    }
+
+    /** Close positions, one with each tone on top, in the octave that ends at B4. */
+    private fun positions(names: List<NoteName>): List<List<Note>> = names.map { top ->
+        val highest = inOctaveFrom(top, RANGE.last - 11)
+        val below = (names - top).map { name ->
+            val same = inOctaveFrom(name, RANGE.last - 11)
+            if (same.midi < highest.midi) same else same.shiftOctave(-1)
+        }
+        (below + highest).sortedBy { it.midi }
+    }
+
+    /** Without a previous chord, the one nearest to the middle of the register. */
+    private fun distance(voices: List<Note>, previous: List<Note>?): Int =
+        voices.indices.sumOf { abs(voices[it].midi - (previous?.get(it)?.midi ?: CENTER[it])) }
+
+    private fun inOctaveFrom(name: NoteName, lowest: Int): Note =
+        (0..8).map { Note(name, it) }.first { it.midi >= lowest }
+
+    private val CENTER = listOf(60, 64, 67)
+}

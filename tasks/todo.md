@@ -324,7 +324,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
   alteracions, sense tractar només C com a cas especial.
 - **Mida:** M.
 
-### [ ] T17 — Escoltar i seguir una progressió
+### [x] T17 — Escoltar i seguir una progressió
 
 - **Objectiu:** reproductor seqüencial pedagògic integrat en les lliçons.
 - **Dependències:** T05, T16.

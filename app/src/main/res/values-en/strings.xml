@@ -134,4 +134,8 @@
     <string name="review_start">Review</string>
     <string name="review_finished">Review finished</string>
     <string name="route_harmony">Understand progressions</string>
+    <string name="progression_key">Key: %1$s major</string>
+    <string name="progression_notes">%1$s, from low to high: %2$s</string>
+    <string name="progression_play">Play the progression</string>
+    <string name="progression_stop">Stop</string>
 </resources>

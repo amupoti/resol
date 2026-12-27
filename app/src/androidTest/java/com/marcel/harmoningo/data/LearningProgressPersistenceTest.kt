@@ -45,6 +45,8 @@ class LearningProgressPersistenceTest {
             Thread.sleep(300)
             val disk = LearningProgressStore(File(app.filesDir, "learning_progress.json")).load()
             assertEquals(memory, disk.progress)
+            // Closing a stopped activity makes ActivityScenario wait for its 45 s limit.
+            scenario.moveToState(Lifecycle.State.RESUMED)
         }
     }
 }

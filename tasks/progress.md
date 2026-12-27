@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T17**.
-- Tasques d'aplicació completades: **15 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T18**.
+- Tasques d'aplicació completades: **16 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -168,9 +168,17 @@
   Cada enunciat diu la tonalitat i només una opció és aliena a la tonalitat.
 - `Lessons.kt` crea qualsevol lliçó a partir de l'itinerari; el repàs inclou els graus.
 
+### T17 — 2026-12-27, verificada
+
+- 84 tests unitaris i 13 d'instrumentació passats; lint 0 errors.
+- L'acord que sona és el que s'il·lumina; tocar-ne un altre atura el so i el mostra en
+  silenci. Tots els tipus d'acord amb qualsevol fonamental caben entre C3 i B4.
+- Revisió visual de B02 a 360 dp. L'escolta real amb altaveu i auriculars segueix pendent.
+- El test de rotació esperava 45 s en tancar una activitat aturada; ara triga segons.
+
 ## Següent acció exacta
 
-1. Continuar amb T17.
+1. Continuar amb T18.
 
 ## Protocol d'actualització al final d'una tasca
 

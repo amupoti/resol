@@ -29,7 +29,9 @@ class SilentPlayer : SoundPlayer {
         requests += steps
     }
 
-    override fun stop() = Unit
+    override fun stop() {
+        playingStep.value = null
+    }
 }
 
 /** Repository in a throwaway file: tests never touch the real progress. */

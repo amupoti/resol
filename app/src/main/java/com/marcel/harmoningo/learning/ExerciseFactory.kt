@@ -1,6 +1,7 @@
 package com.marcel.harmoningo.learning
 
 import com.marcel.harmoningo.R
+import com.marcel.harmoningo.audio.NoteSynthesizer
 import com.marcel.harmoningo.music.Chord
 import com.marcel.harmoningo.music.ChordBuilder
 import com.marcel.harmoningo.music.ChordQuality
@@ -118,7 +119,7 @@ class ExerciseFactory(private val random: Random) {
         )
         return exercise.copy(
             shownChord = chord,
-            sound = SoundPrompt(listOf(ChordBuilder.build(chord, octave).map { it.note })),
+            sound = SoundPrompt(NoteSynthesizer.chord(ChordBuilder.build(chord, octave).map { it.note })),
             // The usual hint describes this very quality and would give it away.
             hint = res(R.string.hint_ear),
         )
