@@ -86,4 +86,19 @@
     <string name="quality_minor">Menor (m)</string>
     <string name="quality_dominant_seventh">Con séptima menor (7)</string>
     <string name="quality_major_seventh">Con séptima mayor (maj7)</string>
+    <string name="practice_mode">¿Dónde practicas ahora?</string>
+    <string name="mode_silent">Sin sonido</string>
+    <string name="mode_sound">Con sonido</string>
+    <string name="mode_piano">Al piano</string>
+    <string name="mode_silent_description">No suena nada. El oído queda pendiente y no te frena.</string>
+    <string name="mode_sound_description">Incluye los ejercicios de oído.</string>
+    <string name="mode_piano_description">Añade práctica en tu piano. La valoras tú.</string>
+    <string name="lesson_practice_ear">Practicar el oído pendiente</string>
+    <string name="lesson_skip_ear">Ahora no puedo</string>
+    <string name="lesson_skip">Saltar</string>
+    <string name="lesson_ear_pending">Has dejado ejercicios de oído pendientes. Los encontrarás en la lección cuando puedas escuchar.</string>
+    <string name="real_piano_title">Ahora, en tu piano</string>
+    <string name="real_piano_body">Toca %1$s sin mirar la pantalla. La app no te escucha: valóralo tú. No cuenta para el progreso.</string>
+    <string name="real_piano_done">Me ha salido</string>
+    <string name="real_piano_more">Todavía me cuesta</string>
 </resources>

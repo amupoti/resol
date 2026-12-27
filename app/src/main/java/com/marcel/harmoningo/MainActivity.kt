@@ -51,6 +51,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.marcel.harmoningo.data.LearningProgressRepository
 import com.marcel.harmoningo.data.SettingsRepository
+import com.marcel.harmoningo.learning.PracticeMode
 import com.marcel.harmoningo.model.AppLanguage
 import com.marcel.harmoningo.model.ThemePreference
 import com.marcel.harmoningo.ui.AppLanguageController
@@ -107,6 +108,7 @@ class MainActivity : ComponentActivity() {
                             recreate()
                         }
                     },
+                    onPracticeModeChange = viewModel::setPracticeMode,
                     lessonViewModel = lessonViewModel,
                     progress = progressRepository,
                     onRemindersEnabledChange = { enabled ->
@@ -223,6 +225,7 @@ private enum class Tab { LEARN, SETTINGS }
 private fun HarmoningoApp(
     state: AppUiState,
     onLanguageChange: (AppLanguage) -> Unit,
+    onPracticeModeChange: (PracticeMode) -> Unit,
     lessonViewModel: LessonViewModel,
     progress: LearningProgressRepository,
     onRemindersEnabledChange: (Boolean) -> Unit,
@@ -265,7 +268,9 @@ private fun HarmoningoApp(
             when (tab) {
                 Tab.LEARN -> LearningHomeScreen(
                     repository = progress,
-                    onOpenLesson = { lessonViewModel.open(it) },
+                    mode = state.practiceMode,
+                    onModeChange = onPracticeModeChange,
+                    onOpenLesson = { id, kind -> lessonViewModel.open(id, state.practiceMode, kind) },
                 )
                 Tab.SETTINGS -> SettingsScreen(
                     settings = state.reminderSettings,

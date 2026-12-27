@@ -86,4 +86,19 @@
     <string name="quality_minor">Minor (m)</string>
     <string name="quality_dominant_seventh">With a minor seventh (7)</string>
     <string name="quality_major_seventh">With a major seventh (maj7)</string>
+    <string name="practice_mode">Where are you practising?</string>
+    <string name="mode_silent">No sound</string>
+    <string name="mode_sound">With sound</string>
+    <string name="mode_piano">At the piano</string>
+    <string name="mode_silent_description">Nothing plays. Ear practice waits and never blocks you.</string>
+    <string name="mode_sound_description">Includes ear exercises.</string>
+    <string name="mode_piano_description">Adds practice on your own piano. You judge it yourself.</string>
+    <string name="lesson_practice_ear">Do the pending ear practice</string>
+    <string name="lesson_skip_ear">Not now</string>
+    <string name="lesson_skip">Skip</string>
+    <string name="lesson_ear_pending">Some ear exercises are pending. You will find them in the lesson when you can listen.</string>
+    <string name="real_piano_title">Now on your piano</string>
+    <string name="real_piano_body">Play %1$s without looking at the screen. The app does not listen: judge it yourself. It does not count towards your progress.</string>
+    <string name="real_piano_done">I got it</string>
+    <string name="real_piano_more">Still hard for me</string>
 </resources>

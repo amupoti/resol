@@ -34,6 +34,9 @@ data class Explanation(
     val chords: List<Chord> = emptyList(),
 ) : Activity
 
+/** Played on a real piano. The app cannot check it, so it never affects mastery. */
+data class RealPianoPractice(override val id: String, val chords: List<Chord>) : Activity
+
 /** Anything with a right answer that the app can check. */
 sealed interface Exercise : Activity {
     val concept: Concept
@@ -80,8 +83,16 @@ data class KeysExercise(
     override val key: String,
 ) : Exercise
 
+enum class SessionKind {
+    LESSON,
+
+    /** Only the listening that was left pending. */
+    EAR,
+}
+
 data class Lesson(
     val id: LessonId,
+    val kind: SessionKind,
     val contentVersion: Int,
     val activities: List<Activity>,
 )

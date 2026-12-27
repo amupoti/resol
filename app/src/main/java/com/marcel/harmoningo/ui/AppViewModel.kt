@@ -3,6 +3,7 @@ package com.marcel.harmoningo.ui
 import androidx.lifecycle.ViewModel
 import com.marcel.harmoningo.ReminderScheduler
 import com.marcel.harmoningo.data.SettingsRepository
+import com.marcel.harmoningo.learning.PracticeMode
 import com.marcel.harmoningo.model.AppLanguage
 import com.marcel.harmoningo.model.ReminderSettings
 import com.marcel.harmoningo.model.ThemePreference
@@ -12,6 +13,7 @@ data class AppUiState(
     val reminderSettings: ReminderSettings = ReminderSettings(),
     val themePreference: ThemePreference = ThemePreference.SYSTEM,
     val language: AppLanguage = AppLanguage.CATALAN,
+    val practiceMode: PracticeMode = PracticeMode.SOUND,
 )
 
 class AppViewModel(
@@ -23,6 +25,7 @@ class AppViewModel(
             reminderSettings = repository.reminderSettings(),
             themePreference = repository.themePreference(),
             language = repository.language(),
+            practiceMode = repository.practiceMode(),
         ),
     )
     val uiState: kotlinx.coroutines.flow.StateFlow<AppUiState> = _uiState
@@ -49,6 +52,11 @@ class AppViewModel(
     fun setThemePreference(themePreference: ThemePreference) {
         repository.saveThemePreference(themePreference)
         _uiState.value = _uiState.value.copy(themePreference = themePreference)
+    }
+
+    fun setPracticeMode(mode: PracticeMode) {
+        repository.savePracticeMode(mode)
+        _uiState.value = _uiState.value.copy(practiceMode = mode)
     }
 
     fun setLanguage(language: AppLanguage) {

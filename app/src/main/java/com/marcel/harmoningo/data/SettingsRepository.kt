@@ -1,6 +1,7 @@
 package com.marcel.harmoningo.data
 
 import android.content.Context
+import com.marcel.harmoningo.learning.PracticeMode
 import com.marcel.harmoningo.model.AppLanguage
 import com.marcel.harmoningo.model.ReminderSettings
 import com.marcel.harmoningo.model.ThemePreference
@@ -38,6 +39,13 @@ class SettingsRepository(context: Context) {
         preferences.edit().putString(LANGUAGE_KEY, language.tag).apply()
     }
 
+    fun practiceMode(): PracticeMode =
+        PracticeMode.fromStoredValue(preferences.getString(PRACTICE_MODE_KEY, null))
+
+    fun savePracticeMode(mode: PracticeMode) {
+        preferences.edit().putString(PRACTICE_MODE_KEY, mode.name).apply()
+    }
+
     private fun storedTime(key: String, default: LocalTime): LocalTime =
         preferences.getString(key, null)
             ?.let { value -> runCatching { LocalTime.parse(value) }.getOrNull() }
@@ -47,6 +55,7 @@ class SettingsRepository(context: Context) {
         const val REMINDERS_ENABLED_KEY = "reminders_enabled"
         const val FIRST_REMINDER_TIME_KEY = "first_reminder_time"
         const val SECOND_REMINDER_TIME_KEY = "second_reminder_time"
+        const val PRACTICE_MODE_KEY = "practice_mode"
         const val LANGUAGE_KEY = "language"
         const val THEME_PREFERENCE_KEY = "theme_preference"
     }

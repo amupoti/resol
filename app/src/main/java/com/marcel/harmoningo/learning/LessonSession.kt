@@ -23,6 +23,10 @@ data class ActivityResult(
     val firstTryCorrect: Boolean = false,
     val helped: Boolean = false,
     val solved: Boolean = false,
+    /** Left for later, neither right nor wrong. */
+    val skipped: Boolean = false,
+    /** What the person said about playing it on a real piano; never checked. */
+    val selfAssessed: Boolean? = null,
 )
 
 /** Immutable state of one run through a lesson. */
@@ -35,7 +39,11 @@ data class LessonSession(
     val finished: Boolean get() = index >= lesson.activities.size
     val current: Activity? get() = lesson.activities.getOrNull(index)
     val currentResult: ActivityResult get() = current?.let { results[it.id] } ?: ActivityResult()
-    val canContinue: Boolean get() = current is Explanation || currentResult.solved
+    val canContinue: Boolean
+        get() = current is Explanation || current is RealPianoPractice ||
+            currentResult.solved || currentResult.skipped
+    val earSkipped: Boolean
+        get() = exercises.any { it.modality == Modality.EAR && results[it.id]?.solved != true }
 
     private val exercises get() = lesson.activities.filterIsInstance<Exercise>()
     val exerciseCount: Int get() = exercises.count { results[it.id]?.solved == true }
@@ -73,17 +81,49 @@ data class LessonSession(
 
     fun save() = SavedSession(
         lesson.id.name, lesson.contentVersion, seed, index, results, questions(lesson),
+        lesson.kind.name,
     )
 
-    fun next(): LessonSession = if (canContinue) copy(index = index + 1) else this
+    fun next(mode: PracticeMode): LessonSession =
+        if (canContinue) copy(index = index + 1).adapt(mode) else this
+
+    /** Moves past the activities that this mode leaves out, marking them as skipped. */
+    fun adapt(mode: PracticeMode): LessonSession {
+        var session = this
+        while (true) {
+            val activity = session.current ?: return session
+            val started = session.currentResult.attempts > 0
+            if (mode.includes(activity) || started) return session
+            session = session.markSkipped().copy(index = session.index + 1)
+        }
+    }
+
+    /** "I can't listen now": only for ear exercises. */
+    fun skipEar(mode: PracticeMode): LessonSession {
+        val exercise = current as? Exercise ?: return this
+        if (exercise.modality != Modality.EAR || currentResult.solved) return this
+        return markSkipped().next(mode)
+    }
+
+    fun selfAssess(played: Boolean): LessonSession {
+        val activity = current as? RealPianoPractice ?: return this
+        return copy(results = results + (activity.id to currentResult.copy(selfAssessed = played)))
+    }
+
+    private fun markSkipped(): LessonSession {
+        val exercise = current as? Exercise ?: return this
+        return copy(results = results + (exercise.id to currentResult.copy(skipped = true)))
+    }
 
     companion object {
-        fun start(id: LessonId, seed: Long) = LessonSession(SymbolLessons.create(id, seed), seed)
+        fun start(id: LessonId, seed: Long, kind: SessionKind = SessionKind.LESSON) =
+            LessonSession(SymbolLessons.create(id, seed, kind), seed)
 
         /** Null when the content has changed and the same questions no longer exist. */
         fun restore(saved: SavedSession): LessonSession? {
             val id = LessonId.entries.find { it.name == saved.lessonId } ?: return null
-            val lesson = SymbolLessons.create(id, saved.seed)
+            val kind = SessionKind.entries.find { it.name == saved.kind } ?: return null
+            val lesson = SymbolLessons.create(id, saved.seed, kind)
             val same = lesson.contentVersion == saved.contentVersion &&
                 questions(lesson) == saved.questions && saved.index in lesson.activities.indices
             return if (same) LessonSession(lesson, saved.seed, saved.index, saved.results) else null

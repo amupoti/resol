@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T10**.
-- Tasques d'aplicació completades: **8 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T11**.
+- Tasques d'aplicació completades: **9 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -121,9 +121,16 @@
 - El piano, el símbol i la pista de l'acord no apareixen fins que s'encerta; res no
   sona sol; la llavor reprodueix el mateix so; fonamentals i registre variats (F3–C6).
 
+### T10 — 2026-12-27, verificada
+
+- Tots els tests unitaris (54) i d'instrumentació (8) passats; lint 0 errors.
+- Sense so: cap activitat auditiva i lliçó completable; l'oïda queda pendent i es
+  recupera amb una sessió només d'oïda. L'autoavaluació al piano no compta mai.
+- El selector és a la pantalla Aprendre, no a Ajustos, per poder-lo canviar de pressa.
+
 ## Següent acció exacta
 
-1. Continuar amb T10.
+1. Continuar amb T11.
 
 ## Protocol d'actualització al final d'una tasca
 

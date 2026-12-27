@@ -90,4 +90,19 @@
     <string name="quality_minor">Menor (m)</string>
     <string name="quality_dominant_seventh">Amb setena menor (7)</string>
     <string name="quality_major_seventh">Amb setena major (maj7)</string>
+    <string name="practice_mode">On practiques ara?</string>
+    <string name="mode_silent">Sense so</string>
+    <string name="mode_sound">Amb so</string>
+    <string name="mode_piano">Al piano</string>
+    <string name="mode_silent_description">Res no sona. L\'oïda queda pendent i no et frena.</string>
+    <string name="mode_sound_description">Inclou els exercicis d\'oïda.</string>
+    <string name="mode_piano_description">Afegeix pràctica al teu piano. Te la valores tu.</string>
+    <string name="lesson_practice_ear">Practica l\'oïda pendent</string>
+    <string name="lesson_skip_ear">Ara no puc</string>
+    <string name="lesson_skip">Salta-ho</string>
+    <string name="lesson_ear_pending">Has deixat exercicis d\'oïda pendents. Els trobaràs a la lliçó quan puguis escoltar.</string>
+    <string name="real_piano_title">Ara, al teu piano</string>
+    <string name="real_piano_body">Toca %1$s sense mirar la pantalla. L\'app no t\'escolta: valora-ho tu. No compta per al progrés.</string>
+    <string name="real_piano_done">M\'ha sortit</string>
+    <string name="real_piano_more">Encara em costa</string>
 </resources>

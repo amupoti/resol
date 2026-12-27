@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -44,6 +45,8 @@ import com.marcel.harmoningo.learning.Explanation
 import com.marcel.harmoningo.learning.Feedback
 import com.marcel.harmoningo.learning.KeysExercise
 import com.marcel.harmoningo.learning.Label
+import com.marcel.harmoningo.learning.Modality
+import com.marcel.harmoningo.learning.RealPianoPractice
 import com.marcel.harmoningo.learning.SoundPrompt
 import com.marcel.harmoningo.music.ChordBuilder
 import com.marcel.harmoningo.ui.components.ChordCard
@@ -88,6 +91,7 @@ fun LessonScreen(ui: LessonUiState, viewModel: LessonViewModel, onExit: () -> Un
                 is Explanation -> ExplanationContent(activity, viewModel)
                 is ChoiceExercise -> ChoiceContent(activity, ui, viewModel)
                 is KeysExercise -> KeysContent(activity, ui, viewModel)
+                is RealPianoPractice -> RealPianoContent(activity, viewModel)
                 null -> Summary(ui)
             }
             (session.current as? Exercise)?.let { exercise ->
@@ -187,6 +191,23 @@ private fun EarPrompt(sound: SoundPrompt, viewModel: LessonViewModel) {
 }
 
 @Composable
+private fun RealPianoContent(activity: RealPianoPractice, viewModel: LessonViewModel) {
+    Heading(stringResource(R.string.real_piano_title))
+    Text(
+        stringResource(R.string.real_piano_body, activity.chords.joinToString(", ") { it.symbol }),
+        style = MaterialTheme.typography.bodyLarge,
+    )
+    OutlinedButton(
+        onClick = { viewModel.selfAssess(true) },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+    ) { Text(stringResource(R.string.real_piano_done)) }
+    OutlinedButton(
+        onClick = { viewModel.selfAssess(false) },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+    ) { Text(stringResource(R.string.real_piano_more)) }
+}
+
+@Composable
 private fun KeysContent(exercise: KeysExercise, ui: LessonUiState, viewModel: LessonViewModel) {
     Heading(exercise.prompt.resolve())
     val solved = ui.session.currentResult.solved
@@ -258,6 +279,9 @@ private fun Summary(ui: LessonUiState) {
         ),
         style = MaterialTheme.typography.bodyLarge,
     )
+    if (ui.session.earSkipped) {
+        Panel(stringResource(R.string.lesson_ear_pending))
+    }
 }
 
 @Composable
@@ -277,7 +301,13 @@ private fun BottomActions(ui: LessonUiState, viewModel: LessonViewModel, onExit:
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (session.current is Exercise && session.currentResult.attempts == 0 && !ui.hintShown) {
+        val exercise = session.current as? Exercise
+        if (exercise?.modality == Modality.EAR && !session.currentResult.solved) {
+            TextButton(onClick = { viewModel.skipEar() }, modifier = Modifier.testTag("skip_ear")) {
+                Text(stringResource(R.string.lesson_skip_ear))
+            }
+        }
+        if (exercise != null && session.currentResult.attempts == 0 && !ui.hintShown) {
             TextButton(onClick = viewModel::showHint) { Text(stringResource(R.string.lesson_hint)) }
         }
         Button(
@@ -294,6 +324,7 @@ private fun BottomActions(ui: LessonUiState, viewModel: LessonViewModel, onExit:
                 stringResource(
                     when {
                         session.finished -> R.string.lesson_back_home
+                        session.current is RealPianoPractice -> R.string.lesson_skip
                         session.canContinue -> R.string.lesson_continue
                         ui.feedback != null -> R.string.lesson_retry
                         else -> R.string.lesson_check

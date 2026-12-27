@@ -10,6 +10,8 @@ import com.marcel.harmoningo.learning.Feedback
 import com.marcel.harmoningo.learning.KeysExercise
 import com.marcel.harmoningo.learning.LessonId
 import com.marcel.harmoningo.learning.LessonSession
+import com.marcel.harmoningo.learning.PracticeMode
+import com.marcel.harmoningo.learning.SessionKind
 import java.time.LocalDate
 import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -34,20 +36,31 @@ class LessonViewModel(
     private val repository: LearningProgressRepository,
     private val today: () -> LocalDate = LocalDate::now,
 ) : ViewModel() {
+    private var mode = PracticeMode.SOUND
     private val _state = MutableStateFlow<LessonUiState?>(null)
 
     /** Null while no lesson is open. */
     val state: StateFlow<LessonUiState?> = _state
 
     /** Resumes the interrupted session of this lesson, or starts a new one. */
-    fun open(id: LessonId, seed: Long = Random.nextLong()) {
+    fun open(
+        id: LessonId,
+        mode: PracticeMode = PracticeMode.SOUND,
+        kind: SessionKind = SessionKind.LESSON,
+        seed: Long = Random.nextLong(),
+    ) {
         val session = repository.progress.value.session
-            ?.takeIf { it.lessonId == id.name }
+            ?.takeIf { it.lessonId == id.name && it.kind == kind.name }
             ?.let(LessonSession::restore)
-            ?: LessonSession.start(id, seed)
-        _state.value = LessonUiState(session)
-        repository.update { it.copy(session = session.save()) }
+            ?: LessonSession.start(id, seed, kind)
+        this.mode = mode
+        moveTo(session.adapt(mode))
     }
+
+    fun skipEar() = _state.value?.let { moveTo(it.session.skipEar(mode)) }
+
+    fun selfAssess(played: Boolean) =
+        _state.value?.let { moveTo(it.session.selfAssess(played).next(mode)) }
 
     fun close() {
         player.stop()
@@ -85,10 +98,14 @@ class LessonViewModel(
         ui.copy(session = session, hintShown = true)
     }
 
-    fun next() = update { ui ->
-        if (!ui.session.canContinue) return@update ui
+    fun next() {
+        val session = _state.value?.session ?: return
+        if (session.canContinue) moveTo(session.next(mode))
+    }
+
+    /** Shows another activity and stores the position, or the completion. */
+    private fun moveTo(session: LessonSession) {
         player.stop()
-        val session = ui.session.next()
         repository.update {
             if (session.finished) {
                 it.recordCompletion(session).copy(session = null)
@@ -96,7 +113,7 @@ class LessonViewModel(
                 it.copy(session = session.save())
             }
         }
-        LessonUiState(session)
+        _state.value = LessonUiState(session)
     }
 
     private inline fun update(change: (LessonUiState) -> LessonUiState) {

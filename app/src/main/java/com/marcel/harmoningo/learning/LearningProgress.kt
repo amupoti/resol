@@ -57,6 +57,8 @@ data class LessonProgress(
     val contentVersion: Int = 0,
     val lastExercises: Int = 0,
     val lastFirstTry: Int = 0,
+    /** Listening skipped the last time; it does not block the theory. */
+    val earPending: Boolean = false,
 )
 
 /** Enough to rebuild the same questions, and to notice when that is impossible. */
@@ -68,6 +70,7 @@ data class SavedSession(
     val index: Int,
     val results: Map<String, ActivityResult>,
     val questions: List<String>,
+    val kind: String = SessionKind.LESSON.name,
 )
 
 /** The whole stored document. New fields need a default value. */
@@ -97,6 +100,11 @@ data class LearningProgress(
 
     fun recordCompletion(session: LessonSession): LearningProgress {
         val id = session.lesson.id
+        if (session.lesson.kind == SessionKind.EAR) {
+            val before = lesson(id) ?: return this
+            val after = before.copy(earPending = session.earSkipped)
+            return copy(lessons = lessons + (id.name to after))
+        }
         return copy(
             lessons = lessons + (
                 id.name to LessonProgress(
@@ -104,6 +112,7 @@ data class LearningProgress(
                     contentVersion = session.lesson.contentVersion,
                     lastExercises = session.exerciseCount,
                     lastFirstTry = session.firstTryCount,
+                    earPending = session.earSkipped,
                 )
             ),
         )

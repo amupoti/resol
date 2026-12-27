@@ -8,7 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LessonSessionTest {
-    private val start = LessonSession.start(LessonId.A02, seed = 7).next()
+    private val start = LessonSession.start(LessonId.A02, seed = 7).next(PracticeMode.SOUND)
     private val exercise = start.current as ChoiceExercise
     private val right = Answer.Choice(exercise.correct)
     private val wrong = Answer.Choice((exercise.correct + 1) % exercise.options.size)
@@ -16,10 +16,10 @@ class LessonSessionTest {
     @Test
     fun explanationsAreReadAndExercisesMustBeSolved() {
         assertFalse(start.canContinue)
-        assertEquals(start, start.next())
+        assertEquals(start, start.next(PracticeMode.SOUND))
         val (solved, feedback) = start.submit(right)
         assertTrue(feedback!!.correct)
-        assertEquals(start.index + 1, solved.next().index)
+        assertEquals(start.index + 1, solved.next(PracticeMode.SOUND).index)
     }
 
     @Test
@@ -58,7 +58,7 @@ class LessonSessionTest {
             (session.current as? Exercise)?.let {
                 session = session.submit(rightAnswer(it)).first
             }
-            session = session.next()
+            session = session.next(PracticeMode.SOUND)
         }
         assertEquals(9, session.exerciseCount)
         assertEquals(9, session.firstTryCount)

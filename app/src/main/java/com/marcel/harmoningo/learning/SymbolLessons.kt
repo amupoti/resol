@@ -14,14 +14,23 @@ import kotlin.random.Random
 /** Itinerary A: reading and building chords. */
 object SymbolLessons {
     /** Raise it when activities change: interrupted sessions of older versions restart. */
-    const val CONTENT_VERSION = 3
+    const val CONTENT_VERSION = 4
 
-    fun create(id: LessonId, seed: Long): Lesson {
+    fun create(id: LessonId, seed: Long, kind: SessionKind = SessionKind.LESSON): Lesson {
         val make = ExerciseFactory(Random(seed))
         val activities = when (id) {
             LessonId.A02 -> sevenths(make)
         }
-        return Lesson(id, CONTENT_VERSION, activities)
+        return Lesson(
+            id = id,
+            kind = kind,
+            contentVersion = CONTENT_VERSION,
+            activities = when (kind) {
+                SessionKind.LESSON -> activities
+                SessionKind.EAR ->
+                    activities.filter { it is Exercise && it.modality == Modality.EAR }
+            },
+        )
     }
 
     private fun onC(vararg qualities: ChordQuality) = qualities.map { Chord(NoteName(Letter.C), it) }
@@ -44,6 +53,7 @@ object SymbolLessons {
             make.keys("keysmaj7", concept, MAJOR_SEVENTH),
             make.ear("ear7", concept, DOMINANT_SEVENTH, listOf(DOMINANT_SEVENTH, MAJOR_SEVENTH)),
             make.ear("earmaj7", concept, MAJOR_SEVENTH, listOf(MAJOR, DOMINANT_SEVENTH, MAJOR_SEVENTH)),
+            RealPianoPractice("piano", onC(DOMINANT_SEVENTH, MAJOR_SEVENTH)),
         )
     }
 }

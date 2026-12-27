@@ -211,7 +211,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
   variades i absència de revelació de resposta en text o descripcions accessibles.
 - **Mida:** M.
 
-### [ ] T10 — Adaptar la sessió al carrer o al piano real
+### [x] T10 — Adaptar la sessió al carrer o al piano real
 
 - **Objectiu:** implementar els contextos d'ús acordats.
 - **Dependències:** T09.

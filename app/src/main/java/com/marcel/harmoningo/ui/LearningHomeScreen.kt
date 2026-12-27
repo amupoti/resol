@@ -13,6 +13,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,11 +29,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.marcel.harmoningo.R
 import com.marcel.harmoningo.data.LearningProgressRepository
 import com.marcel.harmoningo.learning.LessonId
+import com.marcel.harmoningo.learning.PracticeMode
+import com.marcel.harmoningo.learning.SessionKind
 
 @Composable
 fun LearningHomeScreen(
     repository: LearningProgressRepository,
-    onOpenLesson: (LessonId) -> Unit,
+    mode: PracticeMode,
+    onModeChange: (PracticeMode) -> Unit,
+    onOpenLesson: (LessonId, SessionKind) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val progress by repository.progress.collectAsStateWithLifecycle()
@@ -81,6 +89,7 @@ fun LearningHomeScreen(
                 }
             }
         }
+        item { PracticeModePicker(mode, onModeChange) }
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -96,7 +105,7 @@ fun LearningHomeScreen(
                     )
                     Spacer(Modifier.height(12.dp))
                     Button(
-                        onClick = { onOpenLesson(LessonId.A02) },
+                        onClick = { onOpenLesson(LessonId.A02, SessionKind.LESSON) },
                         modifier = Modifier.testTag("open_A02"),
                     ) {
                         val status = when {
@@ -105,6 +114,13 @@ fun LearningHomeScreen(
                             else -> R.string.lesson_start
                         }
                         Text(stringResource(status))
+                    }
+                    if (progress.lesson(LessonId.A02)?.earPending == true) {
+                        OutlinedButton(
+                            onClick = { onOpenLesson(LessonId.A02, SessionKind.EAR) },
+                            enabled = mode != PracticeMode.SILENT,
+                            modifier = Modifier.testTag("ear_A02"),
+                        ) { Text(stringResource(R.string.lesson_practice_ear)) }
                     }
                 }
             }
@@ -121,5 +137,47 @@ private fun Notice(text: String) {
         shape = MaterialTheme.shapes.medium,
     ) {
         Text(text, Modifier.padding(16.dp), style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+@Composable
+private fun PracticeModePicker(mode: PracticeMode, onModeChange: (PracticeMode) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            stringResource(R.string.practice_mode),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            PracticeMode.entries.forEachIndexed { index, option ->
+                SegmentedButton(
+                    selected = mode == option,
+                    onClick = { onModeChange(option) },
+                    shape = SegmentedButtonDefaults.itemShape(index, PracticeMode.entries.size),
+                    icon = {},
+                    modifier = Modifier.testTag("mode_$option"),
+                ) {
+                    Text(
+                        stringResource(
+                            when (option) {
+                                PracticeMode.SILENT -> R.string.mode_silent
+                                PracticeMode.SOUND -> R.string.mode_sound
+                                PracticeMode.PIANO -> R.string.mode_piano
+                            },
+                        ),
+                    )
+                }
+            }
+        }
+        Text(
+            stringResource(
+                when (mode) {
+                    PracticeMode.SILENT -> R.string.mode_silent_description
+                    PracticeMode.SOUND -> R.string.mode_sound_description
+                    PracticeMode.PIANO -> R.string.mode_piano_description
+                },
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.secondary,
+        )
     }
 }
