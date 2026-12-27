@@ -2,13 +2,13 @@
     <string name="a02_name">{C7} i {Cmaj7}</string>
     <string name="a02_goal">Canviar i explicar la setena correcta</string>
     <string name="a02_intro_title">Una sola nota de diferència</string>
-    <string name="a02_intro_body">{C7} i {Cmaj7} comparteixen {C}, {E} i {G}. Només canvia la quarta nota, la setena: {Bb} a {C7} i {B} a {Cmaj7}. Escolta\'ls i compara\'ls.</string>
+    <string name="a02_intro_body">{C7} i {Cmaj7} comparteixen {C}, {E} i {G}. Només canvia la quarta nota, la setena: {Bb} a {C7} i {B} a {Cmaj7}. Escolta\'ls i compara\'ls.\n\nPer trobar la setena, baixa des de la fonamental de dalt, que és la mateixa nota una octava (dotze semitons) més amunt.</string>
     <string name="a02_rule_title">Què diu «maj»</string>
     <string name="a02_rule_body">«maj» parla de la setena, no de la tercera. La tríada és major en tots dos casos.\n\n7 → setena menor, a 2 semitons de la fonamental de dalt.\nmaj7 → setena major, a només 1 semitò.</string>
     <string name="a01_name">Major i menor</string>
     <string name="a01_goal">Relacionar el símbol, els intervals i les tecles</string>
     <string name="a01_intro_title">Tres notes i un número</string>
-    <string name="a01_intro_body">La nota que dona nom a l\'acord és la fonamental, el punt de partida (1). Hi sumem la tercera (3) i la quinta (5).\n\nA {C} major, la tercera és {E}, a 4 semitons. A {Cm} baixa a {Eb}, a 3 semitons, i per això l\'escrivim b3.</string>
+    <string name="a01_intro_body">La nota que dona nom a l\'acord és la fonamental, el punt de partida (1). Hi sumem la tercera (3) i la quinta (5). Un acord de tres notes fet així és una tríada.\n\nLa distància entre dues notes és un interval, i es compta en semitons. Un semitò és el pas a la tecla del costat, blanca o negra. El sostingut (#) apuja la nota un semitò i el bemoll (b) l\'abaixa.\n\nA {C} major, la tercera és {E}, a 4 semitons: és una tercera major. A {Cm} baixa a {Eb}, a 3 semitons: és una tercera menor, i per això l\'escrivim b3. En tots dos acords la quinta és {G}, a 7 semitons: és una quinta justa.</string>
     <string name="a03_name">Menors amb setena</string>
     <string name="a03_goal">Construir m7 sense confondre\'l amb maj7</string>
     <string name="a03_intro_title">La m parla de la tercera</string>
@@ -16,7 +16,7 @@
     <string name="a04_name">Disminuïts</string>
     <string name="a04_goal">Construir dim i trobar la quinta disminuïda</string>
     <string name="a04_intro_title">Un menor encara més estret</string>
-    <string name="a04_intro_body">Agafa {Cm} i abaixa la quinta un semitò: {G} passa a {Gb}. Ja tens {Cdim}, amb dues terceres menors seguides.\n\nTambé el veuràs escrit {C}°. Sona inestable, amb ganes de moure\'s.</string>
+    <string name="a04_intro_body">Agafa {Cm} i abaixa la quinta un semitò: {G} passa a {Gb}. Ja tens {Cdim}, amb dues terceres menors seguides.\n\nSi la quinta ja portava un bemoll, ara en porta dos: a {Abm} és {Eb} i a {Abdim} és {Ebb}.\n\nTambé el veuràs escrit {C}°. Sona inestable, amb ganes de moure\'s.</string>
     <string name="a05_name">Augmentats</string>
     <string name="a05_goal">Construir aug i trobar la quinta augmentada</string>
     <string name="a05_intro_title">Un major que s\'obre</string>
@@ -24,7 +24,7 @@
     <string name="a06_name">m7b5 i dim7</string>
     <string name="a06_goal">Distingir el semidisminuït del disminuït de setena</string>
     <string name="a06_intro_title">La mateixa tríada, dues setenes</string>
-    <string name="a06_intro_body">Tots dos comencen amb la tríada disminuïda {B}, {D}, {F}.\n\n{Bm7b5} (o {B}ø7) hi afegeix {A}, la setena menor.\n{Bdim7} (o {B}°7) hi afegeix {Ab}, un semitò més avall.\n\nCompte: {Bdim}, sense 7, és només la tríada.</string>
+    <string name="a06_intro_body">Tots dos comencen amb la tríada disminuïda {B}, {D}, {F}.\n\n{Bm7b5} (o {B}ø7) hi afegeix {A}, la setena menor. És el semidisminuït.\n{Bdim7} (o {B}°7) hi afegeix {Ab}, un semitò més avall, i per això s\'escriu bb7. És el disminuït de setena.\n\nCompte: {Bdim}, sense 7, és només la tríada.</string>
     <string name="a07_name">Suspesos</string>
     <string name="a07_goal">Distingir sus2 i sus4 de major i menor</string>
     <string name="a07_intro_title">La tercera desapareix</string>
@@ -36,7 +36,7 @@
     <string name="a09_name">Baix i inversions</string>
     <string name="a09_goal">Interpretar un símbol amb barra, com {C/E}</string>
     <string name="a09_intro_title">La barra parla del baix</string>
-    <string name="a09_intro_body">{C/E} és l\'acord {C} amb la {E} a baix de tot. Les notes són les mateixes, {C}, {E} i {G}, però ara la més greu és {E}.\n\nLa fonamental continua sent {C}. La fonamental dona nom a l\'acord; el baix és només la nota que sona més avall.</string>
+    <string name="a09_intro_body">{C/E} és l\'acord {C} amb la {E} a baix de tot. Les notes són les mateixes, {C}, {E} i {G}, però ara la més greu és {E}.\n\nLa fonamental continua sent {C}. La fonamental dona nom a l\'acord; el baix és només la nota que sona més avall. Quan el baix no és la fonamental, l\'acord és una inversió.</string>
     <string name="a10_name">Repàs de lectura</string>
     <string name="a10_goal">Resoldre tots els símbols amb altres fonamentals</string>
     <string name="a10_intro_title">Llegeix el símbol per parts</string>
@@ -44,7 +44,7 @@
     <string name="b01_name">Tonalitat i graus</string>
     <string name="b01_goal">Distingir tònica, fonamental i número de grau</string>
     <string name="b01_intro_title">Les set notes d\'una tonalitat</string>
-    <string name="b01_intro_body">Una tonalitat major té set notes. Es numeren des de la tònica, i cada número és un grau.\n\nEn {C} major: {C} és 1, {D} és 2, {E} és 3, {F} és 4, {G} és 5, {A} és 6 i {B} és 7.\n\nEn una altra tonalitat, la mateixa nota té un altre número: {G} és el grau 5 de {C} major, però és el grau 1 de {G} major.</string>
+    <string name="b01_intro_body">Una tonalitat major té set notes, que en ordre formen la seva escala. Es numeren des de la tònica, i cada número és un grau.\n\nEn {C} major: {C} és 1, {D} és 2, {E} és 3, {F} és 4, {G} és 5, {A} és 6 i {B} és 7.\n\nEn una altra tonalitat, la mateixa nota té un altre número: {G} és el grau 5 de {C} major, però és el grau 1 de {G} major.</string>
     <string name="b01_center_title">Tònica no és fonamental</string>
     <string name="b01_center_body">La tònica és el centre de la tonalitat, el lloc on la música descansa. No canvia mentre no canviï la tonalitat.\n\nLa fonamental és la nota que dona nom a cada acord, i canvia amb cada acord.\n\nEn {C} major, quan sona {Am}, la fonamental és {A} i la tònica continua sent {C}.</string>
     <string name="b02_name">Acords diatònics</string>
@@ -52,17 +52,17 @@
     <string name="b02_intro_title">Un acord per a cada grau</string>
     <string name="b02_intro_body">Si construeixes una tríada sobre cada grau, només amb notes de la tonalitat, surten els acords diatònics. S\'escriuen amb números romans: majúscula si és major, minúscula si és menor i ° si és disminuït.\n\nEn {C} major: {C} és I, {Dm} és ii, {Em} és iii, {F} és IV, {G} és V, {Am} és vi i {Bdim} és vii°.\n\nL\'ordre dels tipus és el mateix en totes les tonalitats majors.</string>
     <string name="b02_seventh_title">El cinquè grau i la setena</string>
-    <string name="b02_seventh_body">Si hi afegeixes la setena sense sortir de la tonalitat, I i IV queden maj7, i ii, iii i vi queden m7.\n\nNomés V dona un acord de tipus 7. En {C} major és {G7}: {G}, {B}, {D}, {F}. Per això l\'escriuràs com a V7.</string>
+    <string name="b02_seventh_body">Si hi afegeixes la setena sense sortir de la tonalitat, I i IV queden maj7, i ii, iii i vi queden m7. S\'escriuen Imaj7, IVmaj7, ii7, iii7 i vi7.\n\nNomés V dona un acord de tipus 7. En {C} major és {G7}: {G}, {B}, {D}, {F}. Per això l\'escriuràs com a V7.</string>
     <string name="b03_name">Repòs, preparació i tensió</string>
     <string name="b03_goal">Interpretar tònica, predominant i dominant dins d\'una tonalitat</string>
     <string name="b03_intro_title">Què fa cada acord</string>
-    <string name="b03_intro_body">Dins d\'una tonalitat, els acords tenen una funció.\n\nTònica: és el repòs. Sobretot I.\nPredominant: s\'allunya del repòs i prepara la dominant. ii i IV.\nDominant: crea tensió i demana tornar a I. V i vii°.\n\nEscolta {C}, {F}, {G7}, {C} i fixa\'t en com {G7} demana tornar a {C}.</string>
+    <string name="b03_intro_body">Dins d\'una tonalitat, els acords tenen una funció.\n\nTònica: és el repòs. Sobretot I.\nPredominant: s\'allunya del repòs i prepara la dominant. ii i IV.\nDominant: crea tensió i demana tornar a I. V i vii°.\n\nUna sèrie d\'acords seguits és una progressió. Escolta {C}, {F}, {G7}, {C} i fixa\'t en com {G7} demana tornar a {C}.</string>
     <string name="b03_context_title">La funció depèn de la tonalitat</string>
     <string name="b03_context_body">{G} sempre té les mateixes notes: {G}, {B}, {D}. Però no sempre fa el mateix.\n\nEn {C} major és V: tensió. En {G} major és I: repòs. En {D} major és IV: preparació.\n\nEl tipus d\'acord el dius mirant només l\'acord. La funció només la pots dir si saps la tonalitat.</string>
     <string name="b04_name">Resolucions i cadències</string>
     <string name="b04_goal">Reconèixer V–I i ii–V–I</string>
     <string name="b04_intro_title">De la tensió al repòs</string>
-    <string name="b04_intro_body">Quan V va a I, la tensió es resol. En {C} major, dins de {G7}, la {B} puja mig to fins a {C} i la {F} baixa mig to fins a {E}.\n\nAquest final es diu cadència. La més habitual, amb la seva preparació, és ii–V–I. En {C} major: {Dm}, {G7}, {C}.</string>
+    <string name="b04_intro_body">Quan V va a I, la tensió es resol. En {C} major, dins de {G7}, la {B} puja mig to (un semitò) fins a {C} i la {F} baixa mig to fins a {E}.\n\nAquest final es diu cadència. La més habitual, amb la seva preparació, és ii–V–I. En {C} major: {Dm}, {G7}, {C}.</string>
     <string name="b05_name">Dominant de la dominant</string>
     <string name="b05_goal">Reconèixer i explicar V/V i la seva resolució</string>
     <string name="b05_intro_title">V també pot tenir la seva dominant</string>
@@ -86,17 +86,17 @@
     <string name="c02_intro_title">Dotze tonalitats en cercle</string>
     <string name="c02_intro_body">Comença per {C}, a dalt de tot. En el sentit del rellotge, cada pas puja una quinta: {C}, {G}, {D}, {A}…\n\nEn sentit contrari, cada pas puja una quarta: {C}, {F}, {Bb}, {Eb}…\n\nDesprés de dotze passos tornes a {C}.</string>
     <string name="c02_enharmonic_title">On es troben sostinguts i bemolls</string>
-    <string name="c02_enharmonic_body">A baix de tot hi ha una tonalitat amb dos noms: {F#} i {Gb}. Són les mateixes tecles escrites de dues maneres.\n\nEl següent pas s\'escriu {Db} i no {C#} perquè té menys alteracions.</string>
+    <string name="c02_enharmonic_body">A baix de tot hi ha una tonalitat amb dos noms: {F#} i {Gb}. Són les mateixes tecles escrites de dues maneres.\n\nEl següent pas s\'escriu {Db} i no {C#} perquè té menys alteracions, és a dir, menys sostinguts i bemolls.</string>
     <string name="c03_name">Armadures</string>
     <string name="c03_goal">Saber quines alteracions té cada tonalitat</string>
     <string name="c03_hint">Compta els passos des de {C}: cap a la dreta són sostinguts (#) i cap a l\'esquerra, bemolls (b).</string>
     <string name="c03_intro_title">Cada pas, una alteració</string>
-    <string name="c03_intro_body">{C} major no té cap alteració. Cada pas en el sentit del rellotge afegeix un sostingut: {G} major té {F#}, {D} major té {F#} i {C#}.\n\nCada pas en sentit contrari afegeix un bemoll: {F} major té {Bb}, {Bb} major té {Bb} i {Eb}.\n\nAquí 2# vol dir dos sostinguts i 3b, tres bemolls.</string>
+    <string name="c03_intro_body">{C} major no té cap alteració. Cada pas en el sentit del rellotge afegeix un sostingut: {G} major té {F#}, {D} major té {F#} i {C#}.\n\nCada pas en sentit contrari afegeix un bemoll: {F} major té {Bb}, {Bb} major té {Bb} i {Eb}.\n\nAquí 2# vol dir dos sostinguts i 3b, tres bemolls. Aquest conjunt és l\'armadura de la tonalitat.</string>
     <string name="c04_name">Relatives major i menor</string>
     <string name="c04_goal">Aparellar tonalitats amb les mateixes notes</string>
     <string name="c04_hint">La relativa menor comença al grau 6 de la major, tres semitons per sota de la tònica.</string>
     <string name="c04_intro_title">Mateixes notes, un altre repòs</string>
-    <string name="c04_intro_body">{C} major i {A} menor tenen exactament les mateixes notes i la mateixa armadura. Són tonalitats relatives.\n\nEl que canvia és on descansa la música. Escolta aquesta progressió: el repòs és {Am}, no {C}.\n\nNo ho confonguis amb {C} menor, que té la mateixa tònica que {C} major però altres notes.</string>
+    <string name="c04_intro_body">{C} major i {A} menor tenen exactament les mateixes notes i la mateixa armadura. Són tonalitats relatives.\n\nEl que canvia és on descansa la música. Escolta aquesta progressió: el repòs és {Am}, no {C}.\n\nEn menor, els graus també es compten des de la tònica: {Am} és i, {Dm} és iv i {F} és VI. El V se sol tocar major, {E} en lloc de {Em}. Més endavant veuràs per què.\n\nNo ho confonguis amb {C} menor, que té la mateixa tònica que {C} major però altres notes.</string>
     <string name="c05_name">Tonalitats veïnes</string>
     <string name="c05_goal">Trobar els acords que comparteixen dues tonalitats</string>
     <string name="c05_hint">Dues tonalitats de costat només tenen una nota diferent. Un acord és compartit si no fa servir aquesta nota.</string>
@@ -106,7 +106,7 @@
     <string name="c06_goal">Seguir els set graus baixant per quintes</string>
     <string name="c06_hint">L\'ordre és I, IV, vii°, iii, vi, ii, V, I. Cada fonamental és una quinta més avall, amb les notes de la tonalitat.</string>
     <string name="c06_intro_title">Un altre cercle, sense canviar de tonalitat</string>
-    <string name="c06_intro_body">Aquest cercle no passa per dotze tonalitats. Es queda en {C} major i passa pels set graus: {C}, {F}, {B}, {E}, {A}, {D}, {G}, {C}.\n\nTots els passos són quintes justes menys un: de {F} a {B} hi ha un tríton. Amb una quinta justa aniries a {Bb}, que no és de {C} major.</string>
+    <string name="c06_intro_body">Aquest cercle no passa per dotze tonalitats. Es queda en {C} major i passa pels set graus: {C}, {F}, {B}, {E}, {A}, {D}, {G}, {C}.\n\nTots els passos són quintes justes menys un: de {F} a {B} hi ha un tríton, que són sis semitons en lloc de set. Amb una quinta justa aniries a {Bb}, que no és de {C} major.</string>
     <string name="c07_name">Transportar</string>
     <string name="c07_goal">Tocar la mateixa progressió en una altra tonalitat</string>
     <string name="c07_hint">Passa primer els acords a graus. Els graus no canvien; després busca\'ls a la tonalitat nova.</string>
@@ -138,12 +138,12 @@
     <string name="d05_goal">Reconstruir cadenes de cinc acords i transportar-les</string>
     <string name="d05_hint">Llegeix la cadena des del final: V va a I, ii va a V, vi va a ii i iii va a vi.</string>
     <string name="d05_intro_title">La cadena sencera</string>
-    <string name="d05_intro_body">iii, vi, ii, V, I és el final del cercle diatònic: {Em}, {Am}, {Dm}, {G}, {C}. Cada fonamental baixa una quinta.\n\nEn molts estàndards només en sentiràs un tros. Si reconeixes un pas, ja saps quin ve després.</string>
+    <string name="d05_intro_body">iii, vi, ii, V, I és el final del cercle diatònic: {Em}, {Am}, {Dm}, {G}, {C}. Cada fonamental baixa una quinta.\n\nEn molts estàndards de jazz només en sentiràs un tros. Si reconeixes un pas, ja saps quin ve després.</string>
     <string name="e01_name">Tres escales menors</string>
     <string name="e01_goal">Distingir la menor natural, l\'harmònica i la melòdica</string>
     <string name="e01_hint">La natural no puja res. L\'harmònica puja el grau 7. La melòdica, aquí la que puja, puja el 6 i el 7.</string>
     <string name="e01_intro_title">Només canvien els graus 6 i 7</string>
-    <string name="e01_intro_body">{A} menor natural: {A B C D E F G}.\n\nHarmònica: el grau 7 puja a {G#}, per tenir una sensible a mig to de {A}.\n\nMelòdica: també puja el 6, a {F#}, i així el camí cap a {A} és més suau. Aquí sempre fem servir la forma que puja; en la tradició clàssica, quan baixa torna a ser la natural.</string>
+    <string name="e01_intro_body">{A} menor natural: {A B C D E F G}. Són les notes de {C} major, la seva relativa.\n\nHarmònica: el grau 7 puja a {G#} i queda a mig to de {A}. Una nota així, que empeny cap a la tònica, és la sensible.\n\nMelòdica: també puja el 6, a {F#}, i així el camí cap a {A} és més suau. Aquí sempre fem servir la forma que puja; en la tradició clàssica, quan baixa torna a ser la natural.</string>
     <string name="e02_name">Els acords del menor</string>
     <string name="e02_goal">Relacionar cada grau menor amb el seu acord</string>
     <string name="e02_hint">En menor natural, i, iv i v són menors; III, VI i VII són majors, i ii° és disminuït.</string>
@@ -153,7 +153,7 @@
     <string name="e03_goal">Sentir què fa la sensible en menor</string>
     <string name="e03_hint">v fa servir l\'escala natural. V puja la tercera de l\'acord, que és el grau 7, i la converteix en sensible.</string>
     <string name="e03_intro_title">Una dominant sense força</string>
-    <string name="e03_intro_body">En {A} menor natural, v és {Em}, amb {G}. {G} és a un to sencer de {A} i no l\'empeny gaire.\n\nEscolta {Am}, {Dm}, {Em}, {Am}: torna a casa, però sense tensió.</string>
+    <string name="e03_intro_body">En {A} menor natural, v és {Em}, amb {G}. {G} és a un to sencer (dos semitons) de {A} i no l\'empeny gaire.\n\nEscolta {Am}, {Dm}, {Em}, {Am}: torna a casa, però sense tensió.</string>
     <string name="e03_raised_title">Puja una sola nota</string>
     <string name="e03_raised_body">Si {G} puja a {G#}, {Em} es torna {E}. Ara {G#} és a mig to de {A} i demana resoldre.\n\nCompara {Am}, {Dm}, {E}, {Am} amb la progressió d\'abans. Per això en menor la dominant acostuma a ser major.</string>
     <string name="e04_name">ii–V–i en menor</string>
@@ -170,7 +170,7 @@
     <string name="f02_goal">Triar la inversió que mou menys les veus</string>
     <string name="f02_hint">Deixa quieta la nota comuna i porta cada una de les altres a la nota més propera del nou acord.</string>
     <string name="f02_intro_title">De {C} a {F} sense saltar</string>
-    <string name="f02_intro_body">Tens {C E G}. Si saltes a {F A C}, es mouen les tres veus.\n\nSi {C} es queda, {E} puja a {F} i {G} puja a {A}, tens {C F A}. També és {F}, però escrit {F/C}, i només et mous tres semitons en total.</string>
+    <string name="f02_intro_body">Quan enllaces acords, cada nota és una veu, com si la cantés una persona.\n\nTens {C E G}. Si saltes a {F A C}, es mouen les tres veus.\n\nSi {C} es queda, {E} puja a {F} i {G} puja a {A}, tens {C F A}. També és {F}, però escrit {F/C}, i només et mous tres semitons en total.</string>
     <string name="f03_name">Com es mouen dues veus</string>
     <string name="f03_goal">Reconèixer moviment contrari, paral·lel, oblic i directe</string>
     <string name="f03_hint">Cada veu va a la nota més propera amb aquell nom. Mira si van juntes, si se separen o si una es queda.</string>
@@ -180,7 +180,7 @@
     <string name="f04_goal">Enllaçar setenes amb la tercera i la setena</string>
     <string name="f04_hint">Les notes guia són la tercera i la setena: diuen de quin tipus és l\'acord.</string>
     <string name="f04_intro_title">Dues notes expliquen l\'acord</string>
-    <string name="f04_intro_body">En {Dm7}, la tercera i la setena són {F} i {C}. En {G7} són {B} i {F}. En {Cmaj7} són {E} i {B}.\n\nMira com s\'enllacen: {F} es queda i {C} baixa a {B}. Després {B} es queda i {F} baixa a {E}.\n\nEn cada pas es mou una sola nota.</string>
+    <string name="f04_intro_body">En {Dm7}, la tercera i la setena són {F} i {C}: són les notes guia. En {G7} són {B} i {F}. En {Cmaj7} són {E} i {B}.\n\nMira com s\'enllacen: {F} es queda i {C} baixa a {B}. Després {B} es queda i {F} baixa a {E}.\n\nEn cada pas es mou una sola nota.</string>
     <string name="f05_name">Línies de baix i posicions</string>
     <string name="f05_goal">Fer que el baix camini i distingir posició oberta i tancada</string>
     <string name="f05_hint">Un 6 vol dir que la tercera és al baix. Un 64, que hi ha la quinta. Després de la barra ho veus escrit.</string>
@@ -192,7 +192,7 @@
     <string name="g01_goal">Reconèixer cap a on empeny una dominant secundària</string>
     <string name="g01_hint">V7/ii vol dir: el V7 de l\'acord ii. Busca ii i puja-hi una quinta.</string>
     <string name="g01_intro_title">Una tònica per un moment</string>
-    <string name="g01_intro_body">Ja coneixes {D7}, la dominant de {G} en {C} major. Pots fer el mateix amb altres acords.\n\n{Dm} és ii. La seva dominant és {A7}, i s\'escriu V7/ii. {A7} té {C#}, que no és de l\'escala i puja mig to fins a {D}.\n\nEscolta {C}, {A7}, {Dm}, {G7}, {C}. Al final tornes a {C}: {Dm} només ha fet de tònica un moment.</string>
+    <string name="g01_intro_body">Ja coneixes {D7}, la dominant de {G} en {C} major. Pots fer el mateix amb altres acords: són les dominants secundàries.\n\n{Dm} és ii. La seva dominant és {A7}, i s\'escriu V7/ii. {A7} té {C#}, que no és de l\'escala i puja mig to fins a {D}.\n\nEscolta {C}, {A7}, {Dm}, {G7}, {C}. Al final tornes a {C}: {Dm} només ha fet de tònica un moment.</string>
     <string name="g02_name">Totes les dominants secundàries</string>
     <string name="g02_goal">Afegir V7/iii i V7/IV, i sentir quan no resolen</string>
     <string name="g02_hint">El que hi ha després de la barra és l\'acord de destí. La dominant és una quinta per sobre del destí.</string>
@@ -209,7 +209,7 @@
     <string name="g04_goal">Seguir dominants que resolen en altres dominants</string>
     <string name="g04_hint">Cada fonamental baixa una quinta. A la cadena, tots els acords abans de I són de tipus 7.</string>
     <string name="g04_intro_title">Una dominant darrere l\'altra</string>
-    <string name="g04_intro_body">{E7}, {A7}, {D7}, {G7}, {C}. Són les fonamentals de iii, vi, ii, V, I, però tots els acords s\'han tornat dominants.\n\nCada {G#}, {C#} i {F#} que hauria de pujar baixa mig to i es converteix en la setena de l\'acord següent. Per això la línia de dins baixa cromàticament.</string>
+    <string name="g04_intro_body">{E7}, {A7}, {D7}, {G7}, {C}. Són les fonamentals de iii, vi, ii, V, I, però tots els acords s\'han tornat dominants.\n\nCada {G#}, {C#} i {F#} que hauria de pujar baixa mig to i es converteix en la setena de l\'acord següent. Per això la línia de dins baixa cromàticament, és a dir, de semitò en semitò.</string>
     <string name="g05_name">Disminuïts que empenyen</string>
     <string name="g05_goal">Fer servir vii°7 d\'un altre acord</string>
     <string name="g05_hint">La fonamental del disminuït és la sensible del destí: mig to per sota.</string>
@@ -224,9 +224,9 @@
     <string name="h02_goal">Trobar els acords majors prestats del menor</string>
     <string name="h02_hint">La b del davant abaixa la fonamental mig to respecte de l\'escala major. Els dos acords són majors.</string>
     <string name="h02_intro_title">El so del rock</string>
-    <string name="h02_intro_body">En {C} major, el grau 7 és {B}. bVII és l\'acord major un semitò més avall: {Bb}.\n\n{C}, {Bb}, {F}, {C} es fa servir molt en rock. {Bb} no té la sensible {B}, i per això no sona com una dominant clàssica.</string>
+    <string name="h02_intro_body">En {C} major, el grau 7 és {B}. bVII és l\'acord major un semitò més avall: {Bb}. De la mateixa manera, bVI és {Ab}, un semitò per sota de {A}.\n\n{C}, {Bb}, {F}, {C} es fa servir molt en rock. {Bb} no té la sensible {B}, i per això no sona com una dominant clàssica.</string>
     <string name="h02_six_title">Pujar per tons fins a casa</string>
-    <string name="h02_six_body">bVI en {C} major és {Ab}. Amb {Bb} fa una pujada per tons: {Ab}, {Bb}, {C}.\n\nÉs un final heroic, típic del cinema i dels videojocs. Tots tres acords són majors.</string>
+    <string name="h02_six_body">{Ab}, el bVI, fa amb {Bb} una pujada per tons: {Ab}, {Bb}, {C}.\n\nÉs un final heroic, típic del cinema i dels videojocs. Tots tres acords són majors.</string>
     <string name="h03_name">bIII i tots els prestats</string>
     <string name="h03_goal">Dir de quina tonalitat ve cada acord prestat</string>
     <string name="h03_hint">Els acords prestats venen de la tonalitat menor amb la mateixa tònica, no de la relativa.</string>
@@ -236,7 +236,7 @@
     <string name="h04_goal">Sentir la nota que dona color a dos modes</string>
     <string name="h04_hint">Dòric és menor amb el grau 6 pujat. Mixolidi és major amb el grau 7 abaixat.</string>
     <string name="h04_intro_title">Una nota i canvia el color</string>
-    <string name="h04_intro_body">{D} dòric: {D E F G A B C}. És com {D} menor, però amb {B} en lloc de {Bb}. Sona menor sense ser tan fosc.\n\n{G} mixolidi: {G A B C D E F}. És com {G} major, però amb {F} en lloc de {F#}. Sona major i relaxat.\n\nTots dos tenen les notes de {C} major, però el repòs és en una altra nota.</string>
+    <string name="h04_intro_body">{D} dòric: {D E F G A B C}. És com {D} menor, però amb {B} en lloc de {Bb}. Sona menor sense ser tan fosc.\n\n{G} mixolidi: {G A B C D E F}. És com {G} major, però amb {F} en lloc de {F#}. Sona major i relaxat.\n\nTots dos tenen les notes de {C} major, però el repòs és en una altra nota. Les escales fetes així són els modes.</string>
     <string name="h05_name">Frigi i lidi</string>
     <string name="h05_goal">Distingir quatre modes per la nota que els dona color</string>
     <string name="h05_hint">Frigi és menor amb el grau 2 abaixat. Lidi és major amb el grau 4 pujat.</string>
@@ -248,12 +248,12 @@
     <string name="i01_intro_title">Una visita curta</string>
     <string name="i01_intro_body">{C}, {D7}, {G}, {G7}, {C}. {D7} fa que {G} sembli una tònica, però de seguida {G7} et torna a {C}.\n\nAixò és una tonicització: visites un altre acord, però la casa continua sent {C}.</string>
     <string name="i01_stay_title">Una mudança</string>
-    <string name="i01_stay_body">Aquí {D7} porta a {G}, i després {C}, {D7}, {G} ho confirmen. Ja no torna: {G} és la casa nova.\n\nAixò és una modulació. No depèn d\'un sol acord, sinó del que passa després. Entre els dos extrems hi ha casos discutibles.</string>
+    <string name="i01_stay_body">Aquí {D7} porta a {G}, i després {C}, {D7}, {G} ho confirmen. Ja no torna: {G} és la casa nova. Per això {C} hi surt com a IV/V: és el IV de {G}.\n\nAixò és una modulació. No depèn d\'un sol acord, sinó del que passa després. Entre els dos extrems hi ha casos discutibles.</string>
     <string name="i02_name">Acords pivot</string>
     <string name="i02_goal">Fer servir un acord que és a dues tonalitats</string>
     <string name="i02_hint">El pivot té un grau a cada tonalitat. Compta\'l des de la tònica nova.</string>
     <string name="i02_intro_title">Una porta amb dos costats</string>
-    <string name="i02_intro_body">{Am} és vi en {C} major i ii en {G} major. Entres com a vi i surts com a ii: s\'escriu vi = ii.\n\nEscolta: {C}, {Am}, {D7}, {G}, {Am}, {D7}, {G}. Quan sona {Am} encara no notes res. {D7} és el primer acord que no és de {C} major.</string>
+    <string name="i02_intro_body">{Am} és vi en {C} major i ii en {G} major. Entres com a vi i surts com a ii: s\'escriu vi = ii. Un acord així és un acord pivot.\n\nEscolta: {C}, {Am}, {D7}, {G}, {Am}, {D7}, {G}. Quan sona {Am} encara no notes res. {D7} és el primer acord que no és de {C} major.</string>
     <string name="i03_name">Saltar a tonalitats llunyanes</string>
     <string name="i03_goal">Reconèixer un canvi directe i un de preparat</string>
     <string name="i03_hint">La dominant nova és una quinta per sobre de la tònica nova. Si no hi és, el canvi és directe.</string>
@@ -265,7 +265,7 @@
     <string name="i04_goal">Fer servir l\'enharmonia per anar lluny i tornar</string>
     <string name="i04_hint">Una sexta augmentada s\'obre fins al grau 5. Una sensible puja mig to fins a la tònica.</string>
     <string name="i04_intro_title">Mateixes tecles, un altre destí</string>
-    <string name="i04_intro_body">{Ab7} té {Ab C Eb Gb} i porta a {Db}. Si escrius {F#} en lloc de {Gb}, són les mateixes tecles però {F#} ara vol pujar a {G}, mentre {Ab} baixa a {G}.\n\nAixò és una sexta augmentada. S\'escriu +6 i en {C} major porta a {G}, el V. Aquí la veuràs com a {Ab(#6)}.</string>
+    <string name="i04_intro_body">{Ab7} té {Ab C Eb Gb} i porta a {Db}. Si escrius {F#} en lloc de {Gb}, són les mateixes tecles però {F#} ara vol pujar a {G}, mentre {Ab} baixa a {G}. Canviar el nom d\'una nota sense canviar la tecla és una enharmonia.\n\nAixò és una sexta augmentada. S\'escriu +6 i en {C} major porta a {G}, el V. Aquí la veuràs com a {Ab(#6)}.</string>
     <string name="i04_dim_title">Un acord, quatre portes</string>
     <string name="i04_dim_body">{Bdim7} divideix l\'octava en quatre parts iguals. Per això qualsevol de les seves notes pot fer de sensible.\n\nSi la sensible és {B}, puja a {C}. Si és {D}, puja a {Eb}. Si és {F}, puja a {Gb}. I si és {Ab}, que aleshores s\'escriu {G#}, puja a {A}. L\'oïda no sap cap a on anirà fins que resol.</string>
     <string name="i04_return_title">Anar i tornar</string>
@@ -301,7 +301,7 @@
     <string name="j06_goal">Saber on ets dins d\'un blues i variar-lo</string>
     <string name="j06_hint">Primera línia: I7. Segona: IV7 i torna a I7. Tercera: V7, IV7, I7, V7.</string>
     <string name="j06_intro_title">Tres línies de quatre compassos</string>
-    <string name="j06_intro_body">1 a 4: {C7}, {C7}, {C7}, {C7}.\n5 a 8: {F7}, {F7}, {C7}, {C7}.\n9 a 12: {G7}, {F7}, {C7}, {G7}.\n\nEn el blues, I7 i IV7 són de tipus 7 i no demanen resoldre: és el color de l\'estil. L\'última {G7} fa tornar al principi. Hi ha moltes variants; aquesta és una de les bàsiques.</string>
+    <string name="j06_intro_body">Un compàs és un grup de pulsacions, aquí de quatre.\n\n1 a 4: {C7}, {C7}, {C7}, {C7}.\n5 a 8: {F7}, {F7}, {C7}, {C7}.\n9 a 12: {G7}, {F7}, {C7}, {G7}.\n\nEn el blues, I7 i IV7 són de tipus 7 i no demanen resoldre: és el color de l\'estil. L\'última {G7} fa tornar al principi. Hi ha moltes variants; aquesta és una de les bàsiques.</string>
     <string name="j06_change_title">El final amb gust de jazz</string>
     <string name="j06_change_body">En lloc de {G7}, {F7}, {C7}, {G7}, el blues de jazz sovint acaba amb {C7}, {A7}, {Dm7}, {G7}.\n\n{A7} és V7/ii: una dominant secundària que ja coneixes. També hi podries posar {Eb7}, la seva substitució de tríton.</string>
     <string name="k01_name">L\'acord napolità</string>
@@ -318,7 +318,7 @@
     <string name="k03_goal">Enllaçar acords majors a distància de tercera</string>
     <string name="k03_hint">Són acords majors a una tercera de la tònica: III, VI, bIII i bVI. Tenen una sola nota comuna amb I.</string>
     <string name="k03_intro_title">Llunyans però connectats</string>
-    <string name="k03_intro_body">{C} i {Ab} són tots dos majors i comparteixen {C}. {C} i {E} comparteixen {E}.\n\nEn aquests exemples, una nota es queda i les altres dues es mouen un semitò. El canvi sorprèn, però no sona trencat. És un color molt habitual en música de cinema.\n\nAquí no hi ha tensió i resolució: són colors que es posen de costat.</string>
+    <string name="k03_intro_body">{C} i {Ab} són tots dos majors i comparteixen {C}. {C} i {E} comparteixen {E}.\n\nEn aquests exemples, una nota es queda i les altres dues es mouen un semitò. El canvi sorprèn, però no sona trencat. És un color molt habitual en música de cinema. Aquests acords es diuen mediants cromàtiques.\n\nAquí no hi ha tensió i resolució: són colors que es posen de costat.</string>
     <string name="k04_name">Pedal, quartes i ritme harmònic</string>
     <string name="k04_goal">Reconèixer textures que no depenen de la funció</string>
     <string name="k04_hint">Un pedal és una nota que no es mou. Una quarta justa són cinc semitons.</string>
@@ -384,7 +384,7 @@
     <string name="l02_intro_body">En menor, molts acords surten de l\'escala natural: III, VI i VII són majors.\n\nVigila amb dos graus que poden canviar:\n• V major, amb la sensible, en lloc de v menor.\n• IV major, amb la sexta apujada, en lloc de iv menor.\n\nEn {A} menor, {Am}, {G}, {F}, {E} baixa pas a pas fins a la dominant: i, VII, VI, V.</string>
     <string name="l03_name">Dominants secundàries en cançons</string>
     <string name="l03_goal">Trobar cap a on apunta un acord de fora de la tonalitat</string>
-    <string name="l03_hint">Baixa una quinta des del setè de dominant: aquest és l\'acord cap a on apunta.</string>
+    <string name="l03_hint">Baixa una quinta des de l\'acord de tipus 7: aquest és l\'acord cap a on apunta.</string>
     <string name="l03_intro_title">L\'acord que estira</string>
     <string name="l03_intro_body">Quan un acord de tipus 7 no és el V de la tonalitat, sovint és la dominant d\'un altre grau.\n\nEn {C} major, {E7} porta {G#}, que puja a {A}. Per això {E7} és V7/vi i estira cap a {Am}.\n\nMira quin acord ve després: normalment confirma la resposta.</string>
     <string name="l04_name">Acords prestats en cançons</string>

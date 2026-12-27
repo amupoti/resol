@@ -29,7 +29,11 @@ object HarmonyLessons {
             Explanation("intro", res(R.string.b01_intro_title), res(R.string.b01_intro_body)),
             make.degreeNote("note1"),
             make.noteDegree("degree1"),
-            Explanation("center", res(R.string.b01_center_title), res(R.string.b01_center_body), progression = inC(1, 6, 4, 5, 1)),
+            // Roman numerals come in the next lesson.
+            Explanation(
+                "center", res(R.string.b01_center_title), res(R.string.b01_center_body),
+                progression = inC(1, 6, 4, 5, 1).copy(showNumerals = false),
+            ),
             make.tonicOrRoot("tonic", askTonic = true),
             make.tonicOrRoot("root", askTonic = false),
             make.degreeNote("note2"),

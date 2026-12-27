@@ -2,13 +2,13 @@
     <string name="a02_name">{C7} y {Cmaj7}</string>
     <string name="a02_goal">Cambiar y explicar la séptima correcta</string>
     <string name="a02_intro_title">Una sola nota de diferencia</string>
-    <string name="a02_intro_body">{C7} y {Cmaj7} comparten {C}, {E} y {G}. Solo cambia la cuarta nota, la séptima: {Bb} en {C7} y {B} en {Cmaj7}. Escúchalos y compáralos.</string>
+    <string name="a02_intro_body">{C7} y {Cmaj7} comparten {C}, {E} y {G}. Solo cambia la cuarta nota, la séptima: {Bb} en {C7} y {B} en {Cmaj7}. Escúchalos y compáralos.\n\nPara encontrar la séptima, baja desde la fundamental de arriba, que es la misma nota una octava (doce semitonos) más arriba.</string>
     <string name="a02_rule_title">Qué dice «maj»</string>
     <string name="a02_rule_body">«maj» habla de la séptima, no de la tercera. La tríada es mayor en ambos casos.\n\n7 → séptima menor, a 2 semitonos de la fundamental de arriba.\nmaj7 → séptima mayor, a solo 1 semitono.</string>
     <string name="a01_name">Mayor y menor</string>
     <string name="a01_goal">Relacionar el símbolo, los intervalos y las teclas</string>
     <string name="a01_intro_title">Tres notas y un número</string>
-    <string name="a01_intro_body">La nota que da nombre al acorde es la fundamental, el punto de partida (1). Le sumamos la tercera (3) y la quinta (5).\n\nEn {C} mayor, la tercera es {E}, a 4 semitonos. En {Cm} baja a {Eb}, a 3 semitonos, y por eso la escribimos b3.</string>
+    <string name="a01_intro_body">La nota que da nombre al acorde es la fundamental, el punto de partida (1). Le sumamos la tercera (3) y la quinta (5). Un acorde de tres notas hecho así es una tríada.\n\nLa distancia entre dos notas es un intervalo, y se cuenta en semitonos. Un semitono es el paso a la tecla de al lado, blanca o negra. El sostenido (#) sube la nota un semitono y el bemol (b) la baja.\n\nEn {C} mayor, la tercera es {E}, a 4 semitonos: es una tercera mayor. En {Cm} baja a {Eb}, a 3 semitonos: es una tercera menor, y por eso la escribimos b3. En los dos acordes la quinta es {G}, a 7 semitonos: es una quinta justa.</string>
     <string name="a03_name">Menores con séptima</string>
     <string name="a03_goal">Construir m7 sin confundirlo con maj7</string>
     <string name="a03_intro_title">La m habla de la tercera</string>
@@ -16,7 +16,7 @@
     <string name="a04_name">Disminuidos</string>
     <string name="a04_goal">Construir dim y encontrar la quinta disminuida</string>
     <string name="a04_intro_title">Un menor aún más estrecho</string>
-    <string name="a04_intro_body">Toma {Cm} y baja la quinta un semitono: {G} pasa a {Gb}. Ya tienes {Cdim}, con dos terceras menores seguidas.\n\nTambién lo verás escrito {C}°. Suena inestable, con ganas de moverse.</string>
+    <string name="a04_intro_body">Toma {Cm} y baja la quinta un semitono: {G} pasa a {Gb}. Ya tienes {Cdim}, con dos terceras menores seguidas.\n\nSi la quinta ya llevaba un bemol, ahora lleva dos: en {Abm} es {Eb} y en {Abdim} es {Ebb}.\n\nTambién lo verás escrito {C}°. Suena inestable, con ganas de moverse.</string>
     <string name="a05_name">Aumentados</string>
     <string name="a05_goal">Construir aug y encontrar la quinta aumentada</string>
     <string name="a05_intro_title">Un mayor que se abre</string>
@@ -24,7 +24,7 @@
     <string name="a06_name">m7b5 y dim7</string>
     <string name="a06_goal">Distinguir el semidisminuido del disminuido con séptima</string>
     <string name="a06_intro_title">La misma tríada, dos séptimas</string>
-    <string name="a06_intro_body">Los dos empiezan con la tríada disminuida {B}, {D}, {F}.\n\n{Bm7b5} (o {B}ø7) le añade {A}, la séptima menor.\n{Bdim7} (o {B}°7) le añade {Ab}, un semitono más abajo.\n\nCuidado: {Bdim}, sin 7, es solo la tríada.</string>
+    <string name="a06_intro_body">Los dos empiezan con la tríada disminuida {B}, {D}, {F}.\n\n{Bm7b5} (o {B}ø7) le añade {A}, la séptima menor. Es el semidisminuido.\n{Bdim7} (o {B}°7) le añade {Ab}, un semitono más abajo, y por eso se escribe bb7. Es el disminuido de séptima.\n\nCuidado: {Bdim}, sin 7, es solo la tríada.</string>
     <string name="a07_name">Suspendidos</string>
     <string name="a07_goal">Distinguir sus2 y sus4 de mayor y menor</string>
     <string name="a07_intro_title">La tercera desaparece</string>
@@ -36,7 +36,7 @@
     <string name="a09_name">Bajo e inversiones</string>
     <string name="a09_goal">Interpretar un símbolo con barra, como {C/E}</string>
     <string name="a09_intro_title">La barra habla del bajo</string>
-    <string name="a09_intro_body">{C/E} es el acorde {C} con la {E} abajo del todo. Las notas son las mismas, {C}, {E} y {G}, pero ahora la más grave es {E}.\n\nLa fundamental sigue siendo {C}. La fundamental da nombre al acorde; el bajo es solo la nota que suena más abajo.</string>
+    <string name="a09_intro_body">{C/E} es el acorde {C} con la {E} abajo del todo. Las notas son las mismas, {C}, {E} y {G}, pero ahora la más grave es {E}.\n\nLa fundamental sigue siendo {C}. La fundamental da nombre al acorde; el bajo es solo la nota que suena más abajo. Cuando el bajo no es la fundamental, el acorde es una inversión.</string>
     <string name="a10_name">Repaso de lectura</string>
     <string name="a10_goal">Resolver todos los símbolos con otras fundamentales</string>
     <string name="a10_intro_title">Lee el símbolo por partes</string>
@@ -44,7 +44,7 @@
     <string name="b01_name">Tonalidad y grados</string>
     <string name="b01_goal">Distinguir tónica, fundamental y número de grado</string>
     <string name="b01_intro_title">Las siete notas de una tonalidad</string>
-    <string name="b01_intro_body">Una tonalidad mayor tiene siete notas. Se numeran desde la tónica, y cada número es un grado.\n\nEn {C} mayor: {C} es 1, {D} es 2, {E} es 3, {F} es 4, {G} es 5, {A} es 6 y {B} es 7.\n\nEn otra tonalidad, la misma nota tiene otro número: {G} es el grado 5 de {C} mayor, pero es el grado 1 de {G} mayor.</string>
+    <string name="b01_intro_body">Una tonalidad mayor tiene siete notas, que en orden forman su escala. Se numeran desde la tónica, y cada número es un grado.\n\nEn {C} mayor: {C} es 1, {D} es 2, {E} es 3, {F} es 4, {G} es 5, {A} es 6 y {B} es 7.\n\nEn otra tonalidad, la misma nota tiene otro número: {G} es el grado 5 de {C} mayor, pero es el grado 1 de {G} mayor.</string>
     <string name="b01_center_title">Tónica no es fundamental</string>
     <string name="b01_center_body">La tónica es el centro de la tonalidad, el lugar donde la música descansa. No cambia mientras no cambie la tonalidad.\n\nLa fundamental es la nota que da nombre a cada acorde, y cambia con cada acorde.\n\nEn {C} mayor, cuando suena {Am}, la fundamental es {A} y la tónica sigue siendo {C}.</string>
     <string name="b02_name">Acordes diatónicos</string>
@@ -52,17 +52,17 @@
     <string name="b02_intro_title">Un acorde para cada grado</string>
     <string name="b02_intro_body">Si construyes una tríada sobre cada grado, solo con notas de la tonalidad, salen los acordes diatónicos. Se escriben con números romanos: mayúscula si es mayor, minúscula si es menor y ° si es disminuido.\n\nEn {C} mayor: {C} es I, {Dm} es ii, {Em} es iii, {F} es IV, {G} es V, {Am} es vi y {Bdim} es vii°.\n\nEl orden de los tipos es el mismo en todas las tonalidades mayores.</string>
     <string name="b02_seventh_title">El quinto grado y la séptima</string>
-    <string name="b02_seventh_body">Si añades la séptima sin salir de la tonalidad, I y IV quedan maj7, y ii, iii y vi quedan m7.\n\nSolo V da un acorde de tipo 7. En {C} mayor es {G7}: {G}, {B}, {D}, {F}. Por eso lo escribirás como V7.</string>
+    <string name="b02_seventh_body">Si añades la séptima sin salir de la tonalidad, I y IV quedan maj7, y ii, iii y vi quedan m7. Se escriben Imaj7, IVmaj7, ii7, iii7 y vi7.\n\nSolo V da un acorde de tipo 7. En {C} mayor es {G7}: {G}, {B}, {D}, {F}. Por eso lo escribirás como V7.</string>
     <string name="b03_name">Reposo, preparación y tensión</string>
     <string name="b03_goal">Interpretar tónica, predominante y dominante en una tonalidad</string>
     <string name="b03_intro_title">Qué hace cada acorde</string>
-    <string name="b03_intro_body">Dentro de una tonalidad, los acordes tienen una función.\n\nTónica: es el reposo. Sobre todo I.\nPredominante: se aleja del reposo y prepara la dominante. ii y IV.\nDominante: crea tensión y pide volver a I. V y vii°.\n\nEscucha {C}, {F}, {G7}, {C} y fíjate en cómo {G7} pide volver a {C}.</string>
+    <string name="b03_intro_body">Dentro de una tonalidad, los acordes tienen una función.\n\nTónica: es el reposo. Sobre todo I.\nPredominante: se aleja del reposo y prepara la dominante. ii y IV.\nDominante: crea tensión y pide volver a I. V y vii°.\n\nUna serie de acordes seguidos es una progresión. Escucha {C}, {F}, {G7}, {C} y fíjate en cómo {G7} pide volver a {C}.</string>
     <string name="b03_context_title">La función depende de la tonalidad</string>
     <string name="b03_context_body">{G} siempre tiene las mismas notas: {G}, {B}, {D}. Pero no siempre hace lo mismo.\n\nEn {C} mayor es V: tensión. En {G} mayor es I: reposo. En {D} mayor es IV: preparación.\n\nEl tipo de acorde lo dices mirando solo el acorde. La función solo la puedes decir si sabes la tonalidad.</string>
     <string name="b04_name">Resoluciones y cadencias</string>
     <string name="b04_goal">Reconocer V–I y ii–V–I</string>
     <string name="b04_intro_title">De la tensión al reposo</string>
-    <string name="b04_intro_body">Cuando V va a I, la tensión se resuelve. En {C} mayor, dentro de {G7}, la {B} sube medio tono hasta {C} y la {F} baja medio tono hasta {E}.\n\nEste final se llama cadencia. La más habitual, con su preparación, es ii–V–I. En {C} mayor: {Dm}, {G7}, {C}.</string>
+    <string name="b04_intro_body">Cuando V va a I, la tensión se resuelve. En {C} mayor, dentro de {G7}, la {B} sube medio tono (un semitono) hasta {C} y la {F} baja medio tono hasta {E}.\n\nEste final se llama cadencia. La más habitual, con su preparación, es ii–V–I. En {C} mayor: {Dm}, {G7}, {C}.</string>
     <string name="b05_name">Dominante de la dominante</string>
     <string name="b05_goal">Reconocer y explicar V/V y su resolución</string>
     <string name="b05_intro_title">V también puede tener su dominante</string>
@@ -86,17 +86,17 @@
     <string name="c02_intro_title">Doce tonalidades en círculo</string>
     <string name="c02_intro_body">Empieza por {C}, arriba del todo. En el sentido del reloj, cada paso sube una quinta: {C}, {G}, {D}, {A}…\n\nEn sentido contrario, cada paso sube una cuarta: {C}, {F}, {Bb}, {Eb}…\n\nTras doce pasos vuelves a {C}.</string>
     <string name="c02_enharmonic_title">Donde se encuentran sostenidos y bemoles</string>
-    <string name="c02_enharmonic_body">Abajo del todo hay una tonalidad con dos nombres: {F#} y {Gb}. Son las mismas teclas escritas de dos maneras.\n\nEl paso siguiente se escribe {Db} y no {C#} porque tiene menos alteraciones.</string>
+    <string name="c02_enharmonic_body">Abajo del todo hay una tonalidad con dos nombres: {F#} y {Gb}. Son las mismas teclas escritas de dos maneras.\n\nEl paso siguiente se escribe {Db} y no {C#} porque tiene menos alteraciones, es decir, menos sostenidos y bemoles.</string>
     <string name="c03_name">Armaduras</string>
     <string name="c03_goal">Saber qué alteraciones tiene cada tonalidad</string>
     <string name="c03_hint">Cuenta los pasos desde {C}: hacia la derecha son sostenidos (#) y hacia la izquierda, bemoles (b).</string>
     <string name="c03_intro_title">Cada paso, una alteración</string>
-    <string name="c03_intro_body">{C} mayor no tiene ninguna alteración. Cada paso en el sentido del reloj añade un sostenido: {G} mayor tiene {F#}, {D} mayor tiene {F#} y {C#}.\n\nCada paso en sentido contrario añade un bemol: {F} mayor tiene {Bb}, {Bb} mayor tiene {Bb} y {Eb}.\n\nAquí 2# significa dos sostenidos y 3b, tres bemoles.</string>
+    <string name="c03_intro_body">{C} mayor no tiene ninguna alteración. Cada paso en el sentido del reloj añade un sostenido: {G} mayor tiene {F#}, {D} mayor tiene {F#} y {C#}.\n\nCada paso en sentido contrario añade un bemol: {F} mayor tiene {Bb}, {Bb} mayor tiene {Bb} y {Eb}.\n\nAquí 2# significa dos sostenidos y 3b, tres bemoles. Ese conjunto es la armadura de la tonalidad.</string>
     <string name="c04_name">Relativas mayor y menor</string>
     <string name="c04_goal">Emparejar tonalidades con las mismas notas</string>
     <string name="c04_hint">La relativa menor empieza en el grado 6 de la mayor, tres semitonos por debajo de la tónica.</string>
     <string name="c04_intro_title">Mismas notas, otro reposo</string>
-    <string name="c04_intro_body">{C} mayor y {A} menor tienen exactamente las mismas notas y la misma armadura. Son tonalidades relativas.\n\nLo que cambia es dónde descansa la música. Escucha esta progresión: el reposo es {Am}, no {C}.\n\nNo lo confundas con {C} menor, que tiene la misma tónica que {C} mayor pero otras notas.</string>
+    <string name="c04_intro_body">{C} mayor y {A} menor tienen exactamente las mismas notas y la misma armadura. Son tonalidades relativas.\n\nLo que cambia es dónde descansa la música. Escucha esta progresión: el reposo es {Am}, no {C}.\n\nEn menor, los grados también se cuentan desde la tónica: {Am} es i, {Dm} es iv y {F} es VI. El V se suele tocar mayor, {E} en lugar de {Em}. Más adelante verás por qué.\n\nNo lo confundas con {C} menor, que tiene la misma tónica que {C} mayor pero otras notas.</string>
     <string name="c05_name">Tonalidades vecinas</string>
     <string name="c05_goal">Encontrar los acordes que comparten dos tonalidades</string>
     <string name="c05_hint">Dos tonalidades contiguas solo tienen una nota distinta. Un acorde es compartido si no usa esa nota.</string>
@@ -106,7 +106,7 @@
     <string name="c06_goal">Seguir los siete grados bajando por quintas</string>
     <string name="c06_hint">El orden es I, IV, vii°, iii, vi, ii, V, I. Cada fundamental está una quinta más abajo, con las notas de la tonalidad.</string>
     <string name="c06_intro_title">Otro círculo, sin cambiar de tonalidad</string>
-    <string name="c06_intro_body">Este círculo no pasa por doce tonalidades. Se queda en {C} mayor y pasa por los siete grados: {C}, {F}, {B}, {E}, {A}, {D}, {G}, {C}.\n\nTodos los pasos son quintas justas menos uno: de {F} a {B} hay un tritono. Con una quinta justa irías a {Bb}, que no es de {C} mayor.</string>
+    <string name="c06_intro_body">Este círculo no pasa por doce tonalidades. Se queda en {C} mayor y pasa por los siete grados: {C}, {F}, {B}, {E}, {A}, {D}, {G}, {C}.\n\nTodos los pasos son quintas justas menos uno: de {F} a {B} hay un tritono, que son seis semitonos en lugar de siete. Con una quinta justa irías a {Bb}, que no es de {C} mayor.</string>
     <string name="c07_name">Transportar</string>
     <string name="c07_goal">Tocar la misma progresión en otra tonalidad</string>
     <string name="c07_hint">Pasa primero los acordes a grados. Los grados no cambian; después búscalos en la tonalidad nueva.</string>
@@ -138,12 +138,12 @@
     <string name="d05_goal">Reconstruir cadenas de cinco acordes y transportarlas</string>
     <string name="d05_hint">Lee la cadena desde el final: V va a I, ii va a V, vi va a ii y iii va a vi.</string>
     <string name="d05_intro_title">La cadena entera</string>
-    <string name="d05_intro_body">iii, vi, ii, V, I es el final del círculo diatónico: {Em}, {Am}, {Dm}, {G}, {C}. Cada fundamental baja una quinta.\n\nEn muchos estándares solo oirás un trozo. Si reconoces un paso, ya sabes cuál viene después.</string>
+    <string name="d05_intro_body">iii, vi, ii, V, I es el final del círculo diatónico: {Em}, {Am}, {Dm}, {G}, {C}. Cada fundamental baja una quinta.\n\nEn muchos estándares de jazz solo oirás un trozo. Si reconoces un paso, ya sabes cuál viene después.</string>
     <string name="e01_name">Tres escalas menores</string>
     <string name="e01_goal">Distinguir la menor natural, la armónica y la melódica</string>
     <string name="e01_hint">La natural no sube nada. La armónica sube el grado 7. La melódica, aquí la que asciende, sube el 6 y el 7.</string>
     <string name="e01_intro_title">Solo cambian los grados 6 y 7</string>
-    <string name="e01_intro_body">{A} menor natural: {A B C D E F G}.\n\nArmónica: el grado 7 sube a {G#}, para tener una sensible a medio tono de {A}.\n\nMelódica: también sube el 6, a {F#}, y así el camino hacia {A} es más suave. Aquí siempre usamos la forma que asciende; en la tradición clásica, cuando baja vuelve a ser la natural.</string>
+    <string name="e01_intro_body">{A} menor natural: {A B C D E F G}. Son las notas de {C} mayor, su relativa.\n\nArmónica: el grado 7 sube a {G#} y queda a medio tono de {A}. Una nota así, que empuja hacia la tónica, es la sensible.\n\nMelódica: también sube el 6, a {F#}, y así el camino hacia {A} es más suave. Aquí siempre usamos la forma que asciende; en la tradición clásica, cuando baja vuelve a ser la natural.</string>
     <string name="e02_name">Los acordes del menor</string>
     <string name="e02_goal">Relacionar cada grado menor con su acorde</string>
     <string name="e02_hint">En menor natural, i, iv y v son menores; III, VI y VII son mayores, y ii° es disminuido.</string>
@@ -153,7 +153,7 @@
     <string name="e03_goal">Oír qué hace la sensible en menor</string>
     <string name="e03_hint">v usa la escala natural. V sube la tercera del acorde, que es el grado 7, y la convierte en sensible.</string>
     <string name="e03_intro_title">Una dominante sin fuerza</string>
-    <string name="e03_intro_body">En {A} menor natural, v es {Em}, con {G}. {G} está a un tono entero de {A} y no empuja mucho.\n\nEscucha {Am}, {Dm}, {Em}, {Am}: vuelve a casa, pero sin tensión.</string>
+    <string name="e03_intro_body">En {A} menor natural, v es {Em}, con {G}. {G} está a un tono entero (dos semitonos) de {A} y no empuja mucho.\n\nEscucha {Am}, {Dm}, {Em}, {Am}: vuelve a casa, pero sin tensión.</string>
     <string name="e03_raised_title">Sube una sola nota</string>
     <string name="e03_raised_body">Si {G} sube a {G#}, {Em} se vuelve {E}. Ahora {G#} está a medio tono de {A} y pide resolver.\n\nCompara {Am}, {Dm}, {E}, {Am} con la progresión de antes. Por eso en menor la dominante suele ser mayor.</string>
     <string name="e04_name">ii–V–i en menor</string>
@@ -170,7 +170,7 @@
     <string name="f02_goal">Elegir la inversión que mueve menos las voces</string>
     <string name="f02_hint">Deja quieta la nota común y lleva cada una de las otras a la nota más cercana del nuevo acorde.</string>
     <string name="f02_intro_title">De {C} a {F} sin saltar</string>
-    <string name="f02_intro_body">Tienes {C E G}. Si saltas a {F A C}, se mueven las tres voces.\n\nSi {C} se queda, {E} sube a {F} y {G} sube a {A}, tienes {C F A}. También es {F}, pero escrito {F/C}, y solo te mueves tres semitonos en total.</string>
+    <string name="f02_intro_body">Cuando enlazas acordes, cada nota es una voz, como si la cantara una persona.\n\nTienes {C E G}. Si saltas a {F A C}, se mueven las tres voces.\n\nSi {C} se queda, {E} sube a {F} y {G} sube a {A}, tienes {C F A}. También es {F}, pero escrito {F/C}, y solo te mueves tres semitonos en total.</string>
     <string name="f03_name">Cómo se mueven dos voces</string>
     <string name="f03_goal">Reconocer movimiento contrario, paralelo, oblicuo y directo</string>
     <string name="f03_hint">Cada voz va a la nota más cercana con ese nombre. Mira si van juntas, si se separan o si una se queda.</string>
@@ -180,7 +180,7 @@
     <string name="f04_goal">Enlazar séptimas con la tercera y la séptima</string>
     <string name="f04_hint">Las notas guía son la tercera y la séptima: dicen de qué tipo es el acorde.</string>
     <string name="f04_intro_title">Dos notas explican el acorde</string>
-    <string name="f04_intro_body">En {Dm7}, la tercera y la séptima son {F} y {C}. En {G7} son {B} y {F}. En {Cmaj7} son {E} y {B}.\n\nMira cómo se enlazan: {F} se queda y {C} baja a {B}. Después {B} se queda y {F} baja a {E}.\n\nEn cada paso se mueve una sola nota.</string>
+    <string name="f04_intro_body">En {Dm7}, la tercera y la séptima son {F} y {C}: son las notas guía. En {G7} son {B} y {F}. En {Cmaj7} son {E} y {B}.\n\nMira cómo se enlazan: {F} se queda y {C} baja a {B}. Después {B} se queda y {F} baja a {E}.\n\nEn cada paso se mueve una sola nota.</string>
     <string name="f05_name">Líneas de bajo y posiciones</string>
     <string name="f05_goal">Hacer que el bajo camine y distinguir posición abierta y cerrada</string>
     <string name="f05_hint">Un 6 significa que la tercera está en el bajo. Un 64, que está la quinta. Tras la barra lo ves escrito.</string>
@@ -192,7 +192,7 @@
     <string name="g01_goal">Reconocer hacia dónde empuja una dominante secundaria</string>
     <string name="g01_hint">V7/ii significa: el V7 del acorde ii. Busca ii y sube una quinta.</string>
     <string name="g01_intro_title">Una tónica por un momento</string>
-    <string name="g01_intro_body">Ya conoces {D7}, la dominante de {G} en {C} mayor. Puedes hacer lo mismo con otros acordes.\n\n{Dm} es ii. Su dominante es {A7}, y se escribe V7/ii. {A7} tiene {C#}, que no es de la escala y sube medio tono hasta {D}.\n\nEscucha {C}, {A7}, {Dm}, {G7}, {C}. Al final vuelves a {C}: {Dm} solo ha hecho de tónica un momento.</string>
+    <string name="g01_intro_body">Ya conoces {D7}, la dominante de {G} en {C} mayor. Puedes hacer lo mismo con otros acordes: son las dominantes secundarias.\n\n{Dm} es ii. Su dominante es {A7}, y se escribe V7/ii. {A7} tiene {C#}, que no es de la escala y sube medio tono hasta {D}.\n\nEscucha {C}, {A7}, {Dm}, {G7}, {C}. Al final vuelves a {C}: {Dm} solo ha hecho de tónica un momento.</string>
     <string name="g02_name">Todas las dominantes secundarias</string>
     <string name="g02_goal">Añadir V7/iii y V7/IV, y oír cuándo no resuelven</string>
     <string name="g02_hint">Lo que hay tras la barra es el acorde de destino. La dominante está una quinta por encima del destino.</string>
@@ -209,7 +209,7 @@
     <string name="g04_goal">Seguir dominantes que resuelven en otras dominantes</string>
     <string name="g04_hint">Cada fundamental baja una quinta. En la cadena, todos los acordes antes de I son de tipo 7.</string>
     <string name="g04_intro_title">Una dominante tras otra</string>
-    <string name="g04_intro_body">{E7}, {A7}, {D7}, {G7}, {C}. Son las fundamentales de iii, vi, ii, V, I, pero todos los acordes se han vuelto dominantes.\n\nCada {G#}, {C#} y {F#} que debería subir baja medio tono y se convierte en la séptima del acorde siguiente. Por eso la línea interior baja cromáticamente.</string>
+    <string name="g04_intro_body">{E7}, {A7}, {D7}, {G7}, {C}. Son las fundamentales de iii, vi, ii, V, I, pero todos los acordes se han vuelto dominantes.\n\nCada {G#}, {C#} y {F#} que debería subir baja medio tono y se convierte en la séptima del acorde siguiente. Por eso la línea interior baja cromáticamente, es decir, de semitono en semitono.</string>
     <string name="g05_name">Disminuidos que empujan</string>
     <string name="g05_goal">Usar vii°7 de otro acorde</string>
     <string name="g05_hint">La fundamental del disminuido es la sensible del destino: medio tono por debajo.</string>
@@ -224,9 +224,9 @@
     <string name="h02_goal">Encontrar los acordes mayores prestados del menor</string>
     <string name="h02_hint">La b de delante baja la fundamental medio tono respecto a la escala mayor. Los dos acordes son mayores.</string>
     <string name="h02_intro_title">El sonido del rock</string>
-    <string name="h02_intro_body">En {C} mayor, el grado 7 es {B}. bVII es el acorde mayor un semitono más abajo: {Bb}.\n\n{C}, {Bb}, {F}, {C} se usa mucho en rock. {Bb} no tiene la sensible {B}, y por eso no suena como una dominante clásica.</string>
+    <string name="h02_intro_body">En {C} mayor, el grado 7 es {B}. bVII es el acorde mayor un semitono más abajo: {Bb}. Del mismo modo, bVI es {Ab}, un semitono por debajo de {A}.\n\n{C}, {Bb}, {F}, {C} se usa mucho en rock. {Bb} no tiene la sensible {B}, y por eso no suena como una dominante clásica.</string>
     <string name="h02_six_title">Subir por tonos hasta casa</string>
-    <string name="h02_six_body">bVI en {C} mayor es {Ab}. Con {Bb} hace una subida por tonos: {Ab}, {Bb}, {C}.\n\nEs un final heroico, típico del cine y de los videojuegos. Los tres acordes son mayores.</string>
+    <string name="h02_six_body">{Ab}, el bVI, hace con {Bb} una subida por tonos: {Ab}, {Bb}, {C}.\n\nEs un final heroico, típico del cine y de los videojuegos. Los tres acordes son mayores.</string>
     <string name="h03_name">bIII y todos los prestados</string>
     <string name="h03_goal">Decir de qué tonalidad viene cada acorde prestado</string>
     <string name="h03_hint">Los acordes prestados vienen de la tonalidad menor con la misma tónica, no de la relativa.</string>
@@ -236,7 +236,7 @@
     <string name="h04_goal">Oír la nota que da color a dos modos</string>
     <string name="h04_hint">Dórico es menor con el grado 6 subido. Mixolidio es mayor con el grado 7 bajado.</string>
     <string name="h04_intro_title">Una nota y cambia el color</string>
-    <string name="h04_intro_body">{D} dórico: {D E F G A B C}. Es como {D} menor, pero con {B} en lugar de {Bb}. Suena menor sin ser tan oscuro.\n\n{G} mixolidio: {G A B C D E F}. Es como {G} mayor, pero con {F} en lugar de {F#}. Suena mayor y relajado.\n\nLos dos tienen las notas de {C} mayor, pero el reposo está en otra nota.</string>
+    <string name="h04_intro_body">{D} dórico: {D E F G A B C}. Es como {D} menor, pero con {B} en lugar de {Bb}. Suena menor sin ser tan oscuro.\n\n{G} mixolidio: {G A B C D E F}. Es como {G} mayor, pero con {F} en lugar de {F#}. Suena mayor y relajado.\n\nLos dos tienen las notas de {C} mayor, pero el reposo está en otra nota. Las escalas hechas así son los modos.</string>
     <string name="h05_name">Frigio y lidio</string>
     <string name="h05_goal">Distinguir cuatro modos por la nota que les da color</string>
     <string name="h05_hint">Frigio es menor con el grado 2 bajado. Lidio es mayor con el grado 4 subido.</string>
@@ -248,12 +248,12 @@
     <string name="i01_intro_title">Una visita corta</string>
     <string name="i01_intro_body">{C}, {D7}, {G}, {G7}, {C}. {D7} hace que {G} parezca una tónica, pero enseguida {G7} te devuelve a {C}.\n\nEso es una tonicización: visitas otro acorde, pero la casa sigue siendo {C}.</string>
     <string name="i01_stay_title">Una mudanza</string>
-    <string name="i01_stay_body">Aquí {D7} lleva a {G}, y después {C}, {D7}, {G} lo confirman. Ya no vuelve: {G} es la nueva casa.\n\nEso es una modulación. No depende de un solo acorde, sino de lo que pasa después. Entre los dos extremos hay casos discutibles.</string>
+    <string name="i01_stay_body">Aquí {D7} lleva a {G}, y después {C}, {D7}, {G} lo confirman. Ya no vuelve: {G} es la nueva casa. Por eso {C} aparece como IV/V: es el IV de {G}.\n\nEso es una modulación. No depende de un solo acorde, sino de lo que pasa después. Entre los dos extremos hay casos discutibles.</string>
     <string name="i02_name">Acordes pivote</string>
     <string name="i02_goal">Usar un acorde que está en dos tonalidades</string>
     <string name="i02_hint">El pivote tiene un grado en cada tonalidad. Cuéntalo desde la tónica nueva.</string>
     <string name="i02_intro_title">Una puerta con dos lados</string>
-    <string name="i02_intro_body">{Am} es vi en {C} mayor y ii en {G} mayor. Entras como vi y sales como ii: se escribe vi = ii.\n\nEscucha: {C}, {Am}, {D7}, {G}, {Am}, {D7}, {G}. Cuando suena {Am} aún no notas nada. {D7} es el primer acorde que no es de {C} mayor.</string>
+    <string name="i02_intro_body">{Am} es vi en {C} mayor y ii en {G} mayor. Entras como vi y sales como ii: se escribe vi = ii. Un acorde así es un acorde pivote.\n\nEscucha: {C}, {Am}, {D7}, {G}, {Am}, {D7}, {G}. Cuando suena {Am} aún no notas nada. {D7} es el primer acorde que no es de {C} mayor.</string>
     <string name="i03_name">Saltar a tonalidades lejanas</string>
     <string name="i03_goal">Reconocer un cambio directo y uno preparado</string>
     <string name="i03_hint">La dominante nueva está una quinta por encima de la tónica nueva. Si no está, el cambio es directo.</string>
@@ -265,7 +265,7 @@
     <string name="i04_goal">Usar la enarmonía para ir lejos y volver</string>
     <string name="i04_hint">Una sexta aumentada se abre hasta el grado 5. Una sensible sube medio tono hasta la tónica.</string>
     <string name="i04_intro_title">Mismas teclas, otro destino</string>
-    <string name="i04_intro_body">{Ab7} tiene {Ab C Eb Gb} y lleva a {Db}. Si escribes {F#} en lugar de {Gb}, son las mismas teclas pero {F#} ahora quiere subir a {G}, mientras {Ab} baja a {G}.\n\nEso es una sexta aumentada. Se escribe +6 y en {C} mayor lleva a {G}, el V. Aquí la verás como {Ab(#6)}.</string>
+    <string name="i04_intro_body">{Ab7} tiene {Ab C Eb Gb} y lleva a {Db}. Si escribes {F#} en lugar de {Gb}, son las mismas teclas pero {F#} ahora quiere subir a {G}, mientras {Ab} baja a {G}. Cambiar el nombre de una nota sin cambiar la tecla es una enarmonía.\n\nEso es una sexta aumentada. Se escribe +6 y en {C} mayor lleva a {G}, el V. Aquí la verás como {Ab(#6)}.</string>
     <string name="i04_dim_title">Un acorde, cuatro puertas</string>
     <string name="i04_dim_body">{Bdim7} divide la octava en cuatro partes iguales. Por eso cualquiera de sus notas puede hacer de sensible.\n\nSi la sensible es {B}, sube a {C}. Si es {D}, sube a {Eb}. Si es {F}, sube a {Gb}. Y si es {Ab}, que entonces se escribe {G#}, sube a {A}. El oído no sabe adónde irá hasta que resuelve.</string>
     <string name="i04_return_title">Ir y volver</string>
@@ -301,7 +301,7 @@
     <string name="j06_goal">Saber dónde estás dentro de un blues y variarlo</string>
     <string name="j06_hint">Primera línea: I7. Segunda: IV7 y vuelve a I7. Tercera: V7, IV7, I7, V7.</string>
     <string name="j06_intro_title">Tres líneas de cuatro compases</string>
-    <string name="j06_intro_body">1 a 4: {C7}, {C7}, {C7}, {C7}.\n5 a 8: {F7}, {F7}, {C7}, {C7}.\n9 a 12: {G7}, {F7}, {C7}, {G7}.\n\nEn el blues, I7 y IV7 son de tipo 7 y no piden resolver: es el color del estilo. El último {G7} hace volver al principio. Hay muchas variantes; esta es una de las básicas.</string>
+    <string name="j06_intro_body">Un compás es un grupo de pulsaciones, aquí de cuatro.\n\n1 a 4: {C7}, {C7}, {C7}, {C7}.\n5 a 8: {F7}, {F7}, {C7}, {C7}.\n9 a 12: {G7}, {F7}, {C7}, {G7}.\n\nEn el blues, I7 y IV7 son de tipo 7 y no piden resolver: es el color del estilo. El último {G7} hace volver al principio. Hay muchas variantes; esta es una de las básicas.</string>
     <string name="j06_change_title">El final con sabor a jazz</string>
     <string name="j06_change_body">En lugar de {G7}, {F7}, {C7}, {G7}, el blues de jazz a menudo acaba con {C7}, {A7}, {Dm7}, {G7}.\n\n{A7} es V7/ii: una dominante secundaria que ya conoces. También podrías poner {Eb7}, su sustitución de tritono.</string>
     <string name="k01_name">El acorde napolitano</string>
@@ -318,7 +318,7 @@
     <string name="k03_goal">Enlazar acordes mayores a distancia de tercera</string>
     <string name="k03_hint">Son acordes mayores a una tercera de la tónica: III, VI, bIII y bVI. Tienen una sola nota común con I.</string>
     <string name="k03_intro_title">Lejanos pero conectados</string>
-    <string name="k03_intro_body">{C} y {Ab} son los dos mayores y comparten {C}. {C} y {E} comparten {E}.\n\nEn estos ejemplos, una nota se queda y las otras dos se mueven un semitono. El cambio sorprende, pero no suena roto. Es un color muy habitual en música de cine.\n\nAquí no hay tensión y resolución: son colores que se ponen uno al lado del otro.</string>
+    <string name="k03_intro_body">{C} y {Ab} son los dos mayores y comparten {C}. {C} y {E} comparten {E}.\n\nEn estos ejemplos, una nota se queda y las otras dos se mueven un semitono. El cambio sorprende, pero no suena roto. Es un color muy habitual en música de cine. Estos acordes se llaman mediantes cromáticas.\n\nAquí no hay tensión y resolución: son colores que se ponen uno al lado del otro.</string>
     <string name="k04_name">Pedal, cuartas y ritmo armónico</string>
     <string name="k04_goal">Reconocer texturas que no dependen de la función</string>
     <string name="k04_hint">Un pedal es una nota que no se mueve. Una cuarta justa son cinco semitonos.</string>
@@ -384,7 +384,7 @@
     <string name="l02_intro_body">En menor, muchos acordes salen de la escala natural: III, VI y VII son mayores.\n\nCuidado con dos grados que pueden cambiar:\n• V mayor, con la sensible, en lugar de v menor.\n• IV mayor, con la sexta subida, en lugar de iv menor.\n\nEn {A} menor, {Am}, {G}, {F}, {E} baja paso a paso hasta la dominante: i, VII, VI, V.</string>
     <string name="l03_name">Dominantes secundarias en canciones</string>
     <string name="l03_goal">Encontrar hacia dónde apunta un acorde de fuera de la tonalidad</string>
-    <string name="l03_hint">Baja una quinta desde el séptimo de dominante: ese es el acorde hacia el que apunta.</string>
+    <string name="l03_hint">Baja una quinta desde el acorde de tipo 7: ese es el acorde hacia el que apunta.</string>
     <string name="l03_intro_title">El acorde que tira</string>
     <string name="l03_intro_body">Cuando un acorde de tipo 7 no es el V de la tonalidad, a menudo es la dominante de otro grado.\n\nEn {C} mayor, {E7} lleva {G#}, que sube a {A}. Por eso {E7} es V7/vi y tira hacia {Am}.\n\nMira qué acorde viene después: normalmente confirma la respuesta.</string>
     <string name="l04_name">Acordes prestados en canciones</string>

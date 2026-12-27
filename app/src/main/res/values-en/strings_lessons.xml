@@ -2,13 +2,13 @@
     <string name="a02_name">{C7} and {Cmaj7}</string>
     <string name="a02_goal">Change and explain the right seventh</string>
     <string name="a02_intro_title">Just one note apart</string>
-    <string name="a02_intro_body">{C7} and {Cmaj7} share {C}, {E} and {G}. Only the fourth note changes, the seventh: {Bb} in {C7} and {B} in {Cmaj7}. Listen and compare them.</string>
+    <string name="a02_intro_body">{C7} and {Cmaj7} share {C}, {E} and {G}. Only the fourth note changes, the seventh: {Bb} in {C7} and {B} in {Cmaj7}. Listen and compare them.\n\nTo find the seventh, go down from the upper root, which is the same note an octave (twelve semitones) higher.</string>
     <string name="a02_rule_title">What “maj” tells you</string>
     <string name="a02_rule_body">“maj” is about the seventh, not the third. The triad is major in both cases.\n\n7 → minor seventh, 2 semitones below the upper root.\nmaj7 → major seventh, only 1 semitone below.</string>
     <string name="a01_name">Major and minor</string>
     <string name="a01_goal">Connect the symbol, the intervals and the keys</string>
     <string name="a01_intro_title">Three notes and a number</string>
-    <string name="a01_intro_body">The note that names the chord is the root, the starting point (1). We add the third (3) and the fifth (5).\n\nIn {C} major the third is {E}, 4 semitones up. In {Cm} it drops to {Eb}, 3 semitones up, so we write it b3.</string>
+    <string name="a01_intro_body">The note that names the chord is the root, the starting point (1). We add the third (3) and the fifth (5). A three-note chord built this way is a triad.\n\nThe distance between two notes is an interval, counted in semitones. A semitone is the step to the very next key, white or black. A sharp (#) raises the note a semitone and a flat (b) lowers it.\n\nIn {C} major the third is {E}, 4 semitones up: a major third. In {Cm} it drops to {Eb}, 3 semitones up: a minor third, so we write it b3. In both chords the fifth is {G}, 7 semitones up: a perfect fifth.</string>
     <string name="a03_name">Minor sevenths</string>
     <string name="a03_goal">Build m7 without mixing it up with maj7</string>
     <string name="a03_intro_title">The m is about the third</string>
@@ -16,7 +16,7 @@
     <string name="a04_name">Diminished</string>
     <string name="a04_goal">Build dim and find the diminished fifth</string>
     <string name="a04_intro_title">A minor chord, squeezed</string>
-    <string name="a04_intro_body">Take {Cm} and lower the fifth by a semitone: {G} becomes {Gb}. That is {Cdim}, two minor thirds in a row.\n\nYou will also see it written {C}°. It sounds unstable, as if it wanted to move.</string>
+    <string name="a04_intro_body">Take {Cm} and lower the fifth by a semitone: {G} becomes {Gb}. That is {Cdim}, two minor thirds in a row.\n\nIf the fifth already had a flat, it now has two: in {Abm} it is {Eb} and in {Abdim} it is {Ebb}.\n\nYou will also see it written {C}°. It sounds unstable, as if it wanted to move.</string>
     <string name="a05_name">Augmented</string>
     <string name="a05_goal">Build aug and find the augmented fifth</string>
     <string name="a05_intro_title">A major chord that opens up</string>
@@ -24,7 +24,7 @@
     <string name="a06_name">m7b5 and dim7</string>
     <string name="a06_goal">Tell half-diminished from diminished seventh</string>
     <string name="a06_intro_title">Same triad, two sevenths</string>
-    <string name="a06_intro_body">Both start with the diminished triad {B}, {D}, {F}.\n\n{Bm7b5} (or {B}ø7) adds {A}, the minor seventh.\n{Bdim7} (or {B}°7) adds {Ab}, one semitone lower.\n\nCareful: {Bdim}, without a 7, is just the triad.</string>
+    <string name="a06_intro_body">Both start with the diminished triad {B}, {D}, {F}.\n\n{Bm7b5} (or {B}ø7) adds {A}, the minor seventh. This is the half-diminished chord.\n{Bdim7} (or {B}°7) adds {Ab}, one semitone lower, so it is written bb7. This is the diminished seventh chord.\n\nCareful: {Bdim}, without a 7, is just the triad.</string>
     <string name="a07_name">Suspended chords</string>
     <string name="a07_goal">Tell sus2 and sus4 from major and minor</string>
     <string name="a07_intro_title">The third goes away</string>
@@ -36,7 +36,7 @@
     <string name="a09_name">Bass and inversions</string>
     <string name="a09_goal">Read a slash symbol such as {C/E}</string>
     <string name="a09_intro_title">The slash is about the bass</string>
-    <string name="a09_intro_body">{C/E} is the chord {C} with {E} at the very bottom. The notes are the same, {C}, {E} and {G}, but now the lowest one is {E}.\n\nThe root is still {C}. The root names the chord; the bass is simply the lowest sounding note.</string>
+    <string name="a09_intro_body">{C/E} is the chord {C} with {E} at the very bottom. The notes are the same, {C}, {E} and {G}, but now the lowest one is {E}.\n\nThe root is still {C}. The root names the chord; the bass is simply the lowest sounding note. When the bass is not the root, the chord is an inversion.</string>
     <string name="a10_name">Reading review</string>
     <string name="a10_goal">Work out every symbol on other roots</string>
     <string name="a10_intro_title">Read the symbol piece by piece</string>
@@ -44,7 +44,7 @@
     <string name="b01_name">Key and degrees</string>
     <string name="b01_goal">Tell tonic, root and degree number apart</string>
     <string name="b01_intro_title">The seven notes of a key</string>
-    <string name="b01_intro_body">A major key has seven notes. They are numbered from the tonic, and each number is a degree.\n\nIn {C} major: {C} is 1, {D} is 2, {E} is 3, {F} is 4, {G} is 5, {A} is 6 and {B} is 7.\n\nIn another key the same note has another number: {G} is degree 5 of {C} major, but degree 1 of {G} major.</string>
+    <string name="b01_intro_body">A major key has seven notes, which in order make up its scale. They are numbered from the tonic, and each number is a degree.\n\nIn {C} major: {C} is 1, {D} is 2, {E} is 3, {F} is 4, {G} is 5, {A} is 6 and {B} is 7.\n\nIn another key the same note has another number: {G} is degree 5 of {C} major, but degree 1 of {G} major.</string>
     <string name="b01_center_title">Tonic is not root</string>
     <string name="b01_center_body">The tonic is the centre of the key, the place where the music rests. It stays the same as long as the key does.\n\nThe root is the note that names each chord, and it changes with every chord.\n\nIn {C} major, when {Am} sounds, the root is {A} and the tonic is still {C}.</string>
     <string name="b02_name">Diatonic chords</string>
@@ -52,11 +52,11 @@
     <string name="b02_intro_title">One chord for each degree</string>
     <string name="b02_intro_body">Build a triad on each degree, using only notes of the key, and you get the diatonic chords. They are written in Roman numerals: upper case for major, lower case for minor and ° for diminished.\n\nIn {C} major: {C} is I, {Dm} is ii, {Em} is iii, {F} is IV, {G} is V, {Am} is vi and {Bdim} is vii°.\n\nThe order of the types is the same in every major key.</string>
     <string name="b02_seventh_title">The fifth degree and the seventh</string>
-    <string name="b02_seventh_body">Add the seventh without leaving the key: I and IV become maj7, and ii, iii and vi become m7.\n\nOnly V gives a chord of type 7. In {C} major it is {G7}: {G}, {B}, {D}, {F}. That is why it is written V7.</string>
+    <string name="b02_seventh_body">Add the seventh without leaving the key: I and IV become maj7, and ii, iii and vi become m7. They are written Imaj7, IVmaj7, ii7, iii7 and vi7.\n\nOnly V gives a chord of type 7. In {C} major it is {G7}: {G}, {B}, {D}, {F}. That is why it is written V7.</string>
     <string name="b03_name">Rest, preparation and tension</string>
     <string name="b03_goal">Read tonic, predominant and dominant in a key</string>
     <string name="b03_intro_title">What each chord does</string>
-    <string name="b03_intro_body">Inside a key, chords have a function.\n\nTonic: it is the rest. Mainly I.\nPredominant: it moves away from rest and prepares the dominant. ii and IV.\nDominant: it creates tension and asks to go back to I. V and vii°.\n\nListen to {C}, {F}, {G7}, {C} and notice how {G7} asks to return to {C}.</string>
+    <string name="b03_intro_body">Inside a key, chords have a function.\n\nTonic: it is the rest. Mainly I.\nPredominant: it moves away from rest and prepares the dominant. ii and IV.\nDominant: it creates tension and asks to go back to I. V and vii°.\n\nA series of chords in a row is a progression. Listen to {C}, {F}, {G7}, {C} and notice how {G7} asks to return to {C}.</string>
     <string name="b03_context_title">The function depends on the key</string>
     <string name="b03_context_body">{G} always has the same notes: {G}, {B}, {D}. But it does not always do the same.\n\nIn {C} major it is V: tension. In {G} major it is I: rest. In {D} major it is IV: preparation.\n\nYou can tell the type by looking at the chord alone. You can tell the function only if you know the key.</string>
     <string name="b04_name">Resolutions and cadences</string>
@@ -86,17 +86,17 @@
     <string name="c02_intro_title">Twelve keys in a circle</string>
     <string name="c02_intro_body">Start with {C}, at the very top. Clockwise, each step goes up a fifth: {C}, {G}, {D}, {A}…\n\nAnticlockwise, each step goes up a fourth: {C}, {F}, {Bb}, {Eb}…\n\nAfter twelve steps you are back at {C}.</string>
     <string name="c02_enharmonic_title">Where sharps and flats meet</string>
-    <string name="c02_enharmonic_body">At the very bottom there is a key with two names: {F#} and {Gb}. They are the same keys on the piano, written in two ways.\n\nThe next step is written {Db} and not {C#} because it has fewer accidentals.</string>
+    <string name="c02_enharmonic_body">At the very bottom there is a key with two names: {F#} and {Gb}. They are the same keys on the piano, written in two ways.\n\nThe next step is written {Db} and not {C#} because it has fewer accidentals, that is, fewer sharps and flats.</string>
     <string name="c03_name">Key signatures</string>
     <string name="c03_goal">Know which accidentals each key has</string>
     <string name="c03_hint">Count the steps from {C}: to the right they are sharps (#) and to the left, flats (b).</string>
     <string name="c03_intro_title">Each step, one accidental</string>
-    <string name="c03_intro_body">{C} major has no accidentals. Each step clockwise adds a sharp: {G} major has {F#}, {D} major has {F#} and {C#}.\n\nEach step anticlockwise adds a flat: {F} major has {Bb}, {Bb} major has {Bb} and {Eb}.\n\nHere 2# means two sharps and 3b, three flats.</string>
+    <string name="c03_intro_body">{C} major has no accidentals. Each step clockwise adds a sharp: {G} major has {F#}, {D} major has {F#} and {C#}.\n\nEach step anticlockwise adds a flat: {F} major has {Bb}, {Bb} major has {Bb} and {Eb}.\n\nHere 2# means two sharps and 3b, three flats. This set is the key signature.</string>
     <string name="c04_name">Relative major and minor</string>
     <string name="c04_goal">Pair keys that have the same notes</string>
     <string name="c04_hint">The relative minor starts on degree 6 of the major key, three semitones below the tonic.</string>
     <string name="c04_intro_title">Same notes, another resting place</string>
-    <string name="c04_intro_body">{C} major and {A} minor have exactly the same notes and the same signature. They are relative keys.\n\nWhat changes is where the music rests. Listen to this progression: the resting place is {Am}, not {C}.\n\nDo not mix this up with {C} minor, which has the same tonic as {C} major but different notes.</string>
+    <string name="c04_intro_body">{C} major and {A} minor have exactly the same notes and the same signature. They are relative keys.\n\nWhat changes is where the music rests. Listen to this progression: the resting place is {Am}, not {C}.\n\nIn minor, degrees are also counted from the tonic: {Am} is i, {Dm} is iv and {F} is VI. The V is usually played major, {E} instead of {Em}. You will see why later.\n\nDo not mix this up with {C} minor, which has the same tonic as {C} major but different notes.</string>
     <string name="c05_name">Neighbouring keys</string>
     <string name="c05_goal">Find the chords that two keys share</string>
     <string name="c05_hint">Two keys side by side differ in only one note. A chord is shared if it does not use that note.</string>
@@ -106,7 +106,7 @@
     <string name="c06_goal">Follow the seven degrees down by fifths</string>
     <string name="c06_hint">The order is I, IV, vii°, iii, vi, ii, V, I. Each root is a fifth lower, using the notes of the key.</string>
     <string name="c06_intro_title">Another circle, without changing key</string>
-    <string name="c06_intro_body">This circle does not visit twelve keys. It stays in {C} major and visits the seven degrees: {C}, {F}, {B}, {E}, {A}, {D}, {G}, {C}.\n\nEvery step is a perfect fifth except one: from {F} to {B} is a tritone. A perfect fifth would take you to {Bb}, which is not in {C} major.</string>
+    <string name="c06_intro_body">This circle does not visit twelve keys. It stays in {C} major and visits the seven degrees: {C}, {F}, {B}, {E}, {A}, {D}, {G}, {C}.\n\nEvery step is a perfect fifth except one: from {F} to {B} is a tritone, six semitones instead of seven. A perfect fifth would take you to {Bb}, which is not in {C} major.</string>
     <string name="c07_name">Transposing</string>
     <string name="c07_goal">Play the same progression in another key</string>
     <string name="c07_hint">First turn the chords into degrees. The degrees do not change; then find them in the new key.</string>
@@ -138,12 +138,12 @@
     <string name="d05_goal">Rebuild chains of five chords and transpose them</string>
     <string name="d05_hint">Read the chain from the end: V goes to I, ii goes to V, vi goes to ii and iii goes to vi.</string>
     <string name="d05_intro_title">The whole chain</string>
-    <string name="d05_intro_body">iii, vi, ii, V, I is the end of the diatonic circle: {Em}, {Am}, {Dm}, {G}, {C}. Each root falls a fifth.\n\nIn many standards you will hear only part of it. Recognise one step and you know which comes next.</string>
+    <string name="d05_intro_body">iii, vi, ii, V, I is the end of the diatonic circle: {Em}, {Am}, {Dm}, {G}, {C}. Each root falls a fifth.\n\nIn many jazz standards you will hear only part of it. Recognise one step and you know which comes next.</string>
     <string name="e01_name">Three minor scales</string>
     <string name="e01_goal">Tell natural, harmonic and melodic minor apart</string>
     <string name="e01_hint">Natural raises nothing. Harmonic raises degree 7. Melodic, here the rising form, raises 6 and 7.</string>
     <string name="e01_intro_title">Only degrees 6 and 7 change</string>
-    <string name="e01_intro_body">{A} natural minor: {A B C D E F G}.\n\nHarmonic: degree 7 is raised to {G#}, to have a leading tone a semitone from {A}.\n\nMelodic: degree 6 is raised too, to {F#}, so the way up to {A} is smoother. Here we always use the rising form; in the classical tradition it goes back to natural minor on the way down.</string>
+    <string name="e01_intro_body">{A} natural minor: {A B C D E F G}. These are the notes of {C} major, its relative.\n\nHarmonic: degree 7 is raised to {G#}, a semitone from {A}. A note like this, which pushes towards the tonic, is the leading tone.\n\nMelodic: degree 6 is raised too, to {F#}, so the way up to {A} is smoother. Here we always use the rising form; in the classical tradition it goes back to natural minor on the way down.</string>
     <string name="e02_name">The chords of minor</string>
     <string name="e02_goal">Match each minor degree with its chord</string>
     <string name="e02_hint">In natural minor, i, iv and v are minor; III, VI and VII are major, and ii° is diminished.</string>
@@ -153,7 +153,7 @@
     <string name="e03_goal">Hear what the leading tone does in minor</string>
     <string name="e03_hint">v uses the natural scale. V raises the third of the chord, which is degree 7, and makes it a leading tone.</string>
     <string name="e03_intro_title">A dominant without pull</string>
-    <string name="e03_intro_body">In {A} natural minor, v is {Em}, with {G}. {G} is a whole tone from {A} and does not push much.\n\nListen to {Am}, {Dm}, {Em}, {Am}: it comes home, but without tension.</string>
+    <string name="e03_intro_body">In {A} natural minor, v is {Em}, with {G}. {G} is a whole tone (two semitones) from {A} and does not push much.\n\nListen to {Am}, {Dm}, {Em}, {Am}: it comes home, but without tension.</string>
     <string name="e03_raised_title">Raise a single note</string>
     <string name="e03_raised_body">Raise {G} to {G#} and {Em} becomes {E}. Now {G#} is a semitone from {A} and wants to resolve.\n\nCompare {Am}, {Dm}, {E}, {Am} with the earlier progression. That is why the dominant in minor is usually major.</string>
     <string name="e04_name">Minor ii–V–i</string>
@@ -170,7 +170,7 @@
     <string name="f02_goal">Choose the inversion that moves the voices least</string>
     <string name="f02_hint">Keep the common tone and take each of the others to the nearest note of the new chord.</string>
     <string name="f02_intro_title">From {C} to {F} without jumping</string>
-    <string name="f02_intro_body">You hold {C E G}. If you jump to {F A C}, all three voices move.\n\nIf {C} stays, {E} rises to {F} and {G} rises to {A}, you get {C F A}. It is still {F}, written {F/C}, and you move only three semitones in total.</string>
+    <string name="f02_intro_body">When you connect chords, each note is a voice, as if one person were singing it.\n\nYou hold {C E G}. If you jump to {F A C}, all three voices move.\n\nIf {C} stays, {E} rises to {F} and {G} rises to {A}, you get {C F A}. It is still {F}, written {F/C}, and you move only three semitones in total.</string>
     <string name="f03_name">How two voices move</string>
     <string name="f03_goal">Recognise contrary, parallel, oblique and similar motion</string>
     <string name="f03_hint">Each voice goes to the nearest note with that name. See whether they go together, part, or one stays.</string>
@@ -180,7 +180,7 @@
     <string name="f04_goal">Connect sevenths through the third and the seventh</string>
     <string name="f04_hint">The guide tones are the third and the seventh: they tell you the type of chord.</string>
     <string name="f04_intro_title">Two notes explain the chord</string>
-    <string name="f04_intro_body">In {Dm7}, the third and the seventh are {F} and {C}. In {G7} they are {B} and {F}. In {Cmaj7} they are {E} and {B}.\n\nSee how they connect: {F} stays and {C} falls to {B}. Then {B} stays and {F} falls to {E}.\n\nOnly one note moves at each step.</string>
+    <string name="f04_intro_body">In {Dm7}, the third and the seventh are {F} and {C}: these are the guide tones. In {G7} they are {B} and {F}. In {Cmaj7} they are {E} and {B}.\n\nSee how they connect: {F} stays and {C} falls to {B}. Then {B} stays and {F} falls to {E}.\n\nOnly one note moves at each step.</string>
     <string name="f05_name">Bass lines and spacing</string>
     <string name="f05_goal">Make the bass walk and tell open from close position</string>
     <string name="f05_hint">The figure 6 means the third is in the bass, and 64 means the fifth is. You can see it written after the slash.</string>
@@ -192,7 +192,7 @@
     <string name="g01_goal">Recognise where a secondary dominant pushes</string>
     <string name="g01_hint">V7/ii means: the V7 of the ii chord. Find ii and go up a fifth.</string>
     <string name="g01_intro_title">A tonic for a moment</string>
-    <string name="g01_intro_body">You already know {D7}, the dominant of {G} in {C} major. You can do the same with other chords.\n\n{Dm} is ii. Its dominant is {A7}, written V7/ii. {A7} has {C#}, which is not in the scale and rises a semitone to {D}.\n\nListen to {C}, {A7}, {Dm}, {G7}, {C}. At the end you return to {C}: {Dm} was a tonic only for a moment.</string>
+    <string name="g01_intro_body">You already know {D7}, the dominant of {G} in {C} major. You can do the same with other chords: these are the secondary dominants.\n\n{Dm} is ii. Its dominant is {A7}, written V7/ii. {A7} has {C#}, which is not in the scale and rises a semitone to {D}.\n\nListen to {C}, {A7}, {Dm}, {G7}, {C}. At the end you return to {C}: {Dm} was a tonic only for a moment.</string>
     <string name="g02_name">All the secondary dominants</string>
     <string name="g02_goal">Add V7/iii and V7/IV, and hear when they do not resolve</string>
     <string name="g02_hint">What comes after the slash is the target chord. The dominant is a fifth above the target.</string>
@@ -209,7 +209,7 @@
     <string name="g04_goal">Follow dominants that resolve to other dominants</string>
     <string name="g04_hint">Each root falls a fifth. In the chain, every chord before I is a 7 chord.</string>
     <string name="g04_intro_title">One dominant after another</string>
-    <string name="g04_intro_body">{E7}, {A7}, {D7}, {G7}, {C}. These are the roots of iii, vi, ii, V, I, but every chord has become a dominant.\n\nEach {G#}, {C#} and {F#} that should rise falls a semitone instead and becomes the seventh of the next chord. So the inner line descends chromatically.</string>
+    <string name="g04_intro_body">{E7}, {A7}, {D7}, {G7}, {C}. These are the roots of iii, vi, ii, V, I, but every chord has become a dominant.\n\nEach {G#}, {C#} and {F#} that should rise falls a semitone instead and becomes the seventh of the next chord. So the inner line descends chromatically, that is, semitone by semitone.</string>
     <string name="g05_name">Diminished chords that push</string>
     <string name="g05_goal">Use the vii°7 of another chord</string>
     <string name="g05_hint">The root of the diminished chord is the leading tone of the target: a semitone below it.</string>
@@ -224,9 +224,9 @@
     <string name="h02_goal">Find the major chords borrowed from minor</string>
     <string name="h02_hint">The b in front lowers the root a semitone from the major scale. Both chords are major.</string>
     <string name="h02_intro_title">The sound of rock</string>
-    <string name="h02_intro_body">In {C} major, degree 7 is {B}. bVII is the major chord a semitone lower: {Bb}.\n\n{C}, {Bb}, {F}, {C} is very common in rock. {Bb} lacks the leading tone {B}, so it does not sound like a classical dominant.</string>
+    <string name="h02_intro_body">In {C} major, degree 7 is {B}. bVII is the major chord a semitone lower: {Bb}. In the same way, bVI is {Ab}, a semitone below {A}.\n\n{C}, {Bb}, {F}, {C} is very common in rock. {Bb} lacks the leading tone {B}, so it does not sound like a classical dominant.</string>
     <string name="h02_six_title">Climbing home by whole steps</string>
-    <string name="h02_six_body">bVI in {C} major is {Ab}. With {Bb} it climbs in whole steps: {Ab}, {Bb}, {C}.\n\nIt is a heroic ending, typical of films and video games. All three chords are major.</string>
+    <string name="h02_six_body">{Ab}, the bVI, climbs with {Bb} in whole steps: {Ab}, {Bb}, {C}.\n\nIt is a heroic ending, typical of films and video games. All three chords are major.</string>
     <string name="h03_name">bIII and all the borrowed chords</string>
     <string name="h03_goal">Say which key each borrowed chord comes from</string>
     <string name="h03_hint">Borrowed chords come from the minor key with the same tonic, not from the relative minor.</string>
@@ -236,7 +236,7 @@
     <string name="h04_goal">Hear the note that colours two modes</string>
     <string name="h04_hint">Dorian is minor with degree 6 raised. Mixolydian is major with degree 7 lowered.</string>
     <string name="h04_intro_title">One note and the colour changes</string>
-    <string name="h04_intro_body">{D} Dorian: {D E F G A B C}. It is like {D} minor, but with {B} instead of {Bb}. It sounds minor without being so dark.\n\n{G} Mixolydian: {G A B C D E F}. It is like {G} major, but with {F} instead of {F#}. It sounds major and relaxed.\n\nBoth have the notes of {C} major, but they rest on another note.</string>
+    <string name="h04_intro_body">{D} Dorian: {D E F G A B C}. It is like {D} minor, but with {B} instead of {Bb}. It sounds minor without being so dark.\n\n{G} Mixolydian: {G A B C D E F}. It is like {G} major, but with {F} instead of {F#}. It sounds major and relaxed.\n\nBoth have the notes of {C} major, but they rest on another note. Scales made this way are the modes.</string>
     <string name="h05_name">Phrygian and Lydian</string>
     <string name="h05_goal">Tell four modes apart by their colour note</string>
     <string name="h05_hint">Phrygian is minor with degree 2 lowered. Lydian is major with degree 4 raised.</string>
@@ -248,12 +248,12 @@
     <string name="i01_intro_title">A short visit</string>
     <string name="i01_intro_body">{C}, {D7}, {G}, {G7}, {C}. {D7} makes {G} sound like a tonic, but {G7} soon takes you back to {C}.\n\nThat is a tonicization: you visit another chord, but home is still {C}.</string>
     <string name="i01_stay_title">Moving house</string>
-    <string name="i01_stay_body">Here {D7} leads to {G}, and then {C}, {D7}, {G} confirm it. It does not go back: {G} is the new home.\n\nThat is a modulation. It does not depend on one chord but on what happens next. Between the two extremes there are debatable cases.</string>
+    <string name="i01_stay_body">Here {D7} leads to {G}, and then {C}, {D7}, {G} confirm it. It does not go back: {G} is the new home. That is why {C} appears as IV/V: it is the IV of {G}.\n\nThat is a modulation. It does not depend on one chord but on what happens next. Between the two extremes there are debatable cases.</string>
     <string name="i02_name">Pivot chords</string>
     <string name="i02_goal">Use a chord that belongs to two keys</string>
     <string name="i02_hint">The pivot has a degree in each key. Count it from the new tonic.</string>
     <string name="i02_intro_title">A door with two sides</string>
-    <string name="i02_intro_body">{Am} is vi in {C} major and ii in {G} major. You enter as vi and leave as ii: it is written vi = ii.\n\nListen: {C}, {Am}, {D7}, {G}, {Am}, {D7}, {G}. When {Am} sounds you notice nothing yet. {D7} is the first chord outside {C} major.</string>
+    <string name="i02_intro_body">{Am} is vi in {C} major and ii in {G} major. You enter as vi and leave as ii: it is written vi = ii. A chord like this is a pivot chord.\n\nListen: {C}, {Am}, {D7}, {G}, {Am}, {D7}, {G}. When {Am} sounds you notice nothing yet. {D7} is the first chord outside {C} major.</string>
     <string name="i03_name">Jumping to distant keys</string>
     <string name="i03_goal">Recognise a direct change and a prepared one</string>
     <string name="i03_hint">The new dominant is a fifth above the new tonic. If it is missing, the change is direct.</string>
@@ -265,7 +265,7 @@
     <string name="i04_goal">Use enharmonics to travel far and return</string>
     <string name="i04_hint">An augmented sixth opens out to degree 5. A leading tone rises a semitone to the tonic.</string>
     <string name="i04_intro_title">Same keys, another destination</string>
-    <string name="i04_intro_body">{Ab7} has {Ab C Eb Gb} and leads to {Db}. Write {F#} instead of {Gb} and the piano keys are the same, but now {F#} wants to rise to {G} while {Ab} falls to {G}.\n\nThat is an augmented sixth. It is written +6, and in {C} major it leads to {G}, the V. Here you will see it as {Ab(#6)}.</string>
+    <string name="i04_intro_body">{Ab7} has {Ab C Eb Gb} and leads to {Db}. Write {F#} instead of {Gb} and the piano keys are the same, but now {F#} wants to rise to {G} while {Ab} falls to {G}. Renaming a note without changing the piano key is an enharmonic change.\n\nThat is an augmented sixth. It is written +6, and in {C} major it leads to {G}, the V. Here you will see it as {Ab(#6)}.</string>
     <string name="i04_dim_title">One chord, four doors</string>
     <string name="i04_dim_body">{Bdim7} divides the octave into four equal parts. So any of its notes can act as the leading tone.\n\nIf the leading tone is {B}, it rises to {C}. If it is {D}, it rises to {Eb}. If it is {F}, it rises to {Gb}. And if it is {Ab}, then written {G#}, it rises to {A}. The ear does not know where it will go until it resolves.</string>
     <string name="i04_return_title">There and back</string>
@@ -301,7 +301,7 @@
     <string name="j06_goal">Know where you are in a blues and vary it</string>
     <string name="j06_hint">First line: I7. Second: IV7, then back to I7. Third: V7, IV7, I7, V7.</string>
     <string name="j06_intro_title">Three lines of four bars</string>
-    <string name="j06_intro_body">1 to 4: {C7}, {C7}, {C7}, {C7}.\n5 to 8: {F7}, {F7}, {C7}, {C7}.\n9 to 12: {G7}, {F7}, {C7}, {G7}.\n\nIn the blues, I7 and IV7 are 7 chords and do not ask to resolve: that is the colour of the style. The last {G7} takes you back to the start. There are many variants; this is one of the basic ones.</string>
+    <string name="j06_intro_body">A bar is a group of beats, here four.\n\n1 to 4: {C7}, {C7}, {C7}, {C7}.\n5 to 8: {F7}, {F7}, {C7}, {C7}.\n9 to 12: {G7}, {F7}, {C7}, {G7}.\n\nIn the blues, I7 and IV7 are 7 chords and do not ask to resolve: that is the colour of the style. The last {G7} takes you back to the start. There are many variants; this is one of the basic ones.</string>
     <string name="j06_change_title">A jazzier ending</string>
     <string name="j06_change_body">Instead of {G7}, {F7}, {C7}, {G7}, a jazz blues often ends with {C7}, {A7}, {Dm7}, {G7}.\n\n{A7} is V7/ii: a secondary dominant you already know. You could also use {Eb7}, its tritone substitute.</string>
     <string name="k01_name">The Neapolitan chord</string>
@@ -318,7 +318,7 @@
     <string name="k03_goal">Connect major chords a third apart</string>
     <string name="k03_hint">They are major chords a third away from the tonic: III, VI, bIII and bVI. Each shares one note with I.</string>
     <string name="k03_intro_title">Distant but connected</string>
-    <string name="k03_intro_body">{C} and {Ab} are both major and share {C}. {C} and {E} share {E}.\n\nIn these examples, one note stays and the other two move a semitone. The change is surprising but does not sound broken. It is a common colour in film music.\n\nThere is no tension and release here: they are colours placed side by side.</string>
+    <string name="k03_intro_body">{C} and {Ab} are both major and share {C}. {C} and {E} share {E}.\n\nIn these examples, one note stays and the other two move a semitone. The change is surprising but does not sound broken. It is a common colour in film music. These chords are called chromatic mediants.\n\nThere is no tension and release here: they are colours placed side by side.</string>
     <string name="k04_name">Pedal, fourths and harmonic rhythm</string>
     <string name="k04_goal">Recognise textures that do not depend on function</string>
     <string name="k04_hint">A pedal is a note that does not move. A perfect fourth is five semitones.</string>
@@ -384,7 +384,7 @@
     <string name="l02_intro_body">In minor, many chords come from the natural scale: III, VI and VII are major.\n\nWatch two degrees that can change:\n• Major V, with the leading tone, instead of minor v.\n• Major IV, with the raised sixth, instead of minor iv.\n\nIn {A} minor, {Am}, {G}, {F}, {E} walks down to the dominant: i, VII, VI, V.</string>
     <string name="l03_name">Secondary dominants in songs</string>
     <string name="l03_goal">Find where a chord from outside the key points to</string>
-    <string name="l03_hint">Go down a fifth from the dominant seventh: that is the chord it points to.</string>
+    <string name="l03_hint">Go down a fifth from the 7 chord: that is the chord it points to.</string>
     <string name="l03_intro_title">The chord that pulls</string>
     <string name="l03_intro_body">When a 7 chord is not the V of the key, it is often the dominant of another degree.\n\nIn {C} major, {E7} has {G#}, which rises to {A}. That is why {E7} is V7/vi and pulls towards {Am}.\n\nLook at the chord that follows: it usually confirms the answer.</string>
     <string name="l04_name">Borrowed chords in songs</string>
