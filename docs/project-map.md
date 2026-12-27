@@ -30,7 +30,7 @@ Paths under `app/src/main/java/com/marcel/harmoningo/`.
   supported chords), `ChordBuilder`, `TonalContext` (scale, numerals, functions, V7/V),
   `Voicing` (smooth progressions between C3 and B4).
 - `learning/`: content and rules, tested without a device.
-  - `Curriculum`: routes, order and prerequisites. `Lessons` builds any lesson.
+  - `Curriculum`: routes and suggested order; no lesson is ever locked. `Lessons` builds any lesson.
   - `SymbolLessons` + `ExerciseFactory`: route A. `HarmonyLessons` +
     `HarmonyExercises`: route B. The same seed always gives the same questions.
   - `LessonSession`: one run, with save and restore. `AnswerEvaluator`: corrections.

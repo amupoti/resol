@@ -56,7 +56,6 @@ import com.marcel.harmoningo.learning.Curriculum
 import com.marcel.harmoningo.learning.LessonId
 import com.marcel.harmoningo.learning.LessonInfo
 import com.marcel.harmoningo.learning.PracticeMode
-import com.marcel.harmoningo.learning.ProgressionPolicy
 import com.marcel.harmoningo.learning.ReviewScheduler
 import com.marcel.harmoningo.learning.Route
 import com.marcel.harmoningo.learning.SessionKind
@@ -77,7 +76,6 @@ fun LearningHomeScreen(
 ) {
     val progress by repository.progress.collectAsStateWithLifecycle()
     val saveFailed by repository.saveFailed.collectAsStateWithLifecycle()
-    val policy = remember { ProgressionPolicy() }
     // Read again on every return, so that a new day shows its review.
     var day by remember { mutableStateOf(today()) }
     LifecycleResumeEffect(Unit) {
@@ -86,7 +84,7 @@ fun LearningHomeScreen(
     }
     val due = remember(progress, day, mode) { ReviewScheduler.queue(progress, day, mode).size }
     val open = { id: LessonId -> onOpenLesson(id, SessionKind.LESSON) }
-    val recommended = policy.recommended(progress)
+    val recommended = Curriculum.recommended(progress)
     val inset = Modifier.padding(horizontal = 16.dp)
     LazyColumn(
         modifier = modifier.fillMaxSize().statusBarsPadding(),
@@ -125,7 +123,6 @@ fun LearningHomeScreen(
                     route = route,
                     done = lessons.count { progress.isCompleted(it.id) },
                     total = lessons.size,
-                    missing = policy.missing(lessons.first(), progress),
                 )
             }
             itemsIndexed(lessons, key = { _, info -> info.id.name }) { index, info ->
@@ -133,7 +130,7 @@ fun LearningHomeScreen(
                     info = info,
                     index = index,
                     last = index == lessons.lastIndex,
-                    status = policy.status(info, progress),
+                    completed = progress.isCompleted(info.id),
                     lit = info == recommended,
                     onOpen = { open(info.id) },
                     onOpenEar = { onOpenLesson(info.id, SessionKind.EAR) }
@@ -309,28 +306,21 @@ private fun ReviewRow(due: Int, onOpen: () -> Unit, modifier: Modifier) {
 }
 
 @Composable
-private fun RouteHeader(route: Route, done: Int, total: Int, missing: List<LessonId>) {
-    Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(route.title),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.weight(1f).semantics { heading() },
-            )
-            Text(
-                stringResource(R.string.route_progress, done.toString(), total.toString()),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.secondary,
-            )
-        }
-        if (missing.isNotEmpty()) {
-            val names = missing.map { musicResource(Curriculum.info(it).name) }
-            Text(
-                stringResource(R.string.lesson_requires, names.joinToString(", ")),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.secondary,
-            )
-        }
+private fun RouteHeader(route: Route, done: Int, total: Int) {
+    Row(
+        Modifier.padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(route.title),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.weight(1f).semantics { heading() },
+        )
+        Text(
+            stringResource(R.string.route_progress, done.toString(), total.toString()),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.secondary,
+        )
     }
 }
 

@@ -119,6 +119,15 @@ class LearningJourneyTest {
         assertTrue(progress.skills.keys.none { it.endsWith("EAR") })
     }
 
+    @Test
+    fun anyLessonOpensWithoutCompletingTheOthers() {
+        start("ca", PracticeMode.SILENT)
+        for (id in LessonId.entries) {
+            openLesson(id)
+            rule.runOnIdle { viewModel.close() }
+        }
+    }
+
     private fun lessonCorrectionAndReview(language: String, reviewTitle: String) {
         start(language, PracticeMode.SOUND)
         openLesson(LessonId.A01)

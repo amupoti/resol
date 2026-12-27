@@ -86,8 +86,6 @@
     <string name="route_symbols">Leer y construir acordes</string>
     <string name="next_lesson">Siguiente lección</string>
     <string name="lesson_completed">Completada</string>
-    <string name="lesson_locked">Bloqueada</string>
-    <string name="lesson_requires">Completa antes: %1$s</string>
     <string name="quality_minor_seventh">Menor con séptima (m7)</string>
     <string name="quality_diminished">Disminuido (dim)</string>
     <string name="quality_augmented">Aumentado (aug)</string>

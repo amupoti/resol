@@ -242,6 +242,14 @@
 - 95 proves unitàries i 28 instrumentades passen; lint sense errors. Captures revisades en
   clar i fosc, amb text al 100, 150 i 200 %, i una lliçó sencera recorreguda a l'emulador.
 
+### Totes les lliçons obertes — 2026-12-27, verificada
+
+- Demanat per l'usuari: algunes lliçons li són massa fàcils. Cap lliçó es bloqueja; on el
+  pla parla de requisits, ja no aplica.
+- La lliçó suggerida és la següent a la més avançada que s'ha completat. Les saltades es
+  tornen a suggerir només al final.
+- 95 proves unitàries i 29 instrumentades passen; lint sense errors. Comprovat a l'emulador.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.

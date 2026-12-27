@@ -13,7 +13,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -31,7 +30,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.marcel.harmoningo.R
 import com.marcel.harmoningo.learning.LessonInfo
-import com.marcel.harmoningo.learning.LessonStatus
 import com.marcel.harmoningo.ui.Ink
 import com.marcel.harmoningo.ui.Lit
 import com.marcel.harmoningo.ui.musicResource
@@ -45,7 +43,7 @@ fun LessonKey(
     info: LessonInfo,
     index: Int,
     last: Boolean,
-    status: LessonStatus,
+    completed: Boolean,
     /** The next one to play. */
     lit: Boolean,
     onOpen: () -> Unit,
@@ -54,11 +52,7 @@ fun LessonKey(
 ) {
     val colors = MaterialTheme.colorScheme
     val gap = colors.outlineVariant
-    val content = when {
-        lit -> Ink
-        status == LessonStatus.LOCKED -> colors.secondary
-        else -> colors.onSurface
-    }
+    val content = if (lit) Ink else colors.onSurface
     Row(
         Modifier
             .fillMaxWidth()
@@ -81,14 +75,14 @@ fun LessonKey(
                     drawRoundRect(Ink, Offset(-half, size.height - half), key, corner)
                 }
             }
-            .clickable(enabled = status != LessonStatus.LOCKED, onClick = onOpen)
+            .clickable(onClick = onOpen)
             .testTag("open_${info.id}")
             .padding(start = BLACK_WIDTH + 16.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).padding(end = 8.dp)) {
             Text(musicResource(info.name), color = content, style = MaterialTheme.typography.titleMedium)
-            if (status == LessonStatus.AVAILABLE && !lit) {
+            if (!completed && !lit) {
                 Text(musicResource(info.goal), color = content, style = MaterialTheme.typography.bodyMedium)
             }
             if (onOpenEar != null) {
@@ -99,20 +93,15 @@ fun LessonKey(
                 ) { Text(stringResource(R.string.lesson_practice_ear)) }
             }
         }
-        when (status) {
-            LessonStatus.COMPLETED -> Icon(
+        if (completed) {
+            Icon(
                 Icons.Rounded.Check,
                 stringResource(R.string.lesson_completed),
                 Modifier.size(28.dp).clip(CircleShape).background(Lit).padding(5.dp),
                 tint = Ink,
             )
-            LessonStatus.LOCKED -> Icon(
-                Icons.Rounded.Lock,
-                stringResource(R.string.lesson_locked),
-                Modifier.padding(horizontal = 5.dp).size(18.dp),
-                tint = content,
-            )
-            LessonStatus.AVAILABLE -> Icon(
+        } else {
+            Icon(
                 Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                 contentDescription = null,
                 tint = content,
