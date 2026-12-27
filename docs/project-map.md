@@ -5,7 +5,7 @@
 This repository is a reusable template for offline-first Android apps. It
 provides a main tab, settings, daily reminders, and the GitHub Releases
 update/install flow. The template package/application id is
-`com.example.appshell`; `scripts/new-app.sh` renames it for a new app.
+`com.marcel.harmoningo`; `scripts/new-app.sh` renames it for a new app.
 
 ## Stack
 
@@ -39,20 +39,20 @@ update/install flow. The template package/application id is
 
 ## Main Structure
 
-- `app/src/main/java/com/example/appshell/MainActivity.kt` is the Compose
+- `app/src/main/java/com/marcel/harmoningo/MainActivity.kt` is the Compose
   entry point, theme setup, navigation shell, and notification permission handoff.
-- `app/src/main/java/com/example/appshell/ui/AppViewModel.kt`
+- `app/src/main/java/com/marcel/harmoningo/ui/AppViewModel.kt`
   coordinates reminder settings and theme preference state.
-- `app/src/main/java/com/example/appshell/data/SettingsRepository.kt`
+- `app/src/main/java/com/marcel/harmoningo/data/SettingsRepository.kt`
   stores reminder settings and theme preference in `SharedPreferences`.
-- `app/src/main/java/com/example/appshell/SettingsScreen.kt` contains
+- `app/src/main/java/com/marcel/harmoningo/SettingsScreen.kt` contains
   appearance, reminders, changelog, and update/install UI.
-- `app/src/main/java/com/example/appshell/ReminderScheduler.kt` schedules
+- `app/src/main/java/com/marcel/harmoningo/ReminderScheduler.kt` schedules
   two daily reminder notifications with WorkManager.
-- `app/src/main/java/com/example/appshell/AppUpdateChecker.kt` and
+- `app/src/main/java/com/marcel/harmoningo/AppUpdateChecker.kt` and
   `ApkUpdateInstaller.kt` implement the GitHub Releases update check and APK
   install flow.
-- `app/src/main/java/com/example/appshell/model/` contains reminder and
+- `app/src/main/java/com/marcel/harmoningo/model/` contains reminder and
   theme preference model code.
 - `app/src/main/res/values/strings.xml` and `app/src/main/res/values-ca/strings.xml`
   hold localized strings.

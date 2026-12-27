@@ -1,10 +1,11 @@
-package com.example.appshell
+package com.marcel.harmoningo
 
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -46,7 +47,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -54,11 +54,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.appshell.data.SettingsRepository
-import com.example.appshell.model.ThemePreference
-import com.example.appshell.ui.AppUiState
-import com.example.appshell.ui.AppViewModel
-import com.example.appshell.ui.AppViewModelFactory
+import com.marcel.harmoningo.data.SettingsRepository
+import com.marcel.harmoningo.model.ThemePreference
+import com.marcel.harmoningo.ui.AppUiState
+import com.marcel.harmoningo.ui.AppViewModel
+import com.marcel.harmoningo.ui.AppViewModelFactory
 import java.time.LocalTime
 
 class MainActivity : ComponentActivity() {
@@ -148,7 +148,7 @@ private fun AppTheme(
         )
     }
     val systemBarColor = Color.Transparent.toArgb()
-    val activity = LocalContext.current as? ComponentActivity
+    val activity = LocalActivity.current as? ComponentActivity
     SideEffect {
         activity?.enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.auto(

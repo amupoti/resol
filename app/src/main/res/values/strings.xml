@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">My App</string>
+    <string name="app_name">Harmoningo</string>
     <string name="app_subtitle">A clean Android shell</string>
     <string name="navigation_home">Home</string>
     <string name="navigation_settings">Settings</string>
@@ -34,6 +34,7 @@
     <string name="update_download_description">Downloading app update</string>
     <string name="app_is_up_to_date">The app is up to date</string>
     <string name="update_check_failed">Could not check for updates</string>
+    <string name="updates_not_configured">Updates are not available in this test version.</string>
     <string name="changelog">Changelog</string>
     <string name="changelog_description">See what changed in each version.</string>
     <string name="view_changelog">View changelog</string>

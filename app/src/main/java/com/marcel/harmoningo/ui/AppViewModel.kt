@@ -1,10 +1,10 @@
-package com.example.appshell.ui
+package com.marcel.harmoningo.ui
 
 import androidx.lifecycle.ViewModel
-import com.example.appshell.ReminderScheduler
-import com.example.appshell.data.SettingsRepository
-import com.example.appshell.model.ReminderSettings
-import com.example.appshell.model.ThemePreference
+import com.marcel.harmoningo.ReminderScheduler
+import com.marcel.harmoningo.data.SettingsRepository
+import com.marcel.harmoningo.model.ReminderSettings
+import com.marcel.harmoningo.model.ThemePreference
 import java.time.LocalTime
 
 data class AppUiState(

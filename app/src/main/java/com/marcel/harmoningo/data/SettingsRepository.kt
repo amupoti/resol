@@ -1,8 +1,8 @@
-package com.example.appshell.data
+package com.marcel.harmoningo.data
 
 import android.content.Context
-import com.example.appshell.model.ReminderSettings
-import com.example.appshell.model.ThemePreference
+import com.marcel.harmoningo.model.ReminderSettings
+import com.marcel.harmoningo.model.ThemePreference
 import java.time.LocalTime
 
 class SettingsRepository(context: Context) {

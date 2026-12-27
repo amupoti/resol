@@ -1,0 +1,102 @@
+# Harmoningo — Estat i represa
+
+Última actualització: 2026-12-27.
+
+## Estat actual
+
+- Fase: implementació.
+- Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
+  i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
+- Tasca en curs: cap.
+- Següent tasca: **T02**.
+- Tasques d'aplicació completades: **1 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Git local inicialitzat a `main`; sense remot.
+- Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
+  8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
+- Emulador disponible: `Medium_Phone`, API 37. No hi ha imatges d'API 26 ni 36.
+
+## Context que no s'ha de perdre
+
+- App Android nativa sobre `android-app-template`, no una web.
+- Ús principal al mòbil pel carrer o davant del piano.
+- Símbols com a Tabs (A–G); entendre maj7, dim, aug i després funcions com V/V.
+- Recorregut guiat, opcions + piano en pantalla + oïda.
+- Piano real amb autoavaluació, sense micròfon/MIDI.
+- Idiomes confirmats: **català per defecte, castellà i anglès**; primera obertura
+  en català independentment de l'idioma del dispositiu, selector persistent
+  previst als ajustos i tot el contingut localitzat, mantenint A–G.
+- Decidit el 2026-12-27: V1 d'ús personal; clau debug del Mac; còpia de seguretat
+  d'Android opcional; un commit local per tasca, sense push.
+- Propostes pendents d'aprovació: offline, progrés local,
+  Harmoningo / `com.marcel.harmoningo`, abast V1 i criteris de repàs del pla.
+
+## Fonts consultades
+
+- Entrevista en aquest xat, confirmada abans de demanar el pla Android.
+- Plantilla local: `../android-app-template`.
+- Commit observat: `eb0ef90d5aac9cd10f51c6b2b8bc416b35e281d6`.
+- Fitxers llegits: `AGENTS.md`, `README.md`, `docs/project-map.md`,
+  `scripts/new-app.sh`, Gradle/catàleg/wrapper i repositori de preferències/ViewModel.
+- La plantilla tenia el directori de treball net; no s'ha modificat.
+
+## Documents de treball
+
+- [plan.md](plan.md): requisits, propostes, decisions musicals/tècniques i abast.
+- [todo.md](todo.md): T01–T22, dependències, acceptació, fitxers i comprovacions.
+- Aquest fitxer: estat real, evidència i següent acció.
+
+## Verificació feta en aquesta sessió
+
+- Lectura de la plantilla i comprovació de la carpeta de destí inicialment buida.
+- Creació de documents de planificació; revisió d'estructura i enllaços locals.
+- Actualització dels tres documents amb el requisit de ca/es/en i català per
+  defecte; tasques de catàlegs, selector i verificació afegides sense iniciar codi.
+- Tests d'aplicació: **no executats; no hi ha codi d'app encara**.
+- Build, lint i emulador: **no executats**.
+- La compilació i la compatibilitat de versions de la plantilla encara no s'han validat.
+
+## Evidència per tasca
+
+### T01 i T01b — 2026-12-27, verificades
+
+- Plantilla importada del commit `eb0ef90`; arbre idèntic comprovat al primer commit.
+- Plantilla sense canvis: 6 tests passats, build correcte i **2 errors de lint
+  heretats** (`windowLightNavigationBar` amb min SDK 26 i conversió de context a
+  Activity). Corregits aquí; la plantilla original no s'ha tocat.
+- `./gradlew test lint assembleDebug`: 7 tests passats, 0 fallats, 0 omesos; lint
+  0 errors i 18 avisos; build correcte. Instal·lada i oberta a l'emulador API 37.
+- Actualitzador buit i desactivat, amb test.
+
+## Següent acció exacta
+
+1. T02, T02a i T02b: navegació, identitat i idiomes.
+
+## Protocol d'actualització al final d'una tasca
+
+Actualitzar aquest fitxer i la casella corresponent de `todo.md` amb:
+
+```text
+Data i tasca:
+Estat: pendent / en curs / verificada / bloquejada
+Abast aprovat i decisions noves:
+Fitxers modificats:
+Comandes executades:
+Resultats: passats / fallats / omesos; lint; build
+Entorn i dispositius comprovats:
+Comprovació visual/sonora feta:
+Limitacions o comprovacions pendents:
+Commit local de la tasca (hash) i estat Git, sense push:
+Següent acció exacta:
+```
+
+Si s'interromp una tasca, registrar també el problema concret, el test que falla,
+el fitxer o línia rellevant i les ordres pendents; no marcar-la com a completada.
+Si un pla aprovat ja autoritza la següent tasca, continuar dins d'aquell abast
+sense repetir una petició de permís, respectant les instruccions de la sessió.
+
+## Missatge per reprendre en un altre xat
+
+> Continua Harmoningo llegint tasks/progress.md, tasks/plan.md i tasks/todo.md;
+> comprova l'aprovació registrada i reprèn la primera tasca pendent amb
+> dependències completes, executa les proves, actualitza l'estat i fes un commit
+> local per tasca, sense push.

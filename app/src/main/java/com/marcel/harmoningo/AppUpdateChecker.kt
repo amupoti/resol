@@ -1,4 +1,4 @@
-package com.example.appshell
+package com.marcel.harmoningo
 
 import java.net.HttpURLConnection
 import java.net.URL
@@ -15,7 +15,10 @@ object AppUpdateChecker {
     private const val LATEST_RELEASE_URL =
         "https://api.github.com/repos/${BuildConfig.GITHUB_REPOSITORY}/releases/latest"
 
+    val isConfigured: Boolean get() = isUpdateRepositoryConfigured(BuildConfig.GITHUB_REPOSITORY)
+
     suspend fun fetchLatestRelease(): AppRelease = withContext(Dispatchers.IO) {
+        check(isConfigured) { "No update repository configured" }
         val connection = URL(LATEST_RELEASE_URL).openConnection() as HttpURLConnection
         try {
             connection.connectTimeout = 10_000
@@ -44,6 +47,11 @@ object AppUpdateChecker {
         }
     }
 }
+
+/** False for an empty value and for the template's OWNER/REPOSITORY placeholder. */
+fun isUpdateRepositoryConfigured(repository: String): Boolean =
+    repository != "OWNER/REPOSITORY" &&
+        repository.matches(Regex("""[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"""))
 
 fun isNewerVersion(latest: String, current: String): Boolean {
     val latestParts = latest.toVersionParts() ?: return false

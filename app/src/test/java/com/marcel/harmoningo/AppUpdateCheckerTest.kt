@@ -1,4 +1,4 @@
-package com.example.appshell
+package com.marcel.harmoningo
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -17,6 +17,15 @@ class AppUpdateCheckerTest {
         assertFalse(isNewerVersion("1.0.0", "1.0.0"))
         assertFalse(isNewerVersion("1.0", "1.0.0"))
         assertFalse(isNewerVersion("1.9.9", "2.0.0"))
+    }
+
+    @Test
+    fun updatesStayDisabledWithoutARealRepository() {
+        assertFalse(isUpdateRepositoryConfigured(""))
+        assertFalse(isUpdateRepositoryConfigured("OWNER/REPOSITORY"))
+        assertFalse(isUpdateRepositoryConfigured("harmoningo"))
+        assertFalse(AppUpdateChecker.isConfigured)
+        assertTrue(isUpdateRepositoryConfigured("someone/harmoningo"))
     }
 
     @Test

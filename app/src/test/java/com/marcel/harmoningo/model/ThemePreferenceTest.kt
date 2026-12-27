@@ -1,4 +1,4 @@
-package com.example.appshell.model
+package com.marcel.harmoningo.model
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

@@ -1,4 +1,4 @@
-package com.example.appshell.model
+package com.marcel.harmoningo.model
 
 enum class ThemePreference {
     LIGHT,

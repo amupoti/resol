@@ -1,4 +1,4 @@
-package com.example.appshell
+package com.marcel.harmoningo
 
 import android.app.TimePickerDialog
 import android.net.Uri
@@ -38,8 +38,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.example.appshell.model.ReminderSettings
-import com.example.appshell.model.ThemePreference
+import com.marcel.harmoningo.model.ReminderSettings
+import com.marcel.harmoningo.model.ThemePreference
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.launch
@@ -202,7 +202,8 @@ fun SettingsScreen(
                     )
                     Spacer(Modifier.height(12.dp))
                     OutlinedButton(
-                        enabled = updateState !is UpdateState.Checking &&
+                        enabled = AppUpdateChecker.isConfigured &&
+                            updateState !is UpdateState.Checking &&
                             updateState !is UpdateState.Downloading,
                         onClick = {
                             updateState = UpdateState.Checking
@@ -231,6 +232,14 @@ fun SettingsScreen(
                             } else {
                                 stringResource(R.string.check_for_updates)
                             },
+                        )
+                    }
+                    if (!AppUpdateChecker.isConfigured) {
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = stringResource(R.string.updates_not_configured),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.secondary,
                         )
                     }
                     when (val state = updateState) {
