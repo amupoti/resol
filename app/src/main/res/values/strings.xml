@@ -107,4 +107,14 @@
     <string name="lesson_completed">Completada</string>
     <string name="lesson_locked">Bloquejada</string>
     <string name="lesson_requires">Completa abans: %1$s</string>
+    <string name="quality_minor_seventh">Menor amb setena (m7)</string>
+    <string name="quality_diminished">Disminuït (dim)</string>
+    <string name="quality_augmented">Augmentat (aug)</string>
+    <string name="quality_half_diminished">Semidisminuït (m7b5)</string>
+    <string name="quality_diminished_seventh">Disminuït de setena (dim7)</string>
+    <string name="hint_minor_seventh">La m abaixa la tercera i el 7 és la setena menor: totes dues són petites.</string>
+    <string name="hint_diminished">«dim» és un acord menor amb la quinta abaixada un semitò.</string>
+    <string name="hint_augmented">«aug» o + és un acord major amb la quinta apujada un semitò.</string>
+    <string name="hint_half_diminished">m7b5 o ø7: la tríada disminuïda amb la setena menor, a 2 semitons de la fonamental de dalt.</string>
+    <string name="hint_diminished_seventh">dim7 o °7: la setena encara baixa un semitò més, a 3 semitons de la fonamental de dalt.</string>
 </resources>

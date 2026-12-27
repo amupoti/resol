@@ -247,7 +247,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
 
 ## Fase 3 — Itinerari de símbols i repàs
 
-### [ ] T12 — Ensenyar menors, disminuïts i augmentats
+### [x] T12 — Ensenyar menors, disminuïts i augmentats
 
 - **Objectiu:** completar les lliçons A01–A06, conservant A02 ja funcional.
 - **Dependències:** T11.

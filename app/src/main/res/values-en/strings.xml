@@ -103,4 +103,14 @@
     <string name="lesson_completed">Completed</string>
     <string name="lesson_locked">Locked</string>
     <string name="lesson_requires">Complete first: %1$s</string>
+    <string name="quality_minor_seventh">Minor seventh (m7)</string>
+    <string name="quality_diminished">Diminished (dim)</string>
+    <string name="quality_augmented">Augmented (aug)</string>
+    <string name="quality_half_diminished">Half-diminished (m7b5)</string>
+    <string name="quality_diminished_seventh">Diminished seventh (dim7)</string>
+    <string name="hint_minor_seventh">The m lowers the third and the 7 is the minor seventh: both are small.</string>
+    <string name="hint_diminished">“dim” is a minor chord with the fifth lowered by a semitone.</string>
+    <string name="hint_augmented">“aug” or + is a major chord with the fifth raised by a semitone.</string>
+    <string name="hint_half_diminished">m7b5 or ø7: the diminished triad with a minor seventh, 2 semitones below the upper root.</string>
+    <string name="hint_diminished_seventh">dim7 or °7: the seventh drops one more semitone, 3 semitones below the upper root.</string>
 </resources>

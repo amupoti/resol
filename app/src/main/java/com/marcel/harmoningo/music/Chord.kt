@@ -6,6 +6,11 @@ enum class ChordQuality(val suffix: String, vararg val intervals: Interval) {
     MINOR("m", Interval(1, 0), Interval(3, 3), Interval(5, 7)),
     DOMINANT_SEVENTH("7", Interval(1, 0), Interval(3, 4), Interval(5, 7), Interval(7, 10)),
     MAJOR_SEVENTH("maj7", Interval(1, 0), Interval(3, 4), Interval(5, 7), Interval(7, 11)),
+    MINOR_SEVENTH("m7", Interval(1, 0), Interval(3, 3), Interval(5, 7), Interval(7, 10)),
+    DIMINISHED("dim", Interval(1, 0), Interval(3, 3), Interval(5, 6)),
+    AUGMENTED("aug", Interval(1, 0), Interval(3, 4), Interval(5, 8)),
+    HALF_DIMINISHED("m7b5", Interval(1, 0), Interval(3, 3), Interval(5, 6), Interval(7, 10)),
+    DIMINISHED_SEVENTH("dim7", Interval(1, 0), Interval(3, 3), Interval(5, 6), Interval(7, 9)),
     ;
 
     val formula: String get() = intervals.joinToString(" – ") { it.label }

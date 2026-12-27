@@ -19,11 +19,16 @@ data class LessonInfo(
 /** The guided order. Progress refers to ids, never to positions in this list. */
 object Curriculum {
     val lessons: List<LessonInfo> = listOf(
-        LessonInfo(LessonId.A01, Route.SYMBOLS, R.string.a01_name, R.string.a01_goal, emptyList()),
-        LessonInfo(
-            LessonId.A02, Route.SYMBOLS, R.string.a02_name, R.string.a02_goal, listOf(LessonId.A01),
-        ),
+        symbols(LessonId.A01, R.string.a01_name, R.string.a01_goal),
+        symbols(LessonId.A02, R.string.a02_name, R.string.a02_goal, LessonId.A01),
+        symbols(LessonId.A03, R.string.a03_name, R.string.a03_goal, LessonId.A02),
+        symbols(LessonId.A04, R.string.a04_name, R.string.a04_goal, LessonId.A03),
+        symbols(LessonId.A05, R.string.a05_name, R.string.a05_goal, LessonId.A04),
+        symbols(LessonId.A06, R.string.a06_name, R.string.a06_goal, LessonId.A05),
     )
+
+    private fun symbols(id: LessonId, name: Int, goal: Int, vararg requires: LessonId) =
+        LessonInfo(id, Route.SYMBOLS, name, goal, requires.toList())
 
     fun info(id: LessonId): LessonInfo = lessons.first { it.id == id }
 }

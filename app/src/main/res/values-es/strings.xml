@@ -103,4 +103,14 @@
     <string name="lesson_completed">Completada</string>
     <string name="lesson_locked">Bloqueada</string>
     <string name="lesson_requires">Completa antes: %1$s</string>
+    <string name="quality_minor_seventh">Menor con séptima (m7)</string>
+    <string name="quality_diminished">Disminuido (dim)</string>
+    <string name="quality_augmented">Aumentado (aug)</string>
+    <string name="quality_half_diminished">Semidisminuido (m7b5)</string>
+    <string name="quality_diminished_seventh">Disminuido con séptima (dim7)</string>
+    <string name="hint_minor_seventh">La m baja la tercera y el 7 es la séptima menor: las dos son pequeñas.</string>
+    <string name="hint_diminished">«dim» es un acorde menor con la quinta bajada un semitono.</string>
+    <string name="hint_augmented">«aug» o + es un acorde mayor con la quinta subida un semitono.</string>
+    <string name="hint_half_diminished">m7b5 o ø7: la tríada disminuida con la séptima menor, a 2 semitonos de la fundamental de arriba.</string>
+    <string name="hint_diminished_seventh">dim7 o °7: la séptima baja un semitono más, a 3 semitonos de la fundamental de arriba.</string>
 </resources>

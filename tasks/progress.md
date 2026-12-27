@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T12**.
-- Tasques d'aplicació completades: **10 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T13**.
+- Tasques d'aplicació completades: **11 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -135,9 +135,15 @@
   lliçó interrompuda recomanada primer. Inclou ja la lliçó A01.
 - No cal `LearningViewModel`: la pantalla llegeix el repositori i una política pura.
 
+### T12 — 2026-12-27, verificada
+
+- 62 tests unitaris i 8 d'instrumentació passats; lint 0 errors.
+- Notes de referència escrites a mà, inclosos G# a Caug i Bbb a Cdim7. Cada lliçó
+  validada amb 151 llavors: IDs únics, opcions diferents, una resposta i arrels variades.
+
 ## Següent acció exacta
 
-1. Continuar amb T12.
+1. Continuar amb T13.
 
 ## Protocol d'actualització al final d'una tasca
 

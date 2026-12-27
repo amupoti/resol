@@ -9,4 +9,20 @@
     <string name="a01_goal">Relacionar el símbol, els intervals i les tecles</string>
     <string name="a01_intro_title">Tres notes i un número</string>
     <string name="a01_intro_body">La lletra és la fonamental, el punt de partida (1). Hi sumem la tercera (3) i la quinta (5).\n\nA C major, la tercera és E, a 4 semitons. A Cm baixa a Eb, a 3 semitons, i per això l\'escrivim b3.</string>
+    <string name="a03_name">Menors amb setena</string>
+    <string name="a03_goal">Construir m7 sense confondre\'l amb maj7</string>
+    <string name="a03_intro_title">La m parla de la tercera</string>
+    <string name="a03_intro_body">Cm7 es llegeix en dos passos: Cm i 7. La m abaixa la tercera (Eb) i el 7 afegeix la setena menor (Bb).\n\nNo és el mateix que Cmaj7: una m sola toca la tercera, «maj» toca la setena.</string>
+    <string name="a04_name">Disminuïts</string>
+    <string name="a04_goal">Construir dim i trobar la quinta disminuïda</string>
+    <string name="a04_intro_title">Un menor encara més estret</string>
+    <string name="a04_intro_body">Agafa Cm i abaixa la quinta un semitò: G passa a Gb. Ja tens Cdim, amb dues terceres menors seguides.\n\nTambé el veuràs escrit C°. Sona inestable, amb ganes de moure\'s.</string>
+    <string name="a05_name">Augmentats</string>
+    <string name="a05_goal">Construir aug i trobar la quinta augmentada</string>
+    <string name="a05_intro_title">Un major que s\'obre</string>
+    <string name="a05_intro_body">Agafa C i apuja la quinta un semitò: G passa a G#. Ja tens Caug, que també s\'escriu C+.\n\nL\'escrivim G# i no Ab perquè continua sent una quinta: C, E, G. Són la mateixa tecla, però el nom t\'explica el paper que fa.</string>
+    <string name="a06_name">m7b5 i dim7</string>
+    <string name="a06_goal">Distingir el semidisminuït del disminuït de setena</string>
+    <string name="a06_intro_title">La mateixa tríada, dues setenes</string>
+    <string name="a06_intro_body">Tots dos comencen amb la tríada disminuïda B, D, F.\n\nBm7b5 (o Bø7) hi afegeix A, la setena menor.\nBdim7 (o B°7) hi afegeix Ab, un semitò més avall.\n\nCompte: Bdim, sense 7, és només la tríada.</string>
 </resources>

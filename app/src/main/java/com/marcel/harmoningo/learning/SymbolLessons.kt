@@ -1,12 +1,18 @@
 package com.marcel.harmoningo.learning
 
+import androidx.annotation.StringRes
 import com.marcel.harmoningo.R
 import com.marcel.harmoningo.music.Chord
 import com.marcel.harmoningo.music.ChordQuality
+import com.marcel.harmoningo.music.ChordQuality.AUGMENTED
+import com.marcel.harmoningo.music.ChordQuality.DIMINISHED
+import com.marcel.harmoningo.music.ChordQuality.DIMINISHED_SEVENTH
 import com.marcel.harmoningo.music.ChordQuality.DOMINANT_SEVENTH
+import com.marcel.harmoningo.music.ChordQuality.HALF_DIMINISHED
 import com.marcel.harmoningo.music.ChordQuality.MAJOR
 import com.marcel.harmoningo.music.ChordQuality.MAJOR_SEVENTH
 import com.marcel.harmoningo.music.ChordQuality.MINOR
+import com.marcel.harmoningo.music.ChordQuality.MINOR_SEVENTH
 import com.marcel.harmoningo.music.Letter
 import com.marcel.harmoningo.music.NoteName
 import kotlin.random.Random
@@ -21,6 +27,36 @@ object SymbolLessons {
         val activities = when (id) {
             LessonId.A01 -> triads(make)
             LessonId.A02 -> sevenths(make)
+            LessonId.A03 -> focused(
+                make, Concept.MINOR_SEVENTH, listOf(MINOR_SEVENTH, MINOR_SEVENTH),
+                known = listOf(MAJOR, MINOR, DOMINANT_SEVENTH, MAJOR_SEVENTH, MINOR_SEVENTH),
+                title = R.string.a03_intro_title, body = R.string.a03_intro_body,
+                examples = listOf(MINOR_SEVENTH, DOMINANT_SEVENTH), number = 7,
+                ear = listOf(MINOR_SEVENTH, DOMINANT_SEVENTH, MAJOR_SEVENTH),
+            )
+            LessonId.A04 -> focused(
+                make, Concept.DIMINISHED, listOf(DIMINISHED, DIMINISHED),
+                known = listOf(MAJOR, MINOR, MINOR_SEVENTH, DIMINISHED),
+                title = R.string.a04_intro_title, body = R.string.a04_intro_body,
+                examples = listOf(MINOR, DIMINISHED), number = 5,
+                ear = listOf(DIMINISHED, MINOR, MAJOR),
+            )
+            LessonId.A05 -> focused(
+                make, Concept.AUGMENTED, listOf(AUGMENTED, AUGMENTED),
+                known = listOf(MAJOR, MINOR, DIMINISHED, AUGMENTED),
+                title = R.string.a05_intro_title, body = R.string.a05_intro_body,
+                examples = listOf(MAJOR, AUGMENTED), number = 5,
+                ear = listOf(AUGMENTED, MAJOR, DIMINISHED),
+            )
+            LessonId.A06 -> focused(
+                make, Concept.HALF_AND_FULL_DIMINISHED,
+                listOf(HALF_DIMINISHED, DIMINISHED_SEVENTH),
+                known = listOf(MINOR_SEVENTH, DIMINISHED, HALF_DIMINISHED, DIMINISHED_SEVENTH),
+                title = R.string.a06_intro_title, body = R.string.a06_intro_body,
+                examples = listOf(HALF_DIMINISHED, DIMINISHED_SEVENTH), number = 7,
+                ear = listOf(HALF_DIMINISHED, DIMINISHED_SEVENTH),
+                examplesRoot = Letter.B,
+            )
         }
         return Lesson(
             id = id,
@@ -35,6 +71,36 @@ object SymbolLessons {
     }
 
     private fun onC(vararg qualities: ChordQuality) = qualities.map { Chord(NoteName(Letter.C), it) }
+
+    /** The common shape: explain, find the key note, read, build and listen. */
+    private fun focused(
+        make: ExerciseFactory,
+        concept: Concept,
+        focus: List<ChordQuality>,
+        known: List<ChordQuality>,
+        @StringRes title: Int,
+        @StringRes body: Int,
+        examples: List<ChordQuality>,
+        number: Int,
+        ear: List<ChordQuality>,
+        examplesRoot: Letter = Letter.C,
+    ): List<Activity> {
+        val (first, second) = focus
+        return listOf(
+            Explanation(
+                "intro", res(title), res(body), examples.map { Chord(NoteName(examplesRoot), it) },
+            ),
+            make.tone("tone", concept, first, number),
+            make.formula("formula", concept, second, known),
+            make.symbol("symbol", concept, first, known),
+            make.keys("keys1", concept, first),
+            make.keys("keys2", concept, second),
+            make.symbol("symbol2", concept, second, known),
+            make.ear("ear1", concept, first, ear),
+            make.ear("ear2", concept, if (first == second) make.pick(ear) else second, ear),
+            RealPianoPractice("piano", examples.map { Chord(NoteName(examplesRoot), it) }),
+        )
+    }
 
     private fun triads(make: ExerciseFactory): List<Activity> {
         val known = listOf(MAJOR, MINOR)

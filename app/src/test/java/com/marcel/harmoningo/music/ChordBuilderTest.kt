@@ -21,6 +21,24 @@ class ChordBuilderTest {
     }
 
     @Test
+    fun buildsMinorSeventhDiminishedAndAugmented() {
+        assertChord("C", ChordQuality.MINOR_SEVENTH, "Cm7", "C Eb G Bb")
+        assertChord("D", ChordQuality.MINOR_SEVENTH, "Dm7", "D F A C")
+        assertChord("B", ChordQuality.DIMINISHED, "Bdim", "B D F")
+        assertChord("C", ChordQuality.DIMINISHED, "Cdim", "C Eb Gb")
+        assertChord("B", ChordQuality.HALF_DIMINISHED, "Bm7b5", "B D F A")
+        assertChord("F#", ChordQuality.HALF_DIMINISHED, "F#m7b5", "F# A C E")
+        assertChord("B", ChordQuality.DIMINISHED_SEVENTH, "Bdim7", "B D F Ab")
+        assertChord("C", ChordQuality.DIMINISHED_SEVENTH, "Cdim7", "C Eb Gb Bbb")
+        // The raised fifth of C is G#, not Ab, although it is the same key.
+        assertChord("C", ChordQuality.AUGMENTED, "Caug", "C E G#")
+        assertChord("F", ChordQuality.AUGMENTED, "Faug", "F A C#")
+        assertEquals("1 – b3 – b5 – bb7", ChordQuality.DIMINISHED_SEVENTH.formula)
+        assertEquals("1 – b3 – b5 – b7", ChordQuality.HALF_DIMINISHED.formula)
+        assertEquals("1 – 3 – #5", ChordQuality.AUGMENTED.formula)
+    }
+
+    @Test
     fun spellsOtherRootsByLetter() {
         assertChord("D", ChordQuality.MAJOR, "D", "D F# A")
         assertChord("F", ChordQuality.MINOR, "Fm", "F Ab C")

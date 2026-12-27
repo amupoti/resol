@@ -16,6 +16,8 @@ class ExerciseFactory(private val random: Random) {
 
     fun flip(): Boolean = random.nextBoolean()
 
+    fun <T> pick(from: List<T>): T = from.random(random)
+
     /** A comfortable root, different from the previous one, without double accidentals. */
     fun chord(quality: ChordQuality): Chord {
         val candidates = ROOTS.filter { root ->
@@ -187,6 +189,11 @@ class ExerciseFactory(private val random: Random) {
                 ChordQuality.MINOR -> R.string.quality_minor
                 ChordQuality.DOMINANT_SEVENTH -> R.string.quality_dominant_seventh
                 ChordQuality.MAJOR_SEVENTH -> R.string.quality_major_seventh
+                ChordQuality.MINOR_SEVENTH -> R.string.quality_minor_seventh
+                ChordQuality.DIMINISHED -> R.string.quality_diminished
+                ChordQuality.AUGMENTED -> R.string.quality_augmented
+                ChordQuality.HALF_DIMINISHED -> R.string.quality_half_diminished
+                ChordQuality.DIMINISHED_SEVENTH -> R.string.quality_diminished_seventh
             }
 
         val ChordQuality.hint: Int
@@ -195,6 +202,11 @@ class ExerciseFactory(private val random: Random) {
                 ChordQuality.MINOR -> R.string.hint_minor
                 ChordQuality.DOMINANT_SEVENTH -> R.string.hint_dominant_seventh
                 ChordQuality.MAJOR_SEVENTH -> R.string.hint_major_seventh
+                ChordQuality.MINOR_SEVENTH -> R.string.hint_minor_seventh
+                ChordQuality.DIMINISHED -> R.string.hint_diminished
+                ChordQuality.AUGMENTED -> R.string.hint_augmented
+                ChordQuality.HALF_DIMINISHED -> R.string.hint_half_diminished
+                ChordQuality.DIMINISHED_SEVENTH -> R.string.hint_diminished_seventh
             }
     }
 }

@@ -9,4 +9,20 @@
     <string name="a01_goal">Connect the symbol, the intervals and the keys</string>
     <string name="a01_intro_title">Three notes and a number</string>
     <string name="a01_intro_body">The letter is the root, the starting point (1). We add the third (3) and the fifth (5).\n\nIn C major the third is E, 4 semitones up. In Cm it drops to Eb, 3 semitones up, so we write it b3.</string>
+    <string name="a03_name">Minor sevenths</string>
+    <string name="a03_goal">Build m7 without mixing it up with maj7</string>
+    <string name="a03_intro_title">The m is about the third</string>
+    <string name="a03_intro_body">Read Cm7 in two steps: Cm and 7. The m lowers the third (Eb) and the 7 adds the minor seventh (Bb).\n\nIt is not Cmaj7: a single m changes the third, “maj” changes the seventh.</string>
+    <string name="a04_name">Diminished</string>
+    <string name="a04_goal">Build dim and find the diminished fifth</string>
+    <string name="a04_intro_title">A minor chord, squeezed</string>
+    <string name="a04_intro_body">Take Cm and lower the fifth by a semitone: G becomes Gb. That is Cdim, two minor thirds in a row.\n\nYou will also see it written C°. It sounds unstable, as if it wanted to move.</string>
+    <string name="a05_name">Augmented</string>
+    <string name="a05_goal">Build aug and find the augmented fifth</string>
+    <string name="a05_intro_title">A major chord that opens up</string>
+    <string name="a05_intro_body">Take C and raise the fifth by a semitone: G becomes G#. That is Caug, also written C+.\n\nWe write G#, not Ab, because it is still a fifth: C, E, G. It is the same key, but the name tells you its role.</string>
+    <string name="a06_name">m7b5 and dim7</string>
+    <string name="a06_goal">Tell half-diminished from diminished seventh</string>
+    <string name="a06_intro_title">Same triad, two sevenths</string>
+    <string name="a06_intro_body">Both start with the diminished triad B, D, F.\n\nBm7b5 (or Bø7) adds A, the minor seventh.\nBdim7 (or B°7) adds Ab, one semitone lower.\n\nCareful: Bdim, without a 7, is just the triad.</string>
 </resources>

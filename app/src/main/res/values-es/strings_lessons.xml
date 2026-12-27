@@ -9,4 +9,20 @@
     <string name="a01_goal">Relacionar el símbolo, los intervalos y las teclas</string>
     <string name="a01_intro_title">Tres notas y un número</string>
     <string name="a01_intro_body">La letra es la fundamental, el punto de partida (1). Le sumamos la tercera (3) y la quinta (5).\n\nEn C mayor, la tercera es E, a 4 semitonos. En Cm baja a Eb, a 3 semitonos, y por eso la escribimos b3.</string>
+    <string name="a03_name">Menores con séptima</string>
+    <string name="a03_goal">Construir m7 sin confundirlo con maj7</string>
+    <string name="a03_intro_title">La m habla de la tercera</string>
+    <string name="a03_intro_body">Cm7 se lee en dos pasos: Cm y 7. La m baja la tercera (Eb) y el 7 añade la séptima menor (Bb).\n\nNo es lo mismo que Cmaj7: una m sola afecta a la tercera, «maj» afecta a la séptima.</string>
+    <string name="a04_name">Disminuidos</string>
+    <string name="a04_goal">Construir dim y encontrar la quinta disminuida</string>
+    <string name="a04_intro_title">Un menor aún más estrecho</string>
+    <string name="a04_intro_body">Toma Cm y baja la quinta un semitono: G pasa a Gb. Ya tienes Cdim, con dos terceras menores seguidas.\n\nTambién lo verás escrito C°. Suena inestable, con ganas de moverse.</string>
+    <string name="a05_name">Aumentados</string>
+    <string name="a05_goal">Construir aug y encontrar la quinta aumentada</string>
+    <string name="a05_intro_title">Un mayor que se abre</string>
+    <string name="a05_intro_body">Toma C y sube la quinta un semitono: G pasa a G#. Ya tienes Caug, que también se escribe C+.\n\nLo escribimos G# y no Ab porque sigue siendo una quinta: C, E, G. Son la misma tecla, pero el nombre te explica el papel que hace.</string>
+    <string name="a06_name">m7b5 y dim7</string>
+    <string name="a06_goal">Distinguir el semidisminuido del disminuido con séptima</string>
+    <string name="a06_intro_title">La misma tríada, dos séptimas</string>
+    <string name="a06_intro_body">Los dos empiezan con la tríada disminuida B, D, F.\n\nBm7b5 (o Bø7) le añade A, la séptima menor.\nBdim7 (o B°7) le añade Ab, un semitono más abajo.\n\nCuidado: Bdim, sin 7, es solo la tríada.</string>
 </resources>
