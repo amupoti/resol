@@ -4,27 +4,11 @@ import android.content.Context
 import com.marcel.harmoningo.learning.PracticeMode
 import com.marcel.harmoningo.model.AppLanguage
 import com.marcel.harmoningo.model.NoteNaming
-import com.marcel.harmoningo.model.ReminderSettings
 import com.marcel.harmoningo.model.ThemePreference
-import java.time.LocalTime
 
 class SettingsRepository(context: Context) {
     private val preferences =
         (context.applicationContext ?: context).getSharedPreferences("app_settings", Context.MODE_PRIVATE)
-
-    fun reminderSettings(): ReminderSettings = ReminderSettings(
-        enabled = preferences.getBoolean(REMINDERS_ENABLED_KEY, false),
-        firstTime = storedTime(FIRST_REMINDER_TIME_KEY, ReminderSettings().firstTime),
-        secondTime = storedTime(SECOND_REMINDER_TIME_KEY, ReminderSettings().secondTime),
-    )
-
-    fun saveReminderSettings(settings: ReminderSettings) {
-        preferences.edit()
-            .putBoolean(REMINDERS_ENABLED_KEY, settings.enabled)
-            .putString(FIRST_REMINDER_TIME_KEY, settings.firstTime.toString())
-            .putString(SECOND_REMINDER_TIME_KEY, settings.secondTime.toString())
-            .apply()
-    }
 
     fun themePreference(): ThemePreference =
         ThemePreference.fromStoredValue(preferences.getString(THEME_PREFERENCE_KEY, null))
@@ -54,15 +38,7 @@ class SettingsRepository(context: Context) {
         preferences.edit().putString(NOTE_NAMING_KEY, naming.name).apply()
     }
 
-    private fun storedTime(key: String, default: LocalTime): LocalTime =
-        preferences.getString(key, null)
-            ?.let { value -> runCatching { LocalTime.parse(value) }.getOrNull() }
-            ?: default
-
     private companion object {
-        const val REMINDERS_ENABLED_KEY = "reminders_enabled"
-        const val FIRST_REMINDER_TIME_KEY = "first_reminder_time"
-        const val SECOND_REMINDER_TIME_KEY = "second_reminder_time"
         const val PRACTICE_MODE_KEY = "practice_mode"
         const val NOTE_NAMING_KEY = "note_naming"
         const val LANGUAGE_KEY = "language"

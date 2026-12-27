@@ -223,6 +223,12 @@
 - 96 proves unitàries i 27 instrumentades passen; lint sense errors. Captura en anglès,
   fosca i amb Do-Re-Mi revisada.
 
+### Treure els recordatoris — 2026-12-27, verificada
+
+- Demanat per l'usuari: fora la programació, el permís de notificacions, WorkManager,
+  la targeta d'Ajustos i els textos. On `plan.md` i `todo.md` en parlen, ja no aplica.
+- 95 proves unitàries (una menys, la dels recordatoris) i 27 instrumentades passen; lint sense errors.
+
 ## Següent acció exacta
 
 1. Continuar amb cap; falta l'escolta real (T05) i les proves en mòbil.

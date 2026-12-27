@@ -5,7 +5,7 @@
 Harmoningo is an offline Android app that teaches chord symbols and harmonic
 function with guided lessons, an on-screen piano, ear training and spaced review.
 Personal use, V1. Package and application id: `com.marcel.harmoningo`. It started
-from `android-app-template`, whose settings, reminders and updater it keeps.
+from `android-app-template`, whose settings and updater it keeps.
 
 ## Stack
 
@@ -44,7 +44,7 @@ Paths under `app/src/main/java/com/marcel/harmoningo/`.
   note buttons and the progression view.
 - `MainActivity.kt`: theme and navigation. `HarmoningoApplication.kt`: the single player
   and the single progress repository.
-- `SettingsScreen.kt`, `ReminderScheduler.kt`, `AppUpdateChecker.kt`,
+- `SettingsScreen.kt`, `AppUpdateChecker.kt`,
   `ApkUpdateInstaller.kt`: from the template. The updater is off while
   `appGithubRepository` is empty.
 

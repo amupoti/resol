@@ -1,17 +1,13 @@
 package com.marcel.harmoningo
 
-import android.Manifest
 import android.content.Context
-import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
-import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
@@ -46,7 +42,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -64,14 +59,10 @@ import com.marcel.harmoningo.ui.LearningHomeScreen
 import com.marcel.harmoningo.ui.LessonScreen
 import com.marcel.harmoningo.ui.LessonViewModel
 import com.marcel.harmoningo.ui.LocalNoteNaming
-import java.time.LocalTime
 
 class MainActivity : ComponentActivity() {
     private val viewModel: AppViewModel by viewModels {
-        AppViewModelFactory(
-            repository = SettingsRepository(applicationContext),
-            reminderScheduler = ReminderScheduler(applicationContext),
-        )
+        AppViewModelFactory(SettingsRepository(applicationContext))
     }
 
     override fun attachBaseContext(newBase: Context) {
@@ -96,13 +87,6 @@ class MainActivity : ComponentActivity() {
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             AppTheme(themePreference = state.themePreference) {
-                val notificationPermissionLauncher = rememberLauncherForActivityResult(
-                    contract = ActivityResultContracts.RequestPermission(),
-                ) { granted ->
-                    if (granted) {
-                        viewModel.setRemindersEnabled(true)
-                    }
-                }
                 CompositionLocalProvider(LocalNoteNaming provides state.noteNaming) {
                     HarmoningoApp(
                         state = state,
@@ -116,23 +100,6 @@ class MainActivity : ComponentActivity() {
                         onPracticeModeChange = viewModel::setPracticeMode,
                         lessonViewModel = lessonViewModel,
                         progress = progressRepository,
-                        onRemindersEnabledChange = { enabled ->
-                            if (
-                                !enabled ||
-                                android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU ||
-                                ContextCompat.checkSelfPermission(
-                                    this,
-                                    Manifest.permission.POST_NOTIFICATIONS,
-                                ) == PackageManager.PERMISSION_GRANTED
-                            ) {
-                                viewModel.setRemindersEnabled(enabled)
-                            } else {
-                                notificationPermissionLauncher.launch(
-                                    Manifest.permission.POST_NOTIFICATIONS,
-                                )
-                            }
-                        },
-                        onReminderTimeChange = viewModel::setReminderTime,
                         onThemePreferenceChange = viewModel::setThemePreference,
                     )
                 }
@@ -235,8 +202,6 @@ private fun HarmoningoApp(
     onPracticeModeChange: (PracticeMode) -> Unit,
     lessonViewModel: LessonViewModel,
     progress: LearningProgressRepository,
-    onRemindersEnabledChange: (Boolean) -> Unit,
-    onReminderTimeChange: (Int, LocalTime) -> Unit,
     onThemePreferenceChange: (ThemePreference) -> Unit,
 ) {
     var tab by rememberSaveable { mutableStateOf(Tab.LEARN) }
@@ -281,14 +246,11 @@ private fun HarmoningoApp(
                     onOpenReview = { lessonViewModel.openReview(state.practiceMode) },
                 )
                 Tab.SETTINGS -> SettingsScreen(
-                    settings = state.reminderSettings,
                     themePreference = state.themePreference,
                     language = state.language,
                     onLanguageChange = onLanguageChange,
                     noteNaming = state.noteNaming,
                     onNoteNamingChange = onNoteNamingChange,
-                    onEnabledChange = onRemindersEnabledChange,
-                    onTimeChange = onReminderTimeChange,
                     onThemePreferenceChange = onThemePreferenceChange,
                 )
             }
