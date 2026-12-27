@@ -177,9 +177,12 @@ class ExerciseFactory(private val random: Random) {
 
         fun degreeName(number: Int): Int = when (number) {
             1 -> R.string.degree_root
+            2 -> R.string.degree_second
             3 -> R.string.degree_third
+            4 -> R.string.degree_fourth
             5 -> R.string.degree_fifth
             7 -> R.string.degree_seventh
+            9 -> R.string.degree_ninth
             else -> error("No name for degree $number")
         }
 
@@ -194,6 +197,9 @@ class ExerciseFactory(private val random: Random) {
                 ChordQuality.AUGMENTED -> R.string.quality_augmented
                 ChordQuality.HALF_DIMINISHED -> R.string.quality_half_diminished
                 ChordQuality.DIMINISHED_SEVENTH -> R.string.quality_diminished_seventh
+                ChordQuality.SUSPENDED_SECOND -> R.string.quality_sus2
+                ChordQuality.SUSPENDED_FOURTH -> R.string.quality_sus4
+                ChordQuality.ADDED_NINTH -> R.string.quality_add9
             }
 
         val ChordQuality.hint: Int
@@ -207,6 +213,9 @@ class ExerciseFactory(private val random: Random) {
                 ChordQuality.AUGMENTED -> R.string.hint_augmented
                 ChordQuality.HALF_DIMINISHED -> R.string.hint_half_diminished
                 ChordQuality.DIMINISHED_SEVENTH -> R.string.hint_diminished_seventh
+                ChordQuality.SUSPENDED_SECOND -> R.string.hint_sus2
+                ChordQuality.SUSPENDED_FOURTH -> R.string.hint_sus4
+                ChordQuality.ADDED_NINTH -> R.string.hint_add9
             }
     }
 }

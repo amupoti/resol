@@ -11,6 +11,9 @@ enum class ChordQuality(val suffix: String, vararg val intervals: Interval) {
     AUGMENTED("aug", Interval(1, 0), Interval(3, 4), Interval(5, 8)),
     HALF_DIMINISHED("m7b5", Interval(1, 0), Interval(3, 3), Interval(5, 6), Interval(7, 10)),
     DIMINISHED_SEVENTH("dim7", Interval(1, 0), Interval(3, 3), Interval(5, 6), Interval(7, 9)),
+    SUSPENDED_SECOND("sus2", Interval(1, 0), Interval(2, 2), Interval(5, 7)),
+    SUSPENDED_FOURTH("sus4", Interval(1, 0), Interval(4, 5), Interval(5, 7)),
+    ADDED_NINTH("add9", Interval(1, 0), Interval(3, 4), Interval(5, 7), Interval(9, 14)),
     ;
 
     val formula: String get() = intervals.joinToString(" – ") { it.label }

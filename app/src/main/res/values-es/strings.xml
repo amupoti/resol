@@ -113,4 +113,13 @@
     <string name="hint_augmented">«aug» o + es un acorde mayor con la quinta subida un semitono.</string>
     <string name="hint_half_diminished">m7b5 o ø7: la tríada disminuida con la séptima menor, a 2 semitonos de la fundamental de arriba.</string>
     <string name="hint_diminished_seventh">dim7 o °7: la séptima baja un semitono más, a 3 semitonos de la fundamental de arriba.</string>
+    <string name="quality_sus2">Suspendido con segunda (sus2)</string>
+    <string name="quality_sus4">Suspendido con cuarta (sus4)</string>
+    <string name="quality_add9">Mayor con novena añadida (add9)</string>
+    <string name="hint_sus2">sus2 quita la tercera y pone la segunda. No es ni mayor ni menor.</string>
+    <string name="hint_sus4">sus4 quita la tercera y pone la cuarta. No es ni mayor ni menor.</string>
+    <string name="hint_add9">add9 conserva el acorde mayor entero y añade la novena, sin ninguna séptima.</string>
+    <string name="degree_second">segunda</string>
+    <string name="degree_fourth">cuarta</string>
+    <string name="degree_ninth">novena</string>
 </resources>

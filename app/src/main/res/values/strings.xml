@@ -117,4 +117,13 @@
     <string name="hint_augmented">«aug» o + és un acord major amb la quinta apujada un semitò.</string>
     <string name="hint_half_diminished">m7b5 o ø7: la tríada disminuïda amb la setena menor, a 2 semitons de la fonamental de dalt.</string>
     <string name="hint_diminished_seventh">dim7 o °7: la setena encara baixa un semitò més, a 3 semitons de la fonamental de dalt.</string>
+    <string name="quality_sus2">Suspès amb segona (sus2)</string>
+    <string name="quality_sus4">Suspès amb quarta (sus4)</string>
+    <string name="quality_add9">Major amb novena afegida (add9)</string>
+    <string name="hint_sus2">sus2 treu la tercera i hi posa la segona. No és ni major ni menor.</string>
+    <string name="hint_sus4">sus4 treu la tercera i hi posa la quarta. No és ni major ni menor.</string>
+    <string name="hint_add9">add9 conserva l\'acord major sencer i hi afegeix la novena, sense cap setena.</string>
+    <string name="degree_second">segona</string>
+    <string name="degree_fourth">quarta</string>
+    <string name="degree_ninth">novena</string>
 </resources>

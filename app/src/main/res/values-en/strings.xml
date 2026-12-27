@@ -113,4 +113,13 @@
     <string name="hint_augmented">“aug” or + is a major chord with the fifth raised by a semitone.</string>
     <string name="hint_half_diminished">m7b5 or ø7: the diminished triad with a minor seventh, 2 semitones below the upper root.</string>
     <string name="hint_diminished_seventh">dim7 or °7: the seventh drops one more semitone, 3 semitones below the upper root.</string>
+    <string name="quality_sus2">Suspended second (sus2)</string>
+    <string name="quality_sus4">Suspended fourth (sus4)</string>
+    <string name="quality_add9">Major with an added ninth (add9)</string>
+    <string name="hint_sus2">sus2 takes the third out and puts the second in. It is neither major nor minor.</string>
+    <string name="hint_sus4">sus4 takes the third out and puts the fourth in. It is neither major nor minor.</string>
+    <string name="hint_add9">add9 keeps the whole major chord and adds the ninth, with no seventh.</string>
+    <string name="degree_second">second</string>
+    <string name="degree_fourth">fourth</string>
+    <string name="degree_ninth">ninth</string>
 </resources>

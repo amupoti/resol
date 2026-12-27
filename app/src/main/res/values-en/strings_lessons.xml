@@ -25,4 +25,12 @@
     <string name="a06_goal">Tell half-diminished from diminished seventh</string>
     <string name="a06_intro_title">Same triad, two sevenths</string>
     <string name="a06_intro_body">Both start with the diminished triad B, D, F.\n\nBm7b5 (or Bø7) adds A, the minor seventh.\nBdim7 (or B°7) adds Ab, one semitone lower.\n\nCareful: Bdim, without a 7, is just the triad.</string>
+    <string name="a07_name">Suspended chords</string>
+    <string name="a07_goal">Tell sus2 and sus4 from major and minor</string>
+    <string name="a07_intro_title">The third goes away</string>
+    <string name="a07_intro_body">The third decides whether a chord is major or minor. A suspended chord has no third: another note takes its place.\n\nCsus4: C, F, G, with the fourth.\nCsus2: C, D, G, with the second.\n\nThe suspended note often moves back to the third afterwards.</string>
+    <string name="a08_name">Added notes: add9</string>
+    <string name="a08_goal">Understand add9 and tell it from sus2 and sevenths</string>
+    <string name="a08_intro_title">Adding is not replacing</string>
+    <string name="a08_intro_body">Cadd9 is C, E, G with a D on top. That D is the ninth: the second, one octave higher.\n\nCsus2 has a D too, but it pushed the E out. And add9 has no seventh: with one, the symbol would be different.</string>
 </resources>

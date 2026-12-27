@@ -25,6 +25,8 @@ object Curriculum {
         symbols(LessonId.A04, R.string.a04_name, R.string.a04_goal, LessonId.A03),
         symbols(LessonId.A05, R.string.a05_name, R.string.a05_goal, LessonId.A04),
         symbols(LessonId.A06, R.string.a06_name, R.string.a06_goal, LessonId.A05),
+        symbols(LessonId.A07, R.string.a07_name, R.string.a07_goal, LessonId.A06),
+        symbols(LessonId.A08, R.string.a08_name, R.string.a08_goal, LessonId.A07),
     )
 
     private fun symbols(id: LessonId, name: Int, goal: Int, vararg requires: LessonId) =

@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T13**.
-- Tasques d'aplicació completades: **11 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T14**.
+- Tasques d'aplicació completades: **12 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -141,9 +141,15 @@
 - Notes de referència escrites a mà, inclosos G# a Caug i Bbb a Cdim7. Cada lliçó
   validada amb 151 llavors: IDs únics, opcions diferents, una resposta i arrels variades.
 
+### T13 — 2026-12-27, verificada
+
+- 63 tests unitaris i 9 d'instrumentació passats; lint 0 errors.
+- La novena queda una octava per sobre de la segona i Badd9 (fins a C#6) es veu sencer
+  a 328 dp. Les lliçons contrasten add9 amb sus2 i maj7.
+
 ## Següent acció exacta
 
-1. Continuar amb T13.
+1. Continuar amb T14.
 
 ## Protocol d'actualització al final d'una tasca
 

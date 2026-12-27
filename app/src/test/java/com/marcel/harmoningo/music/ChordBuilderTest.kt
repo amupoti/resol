@@ -39,6 +39,18 @@ class ChordBuilderTest {
     }
 
     @Test
+    fun suspensionsReplaceTheThirdAndAdd9KeepsIt() {
+        assertChord("C", ChordQuality.SUSPENDED_SECOND, "Csus2", "C D G")
+        assertChord("C", ChordQuality.SUSPENDED_FOURTH, "Csus4", "C F G")
+        assertChord("A", ChordQuality.SUSPENDED_FOURTH, "Asus4", "A D E")
+        assertChord("C", ChordQuality.ADDED_NINTH, "Cadd9", "C E G D")
+        assertChord("D", ChordQuality.ADDED_NINTH, "Dadd9", "D F# A E")
+        val ninth = ChordBuilder.build(Chord(NoteName.parse("C"), ChordQuality.ADDED_NINTH)).last()
+        assertEquals("a ninth is one octave above the second", 74, ninth.note.midi)
+        assertEquals("1 – 3 – 5 – 9", ChordQuality.ADDED_NINTH.formula)
+    }
+
+    @Test
     fun spellsOtherRootsByLetter() {
         assertChord("D", ChordQuality.MAJOR, "D", "D F# A")
         assertChord("F", ChordQuality.MINOR, "Fm", "F Ab C")

@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.marcel.harmoningo.R
 import com.marcel.harmoningo.music.Chord
 import com.marcel.harmoningo.music.ChordQuality
+import com.marcel.harmoningo.music.ChordQuality.ADDED_NINTH
 import com.marcel.harmoningo.music.ChordQuality.AUGMENTED
 import com.marcel.harmoningo.music.ChordQuality.DIMINISHED
 import com.marcel.harmoningo.music.ChordQuality.DIMINISHED_SEVENTH
@@ -13,6 +14,8 @@ import com.marcel.harmoningo.music.ChordQuality.MAJOR
 import com.marcel.harmoningo.music.ChordQuality.MAJOR_SEVENTH
 import com.marcel.harmoningo.music.ChordQuality.MINOR
 import com.marcel.harmoningo.music.ChordQuality.MINOR_SEVENTH
+import com.marcel.harmoningo.music.ChordQuality.SUSPENDED_FOURTH
+import com.marcel.harmoningo.music.ChordQuality.SUSPENDED_SECOND
 import com.marcel.harmoningo.music.Letter
 import com.marcel.harmoningo.music.NoteName
 import kotlin.random.Random
@@ -56,6 +59,20 @@ object SymbolLessons {
                 examples = listOf(HALF_DIMINISHED, DIMINISHED_SEVENTH), number = 7,
                 ear = listOf(HALF_DIMINISHED, DIMINISHED_SEVENTH),
                 examplesRoot = Letter.B,
+            )
+            LessonId.A07 -> focused(
+                make, Concept.SUSPENDED, listOf(SUSPENDED_FOURTH, SUSPENDED_SECOND),
+                known = listOf(MAJOR, MINOR, SUSPENDED_SECOND, SUSPENDED_FOURTH),
+                title = R.string.a07_intro_title, body = R.string.a07_intro_body,
+                examples = listOf(MAJOR, SUSPENDED_FOURTH, SUSPENDED_SECOND), number = 4,
+                ear = listOf(SUSPENDED_FOURTH, SUSPENDED_SECOND, MAJOR),
+            )
+            LessonId.A08 -> focused(
+                make, Concept.ADDED_NOTE, listOf(ADDED_NINTH, ADDED_NINTH),
+                known = listOf(MAJOR, SUSPENDED_SECOND, MAJOR_SEVENTH, ADDED_NINTH),
+                title = R.string.a08_intro_title, body = R.string.a08_intro_body,
+                examples = listOf(ADDED_NINTH, SUSPENDED_SECOND), number = 9,
+                ear = listOf(ADDED_NINTH, MAJOR, MAJOR_SEVENTH),
             )
         }
         return Lesson(

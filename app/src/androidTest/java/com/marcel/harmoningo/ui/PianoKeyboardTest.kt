@@ -39,4 +39,10 @@ class PianoKeyboardTest {
             rule.onNodeWithContentDescription(name, substring = true).assertIsDisplayed()
         }
     }
+
+    @Test
+    fun aNinthOutsideTheFirstOctaveIsVisibleToo() {
+        show("B", ChordQuality.ADDED_NINTH)
+        for (midi in listOf(71, 75, 78, 85)) rule.onNodeWithTag("key_$midi").assertIsDisplayed()
+    }
 }

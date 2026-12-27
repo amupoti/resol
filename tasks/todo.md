@@ -261,7 +261,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
   validació de contingut: IDs únics, opcions no duplicades, resposta única.
 - **Mida:** M; separar A01–A03 i A04–A06 si el contingut supera una sessió.
 
-### [ ] T13 — Ensenyar suspensions i notes afegides
+### [x] T13 — Ensenyar suspensions i notes afegides
 
 - **Objectiu:** lliçons A07–A08.
 - **Dependències:** T12.

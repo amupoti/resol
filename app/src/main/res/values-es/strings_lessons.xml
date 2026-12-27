@@ -25,4 +25,12 @@
     <string name="a06_goal">Distinguir el semidisminuido del disminuido con séptima</string>
     <string name="a06_intro_title">La misma tríada, dos séptimas</string>
     <string name="a06_intro_body">Los dos empiezan con la tríada disminuida B, D, F.\n\nBm7b5 (o Bø7) le añade A, la séptima menor.\nBdim7 (o B°7) le añade Ab, un semitono más abajo.\n\nCuidado: Bdim, sin 7, es solo la tríada.</string>
+    <string name="a07_name">Suspendidos</string>
+    <string name="a07_goal">Distinguir sus2 y sus4 de mayor y menor</string>
+    <string name="a07_intro_title">La tercera desaparece</string>
+    <string name="a07_intro_body">La tercera decide si un acorde es mayor o menor. En un acorde suspendido no está: otra nota ocupa su lugar.\n\nCsus4: C, F, G, con la cuarta.\nCsus2: C, D, G, con la segunda.\n\nA menudo la nota suspendida vuelve después a la tercera.</string>
+    <string name="a08_name">Notas añadidas: add9</string>
+    <string name="a08_goal">Entender add9 y distinguirlo de sus2 y de las séptimas</string>
+    <string name="a08_intro_title">Añadir no es sustituir</string>
+    <string name="a08_intro_body">Cadd9 es C, E, G con una D arriba. La D es la novena: la segunda, una octava más arriba.\n\nEn Csus2 también hay D, pero ha echado a la E. Y add9 no lleva séptima: si la hubiera, el símbolo sería otro.</string>
 </resources>

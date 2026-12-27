@@ -25,4 +25,12 @@
     <string name="a06_goal">Distingir el semidisminuït del disminuït de setena</string>
     <string name="a06_intro_title">La mateixa tríada, dues setenes</string>
     <string name="a06_intro_body">Tots dos comencen amb la tríada disminuïda B, D, F.\n\nBm7b5 (o Bø7) hi afegeix A, la setena menor.\nBdim7 (o B°7) hi afegeix Ab, un semitò més avall.\n\nCompte: Bdim, sense 7, és només la tríada.</string>
+    <string name="a07_name">Suspesos</string>
+    <string name="a07_goal">Distingir sus2 i sus4 de major i menor</string>
+    <string name="a07_intro_title">La tercera desapareix</string>
+    <string name="a07_intro_body">La tercera decideix si un acord és major o menor. En un acord suspès no hi és: una altra nota n\'ocupa el lloc.\n\nCsus4: C, F, G, amb la quarta.\nCsus2: C, D, G, amb la segona.\n\nSovint la nota suspesa torna després a la tercera.</string>
+    <string name="a08_name">Notes afegides: add9</string>
+    <string name="a08_goal">Entendre add9 i diferenciar-lo de sus2 i de les setenes</string>
+    <string name="a08_intro_title">Afegir no és substituir</string>
+    <string name="a08_intro_body">Cadd9 és C, E, G amb una D a dalt. La D és la novena: la segona, una octava més amunt.\n\nA Csus2 també hi ha D, però ha fet fora la E. I add9 no porta setena: si n\'hi hagués, el símbol seria un altre.</string>
 </resources>
