@@ -183,7 +183,7 @@ Subtasques d'idiomes que també han d'estar verificades abans de completar T02:
 
 ## Fase 2 — Modalitats i recorregut guiat
 
-### [ ] T08 — Respondre marcant tecles
+### [x] T08 — Respondre marcant tecles
 
 - **Objectiu:** construir acords amb el piano en pantalla.
 - **Dependències:** T07.

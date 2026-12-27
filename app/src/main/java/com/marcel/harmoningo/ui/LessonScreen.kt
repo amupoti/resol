@@ -42,17 +42,22 @@ import com.marcel.harmoningo.learning.ChoiceExercise
 import com.marcel.harmoningo.learning.Exercise
 import com.marcel.harmoningo.learning.Explanation
 import com.marcel.harmoningo.learning.Feedback
+import com.marcel.harmoningo.learning.KeysExercise
 import com.marcel.harmoningo.learning.Label
 import com.marcel.harmoningo.music.ChordBuilder
 import com.marcel.harmoningo.ui.components.ChordCard
+import com.marcel.harmoningo.ui.components.KeyMark
 import com.marcel.harmoningo.ui.components.ListenButtons
+import com.marcel.harmoningo.ui.components.MarkedKey
 import com.marcel.harmoningo.ui.components.PianoKeyboard
 import com.marcel.harmoningo.ui.components.PianoLayout
+import com.marcel.harmoningo.ui.components.ToneRow
 import com.marcel.harmoningo.ui.components.toneMarks
 
 @Composable
 fun Label.resolve(): String = when (this) {
     is Label.Raw -> text
+    is Label.Joined -> parts.map { it.resolve() }.joinToString(separator)
     is Label.Res -> stringResource(id, *args.map { it.resolve() }.toTypedArray())
 }
 
@@ -81,6 +86,7 @@ fun LessonScreen(ui: LessonUiState, viewModel: LessonViewModel, onExit: () -> Un
             when (val activity = session.current) {
                 is Explanation -> ExplanationContent(activity, viewModel)
                 is ChoiceExercise -> ChoiceContent(activity, ui, viewModel)
+                is KeysExercise -> KeysContent(activity, ui, viewModel)
                 null -> Summary(ui)
             }
             (session.current as? Exercise)?.let { exercise ->
@@ -169,6 +175,38 @@ private fun ChoiceContent(
 }
 
 @Composable
+private fun KeysContent(exercise: KeysExercise, ui: LessonUiState, viewModel: LessonViewModel) {
+    Heading(exercise.prompt.resolve())
+    val solved = ui.session.currentResult.solved
+    val tones = ChordBuilder.build(exercise.chord)
+    val marks = ui.selectedKeys.associateWith { midi ->
+        when {
+            // Once solved, the names are the ones this chord really uses.
+            solved -> MarkedKey(
+                KeyMark.TONE,
+                tones.first { it.note.pitchClass == midi.mod(12) }.note.name.toString(),
+            )
+            midi in ui.feedback?.extraKeys.orEmpty() ->
+                MarkedKey(KeyMark.EXTRA, PianoLayout.neutralName(midi))
+            else -> MarkedKey(KeyMark.SELECTED, PianoLayout.neutralName(midi))
+        }
+    }
+    PianoKeyboard(ANSWER_RANGE, marks, onToggle = viewModel::toggleKey)
+    Text(
+        stringResource(R.string.keys_help),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.secondary,
+    )
+    if (solved) {
+        ToneRow(tones)
+        ListenButtons(tones.map { it.note }, viewModel::play)
+    }
+}
+
+/** Two octaves from middle C: enough for every chord in any octave. */
+private val ANSWER_RANGE = 60..83
+
+@Composable
 private fun FeedbackPanel(feedback: Feedback, exercise: Exercise) {
     val title =
         stringResource(if (feedback.correct) R.string.lesson_correct else R.string.lesson_not_yet)
@@ -233,7 +271,7 @@ private fun BottomActions(ui: LessonUiState, viewModel: LessonViewModel, onExit:
         Button(
             modifier = Modifier.weight(1f).heightIn(min = 52.dp).testTag("primary"),
             enabled = session.finished || session.canContinue ||
-                (ui.selectedOption != null && ui.feedback == null),
+                (ui.answer != null && ui.feedback == null),
             onClick = when {
                 session.finished -> onExit
                 session.canContinue -> viewModel::next

@@ -8,8 +8,8 @@
 - Aprovació d'implementació: **aprovada el 2026-12-27**. L'usuari no ha llegit el pla
   i vol iterar sobre l'app; fer les tasques seguides, sense aturar-se entre elles.
 - Tasca en curs: cap.
-- Següent tasca: **T08**.
-- Tasques d'aplicació completades: **6 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
+- Següent tasca: **T09**.
+- Tasques d'aplicació completades: **7 de 22**; T02 inclou les subtasques d'idiomes T02a/T02b.
 - Git local inicialitzat a `main`; sense remot.
 - Entorn: JDK 21 (Temurin, `~/Library/Java`); el JDK per defecte és el 25, que Gradle
   8.13 no admet, i no hi ha cap JDK 17. SDK 36 a `~/Library/Android/sdk`.
@@ -108,9 +108,16 @@
   5038), perquè l'usuari fa servir `Medium_Phone` des d'Android Studio i la suite hi
   desinstal·laria l'app.
 
+### T08 — 2026-12-27, verificada
+
+- 46 tests unitaris i 7 d'instrumentació passats; lint 0 errors.
+- S'accepta qualsevol octava i notes doblades; marcar-ho tot és incorrecte. En fallar
+  es diu quin paper falta («setena») i quines tecles sobren, sense donar la nota.
+- Tecles de resposta de 48 dp (32 dp les negres), amb desplaçament.
+
 ## Següent acció exacta
 
-1. Continuar amb T08.
+1. Continuar amb T09.
 
 ## Protocol d'actualització al final d'una tasca
 

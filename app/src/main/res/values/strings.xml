@@ -79,4 +79,9 @@
     <string name="lesson_repeat">Torna-hi</string>
     <string name="progress_unreadable">No s\'ha pogut llegir el progrés desat. N\'hem guardat una còpia i hem començat de nou.</string>
     <string name="progress_save_failed">No s\'ha pogut desar el progrés. Comprova que quedi espai lliure al mòbil.</string>
+    <string name="ask_keys">Toca %1$s al piano</string>
+    <string name="keys_help">Marca totes les notes, en qualsevol octava. Llisca per veure més tecles.</string>
+    <string name="keys_missing">Falta: %1$s.</string>
+    <string name="keys_extra">Tecles que sobren: %1$s.</string>
+    <string name="degree_root">fonamental</string>
 </resources>

@@ -7,6 +7,7 @@ import com.marcel.harmoningo.data.LearningProgressRepository
 import com.marcel.harmoningo.learning.Answer
 import com.marcel.harmoningo.learning.Exercise
 import com.marcel.harmoningo.learning.Feedback
+import com.marcel.harmoningo.learning.KeysExercise
 import com.marcel.harmoningo.learning.LessonId
 import com.marcel.harmoningo.learning.LessonSession
 import com.marcel.harmoningo.learning.Modality
@@ -18,9 +19,16 @@ import kotlinx.coroutines.flow.StateFlow
 data class LessonUiState(
     val session: LessonSession,
     val selectedOption: Int? = null,
+    val selectedKeys: Set<Int> = emptySet(),
     val feedback: Feedback? = null,
     val hintShown: Boolean = false,
-)
+) {
+    val answer: Answer?
+        get() = when (session.current) {
+            is KeysExercise -> selectedKeys.takeIf { it.isNotEmpty() }?.let(Answer::Keys)
+            else -> selectedOption?.let(Answer::Choice)
+        }
+}
 
 class LessonViewModel(
     private val player: SoundPlayer,
@@ -53,8 +61,14 @@ class LessonViewModel(
         if (ui.session.currentResult.solved) ui else ui.copy(selectedOption = index, feedback = null)
     }
 
+    fun toggleKey(midi: Int) = update { ui ->
+        if (ui.session.currentResult.solved) return@update ui
+        val keys = ui.selectedKeys
+        ui.copy(selectedKeys = if (midi in keys) keys - midi else keys + midi, feedback = null)
+    }
+
     fun check() = update { ui ->
-        val answer = ui.selectedOption?.let { Answer.Choice(it) } ?: return@update ui
+        val answer = ui.answer ?: return@update ui
         val (session, feedback) = ui.session.submit(answer)
         if (feedback == null) return@update ui
         val exercise = session.current as Exercise

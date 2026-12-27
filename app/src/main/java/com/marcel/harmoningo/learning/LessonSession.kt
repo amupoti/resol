@@ -4,9 +4,17 @@ import kotlinx.serialization.Serializable
 
 sealed interface Answer {
     data class Choice(val option: Int) : Answer
+
+    /** Midi numbers of the pressed keys. */
+    data class Keys(val midis: Set<Int>) : Answer
 }
 
-data class Feedback(val correct: Boolean, val detail: Label?)
+data class Feedback(
+    val correct: Boolean,
+    val detail: Label?,
+    /** Pressed keys that do not belong to the chord. */
+    val extraKeys: Set<Int> = emptySet(),
+)
 
 /** The first answer is kept apart: finishing an activity is not mastering it. */
 @Serializable

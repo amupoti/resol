@@ -75,4 +75,9 @@
     <string name="lesson_repeat">Do it again</string>
     <string name="progress_unreadable">Your saved progress could not be read. We kept a copy and started again.</string>
     <string name="progress_save_failed">Your progress could not be saved. Check that the phone has free space.</string>
+    <string name="ask_keys">Play %1$s on the piano</string>
+    <string name="keys_help">Mark every note, in any octave. Swipe to see more keys.</string>
+    <string name="keys_missing">Missing: %1$s.</string>
+    <string name="keys_extra">Keys that do not belong: %1$s.</string>
+    <string name="degree_root">root</string>
 </resources>

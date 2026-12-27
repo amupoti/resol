@@ -81,6 +81,19 @@ class ExerciseFactory(private val random: Random) {
         )
     }
 
+    fun keys(id: String, concept: Concept, quality: ChordQuality): KeysExercise {
+        val chord = chord(quality)
+        return KeysExercise(
+            id = id,
+            concept = concept,
+            prompt = res(R.string.ask_keys, raw(chord.symbol)),
+            chord = chord,
+            hint = res(chord.quality.hint),
+            explanation = explain(chord),
+            key = "keys:${chord.symbol}",
+        )
+    }
+
     private fun choice(
         id: String,
         concept: Concept,
@@ -135,6 +148,7 @@ class ExerciseFactory(private val random: Random) {
         )
 
         fun degreeName(number: Int): Int = when (number) {
+            1 -> R.string.degree_root
             3 -> R.string.degree_third
             5 -> R.string.degree_fifth
             7 -> R.string.degree_seventh

@@ -75,4 +75,9 @@
     <string name="lesson_repeat">Repetir</string>
     <string name="progress_unreadable">No se ha podido leer el progreso guardado. Hemos guardado una copia y empezado de nuevo.</string>
     <string name="progress_save_failed">No se ha podido guardar el progreso. Comprueba que quede espacio libre en el móvil.</string>
+    <string name="ask_keys">Toca %1$s en el piano</string>
+    <string name="keys_help">Marca todas las notas, en cualquier octava. Desliza para ver más teclas.</string>
+    <string name="keys_missing">Falta: %1$s.</string>
+    <string name="keys_extra">Teclas que sobran: %1$s.</string>
+    <string name="degree_root">fundamental</string>
 </resources>

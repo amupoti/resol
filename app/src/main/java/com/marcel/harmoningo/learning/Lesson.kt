@@ -13,6 +13,7 @@ enum class Concept { SEVENTHS }
 sealed interface Label {
     data class Raw(val text: String) : Label
     data class Res(@param:StringRes val id: Int, val args: List<Label> = emptyList()) : Label
+    data class Joined(val parts: List<Label>, val separator: String) : Label
 }
 
 fun raw(text: String): Label = Label.Raw(text)
@@ -55,6 +56,17 @@ data class ChoiceExercise(
     override val explanation: Label,
     /** Chord drawn with the question, when seeing it does not give the answer away. */
     val shownChord: Chord? = null,
+    override val key: String,
+) : Exercise
+
+/** Build the chord on the on-screen keyboard; any octave is accepted. */
+data class KeysExercise(
+    override val id: String,
+    override val concept: Concept,
+    override val prompt: Label,
+    val chord: Chord,
+    override val hint: Label,
+    override val explanation: Label,
     override val key: String,
 ) : Exercise
 

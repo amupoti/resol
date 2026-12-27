@@ -1,5 +1,6 @@
 package com.marcel.harmoningo.learning
 
+import com.marcel.harmoningo.music.ChordBuilder
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -54,13 +55,13 @@ class LessonSessionTest {
     fun wholeLessonCanBeFinished() {
         var session = LessonSession.start(LessonId.A02, seed = 3)
         while (!session.finished) {
-            (session.current as? ChoiceExercise)?.let {
-                session = session.submit(Answer.Choice(it.correct)).first
+            (session.current as? Exercise)?.let {
+                session = session.submit(rightAnswer(it)).first
             }
             session = session.next()
         }
-        assertEquals(5, session.exerciseCount)
-        assertEquals(5, session.firstTryCount)
+        assertEquals(7, session.exerciseCount)
+        assertEquals(7, session.firstTryCount)
     }
 
     @Test
@@ -91,4 +92,9 @@ class LessonSessionTest {
         assertNull(LessonSession.restore(saved.copy(lessonId = "Z99")))
         assertNull(LessonSession.restore(saved.copy(index = 99)))
     }
+}
+
+fun rightAnswer(exercise: Exercise): Answer = when (exercise) {
+    is ChoiceExercise -> Answer.Choice(exercise.correct)
+    is KeysExercise -> Answer.Keys(ChordBuilder.build(exercise.chord).map { it.note.midi }.toSet())
 }
