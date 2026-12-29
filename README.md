@@ -16,6 +16,8 @@ offline.
   (adds practice that you assess yourself).
 - **Extra practice**: when a lesson ends, go on with new questions on the same topic for as
   many rounds as you like.
+- **One-minute rounds**: read as many chord symbols as you can, only from the lessons you have
+  completed. They get harder as you go, and you compete only with your own record.
 - **Review**: concepts come back at growing intervals, from one day to two months; mistakes
   come back the next day.
 - **Catalan, Spanish and English**, chosen in Settings. Catalan is the default.

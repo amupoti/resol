@@ -43,6 +43,8 @@ Paths under `app/src/main/java/com/amupoti/resol/`.
     (`SessionKind.PRACTICE`: they count for mastery, but are not saved to resume). `AnswerEvaluator`: corrections.
   - `LearningProgress`: mastery by concept and modality (theory or ear).
     `ReviewScheduler`: what is due, and the review lesson.
+  - `SpeedRound`: one-minute rounds. `SpeedRounds.TAUGHT` says which chords each lesson brings
+    in; the clock is in `ui/SpeedRoundViewModel`. They do not count for mastery.
   - `PracticeMode`: silent, with sound, at the piano.
 - `data/`: `LearningProgressRepository` (one JSON file, atomic writes, unreadable files
   set aside) and `SettingsRepository` (preferences). Export and import are in `ui/ProgressTransfer`.

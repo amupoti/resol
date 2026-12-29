@@ -19,10 +19,7 @@ an estimate from reading the code.
 - [ ] **5. Progressions with tempo and loop** (medium). Set the tempo, repeat, and change the
   key, in the songs too. Today each chord lasts 1.1 seconds, a progression plays once and
   songs come in a single key.
-- [ ] **6. One-minute rounds** (medium). Read as many symbols as possible in a minute, competing
-  only with yourself. ReSol checks whether you know a chord, not whether you read it fast
-  enough to play.
-- [ ] **7. Connect a piano over MIDI** (large). The app checks the notes played on the real
+- [ ] **6. Connect a piano over MIDI** (large). The app checks the notes played on the real
   piano; today "At the piano" is self-assessed and does not count towards progress.
   Depends on the piano having USB or Bluetooth MIDI, still to be confirmed: if it does, this
   can move up; if not, it is not worth doing. Listening through the microphone is a

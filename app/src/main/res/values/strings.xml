@@ -199,4 +199,22 @@
     <string name="song_chorus_end">final de la tornada</string>
     <string name="song_ending">final</string>
     <string name="song_whole">tota la cançó</string>
+    <string name="round_title">Ronda d\'un minut</string>
+    <string name="round_invitation">Llegeix tants acords com puguis.</string>
+    <string name="round_description">Veuràs un símbol i n\'has de triar les notes. Cada quatre encerts puja el nivell: surten més tipus d\'acord i fonamentals menys còmodes. Un error et fa perdre un segon i mig.</string>
+    <string name="round_chords">Els acords d\'aquesta ronda</string>
+    <string name="round_chords_source">Són els de les lliçons que has completat.</string>
+    <string name="round_start">Comença la ronda</string>
+    <string name="round_again">Una altra ronda</string>
+    <string name="round_exit">Surt de la ronda</string>
+    <string name="round_seconds">%1$s s</string>
+    <string name="round_level">Nivell %1$s</string>
+    <string name="round_right">Encerts: %1$s</string>
+    <string name="round_question">Quines notes té?</string>
+    <string name="round_finished">S\'ha acabat el temps</string>
+    <string name="round_new_record">Nou rècord!</string>
+    <string name="round_result">Acords ben llegits: %1$s. Has arribat al nivell %2$s.</string>
+    <string name="round_best">El teu rècord amb aquests acords: %1$s</string>
+    <string name="round_previous_best">Rècord anterior: %1$s</string>
+    <string name="round_missed">Per mirar-te\'ls</string>
 </resources>

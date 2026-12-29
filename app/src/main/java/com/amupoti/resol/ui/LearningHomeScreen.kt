@@ -65,6 +65,7 @@ import com.amupoti.resol.learning.PracticeMode
 import com.amupoti.resol.learning.ReviewScheduler
 import com.amupoti.resol.learning.Route
 import com.amupoti.resol.learning.SessionKind
+import com.amupoti.resol.learning.SpeedRounds
 import com.amupoti.resol.ui.components.LessonKey
 import com.amupoti.resol.ui.components.StepBar
 import java.time.LocalDate
@@ -79,6 +80,7 @@ fun LearningHomeScreen(
     onOpenReview: () -> Unit,
     modifier: Modifier = Modifier,
     onOpenSettings: () -> Unit = {},
+    onOpenRound: () -> Unit = {},
     today: () -> LocalDate = LocalDate::now,
 ) {
     val progress by repository.progress.collectAsStateWithLifecycle()
@@ -90,6 +92,7 @@ fun LearningHomeScreen(
         onPauseOrDispose {}
     }
     val due = remember(progress, day, mode) { ReviewScheduler.queue(progress, day, mode).size }
+    val kinds = remember(progress) { SpeedRounds.kinds(progress).size }
     val halfway = remember(progress) {
         Curriculum.lessons.mapNotNull { info -> progress.halfway(info.id)?.let { info.id to it } }.toMap()
     }
@@ -127,7 +130,35 @@ fun LearningHomeScreen(
         }
         val reviewing = progress.unfinished(SessionKind.REVIEW) != null
         if (due > 0 || reviewing) {
-            item { ReviewRow(due, onOpenReview, inset.padding(top = 12.dp)) }
+            item {
+                ActionRow(
+                    title = stringResource(R.string.review_title),
+                    description = if (due > 0) {
+                        stringResource(R.string.review_due, due.toString())
+                    } else {
+                        stringResource(R.string.review_unfinished)
+                    },
+                    border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
+                    onOpen = onOpenReview,
+                    modifier = inset.padding(top = 12.dp).testTag("review"),
+                )
+            }
+        }
+        if (kinds > 0) {
+            item {
+                val best = progress.bestRound(kinds)
+                ActionRow(
+                    title = stringResource(R.string.round_title),
+                    description = if (best > 0) {
+                        stringResource(R.string.round_best, best.toString())
+                    } else {
+                        stringResource(R.string.round_invitation)
+                    },
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    onOpen = onOpenRound,
+                    modifier = inset.padding(top = 12.dp).testTag("round"),
+                )
+            }
         }
         Route.entries.forEach { route ->
             val lessons = Curriculum.lessons.filter { it.route == route }
@@ -317,29 +348,27 @@ private fun PracticeModePicker(mode: PracticeMode, onModeChange: (PracticeMode) 
 }
 
 @Composable
-private fun ReviewRow(due: Int, onOpen: () -> Unit, modifier: Modifier) {
-    val colors = MaterialTheme.colorScheme
+private fun ActionRow(
+    title: String,
+    description: String,
+    border: BorderStroke,
+    onOpen: () -> Unit,
+    modifier: Modifier,
+) {
     Surface(
         onClick = onOpen,
-        modifier = modifier.fillMaxWidth().testTag("review"),
-        color = colors.surfaceContainerLow,
+        modifier = modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = MaterialTheme.shapes.large,
-        border = BorderStroke(2.dp, colors.primary),
+        border = border,
     ) {
         Row(
             Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.review_title), style = MaterialTheme.typography.titleLarge)
-                Text(
-                    if (due > 0) {
-                        stringResource(R.string.review_due, due.toString())
-                    } else {
-                        stringResource(R.string.review_unfinished)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                Text(title, style = MaterialTheme.typography.titleLarge)
+                Text(description, style = MaterialTheme.typography.bodyMedium)
             }
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
         }

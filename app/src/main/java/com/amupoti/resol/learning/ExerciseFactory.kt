@@ -209,7 +209,7 @@ class ExerciseFactory(private val random: Random) {
         private val ROOTS = listOf("C", "D", "E", "F", "G", "A", "B", "Bb", "Eb", "Ab", "Db", "F#")
             .map(NoteName::parse)
 
-        private fun isSimple(name: NoteName) =
+        fun isSimple(name: NoteName) =
             abs(name.accidental) <= 1 && name !in ODD_NAMES
 
         /** Correct but confusing at this level: they are white keys with an accidental. */

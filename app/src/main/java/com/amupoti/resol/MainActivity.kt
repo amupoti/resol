@@ -35,6 +35,8 @@ import com.amupoti.resol.ui.LearningHomeScreen
 import com.amupoti.resol.ui.LessonScreen
 import com.amupoti.resol.ui.LessonViewModel
 import com.amupoti.resol.ui.LocalNoteNaming
+import com.amupoti.resol.ui.SpeedRoundScreen
+import com.amupoti.resol.ui.SpeedRoundViewModel
 
 class MainActivity : ComponentActivity() {
     private val viewModel: AppViewModel by viewModels {
@@ -47,6 +49,9 @@ class MainActivity : ComponentActivity() {
 
     private val lessonViewModel: LessonViewModel by viewModels {
         viewModelFactory { initializer { LessonViewModel(soundPlayer, progressRepository) } }
+    }
+    private val roundViewModel: SpeedRoundViewModel by viewModels {
+        viewModelFactory { initializer { SpeedRoundViewModel(progressRepository) } }
     }
     private val progressRepository get() =
         (application as ReSolApplication).progressRepository
@@ -75,6 +80,7 @@ class MainActivity : ComponentActivity() {
                         },
                         onPracticeModeChange = viewModel::setPracticeMode,
                         lessonViewModel = lessonViewModel,
+                        roundViewModel = roundViewModel,
                         progress = progressRepository,
                         onThemePreferenceChange = viewModel::setThemePreference,
                     )
@@ -91,17 +97,24 @@ private fun ReSolApp(
     onLanguageChange: (AppLanguage) -> Unit,
     onPracticeModeChange: (PracticeMode) -> Unit,
     lessonViewModel: LessonViewModel,
+    roundViewModel: SpeedRoundViewModel,
     progress: LearningProgressRepository,
     onThemePreferenceChange: (ThemePreference) -> Unit,
 ) {
     var inSettings by rememberSaveable { mutableStateOf(false) }
     val lesson by lessonViewModel.state.collectAsStateWithLifecycle()
+    val round by roundViewModel.state.collectAsStateWithLifecycle()
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         val open = lesson
+        val openRound = round
         when {
             open != null -> {
                 BackHandler { lessonViewModel.close() }
                 LessonScreen(open, lessonViewModel, onExit = lessonViewModel::close)
+            }
+            openRound != null -> {
+                BackHandler { roundViewModel.close() }
+                SpeedRoundScreen(openRound, roundViewModel)
             }
             inSettings -> {
                 BackHandler { inSettings = false }
@@ -123,6 +136,7 @@ private fun ReSolApp(
                 onOpenLesson = { id, kind -> lessonViewModel.open(id, state.practiceMode, kind) },
                 onOpenReview = { lessonViewModel.openReview(state.practiceMode) },
                 onOpenSettings = { inSettings = true },
+                onOpenRound = roundViewModel::open,
             )
         }
     }

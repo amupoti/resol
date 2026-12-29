@@ -192,4 +192,22 @@
     <string name="song_chorus_end">final del estribillo</string>
     <string name="song_ending">final</string>
     <string name="song_whole">toda la canción</string>
+    <string name="round_title">Ronda de un minuto</string>
+    <string name="round_invitation">Lee tantos acordes como puedas.</string>
+    <string name="round_description">Verás un símbolo y tienes que elegir sus notas. Cada cuatro aciertos sube el nivel: salen más tipos de acorde y fundamentales menos cómodas. Un error te cuesta un segundo y medio.</string>
+    <string name="round_chords">Los acordes de esta ronda</string>
+    <string name="round_chords_source">Son los de las lecciones que has completado.</string>
+    <string name="round_start">Empezar la ronda</string>
+    <string name="round_again">Otra ronda</string>
+    <string name="round_exit">Salir de la ronda</string>
+    <string name="round_seconds">%1$s s</string>
+    <string name="round_level">Nivel %1$s</string>
+    <string name="round_right">Aciertos: %1$s</string>
+    <string name="round_question">¿Qué notas tiene?</string>
+    <string name="round_finished">Se ha acabado el tiempo</string>
+    <string name="round_new_record">¡Nuevo récord!</string>
+    <string name="round_result">Acordes bien leídos: %1$s. Has llegado al nivel %2$s.</string>
+    <string name="round_best">Tu récord con estos acordes: %1$s</string>
+    <string name="round_previous_best">Récord anterior: %1$s</string>
+    <string name="round_missed">Para repasar</string>
 </resources>

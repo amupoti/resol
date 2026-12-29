@@ -192,4 +192,22 @@
     <string name="song_chorus_end">end of the chorus</string>
     <string name="song_ending">ending</string>
     <string name="song_whole">whole song</string>
+    <string name="round_title">One-minute round</string>
+    <string name="round_invitation">Read as many chords as you can.</string>
+    <string name="round_description">You will see a symbol and choose its notes. Every four right answers the level goes up, with more types of chord and less friendly roots. A mistake costs you a second and a half.</string>
+    <string name="round_chords">The chords in this round</string>
+    <string name="round_chords_source">They come from the lessons you have completed.</string>
+    <string name="round_start">Start the round</string>
+    <string name="round_again">Another round</string>
+    <string name="round_exit">Leave the round</string>
+    <string name="round_seconds">%1$s s</string>
+    <string name="round_level">Level %1$s</string>
+    <string name="round_right">Right: %1$s</string>
+    <string name="round_question">Which notes are in it?</string>
+    <string name="round_finished">Time is up</string>
+    <string name="round_new_record">New record!</string>
+    <string name="round_result">Chords read right: %1$s. You reached level %2$s.</string>
+    <string name="round_best">Your record with these chords: %1$s</string>
+    <string name="round_previous_best">Previous record: %1$s</string>
+    <string name="round_missed">To look at again</string>
 </resources>

@@ -120,6 +120,11 @@ data class LearningProgress(
     val session: SavedSession? = null,
     /** Others left halfway, by [SavedSession.slot]. */
     val paused: Map<String, SavedSession> = emptyMap(),
+    /**
+     * Best one-minute round by how many types of chord could come out: learning a new one
+     * makes the round harder, so it starts a record of its own.
+     */
+    val bestRounds: Map<Int, Int> = emptyMap(),
 ) {
     fun unfinished(kind: SessionKind, id: LessonId? = null): SavedSession? {
         val slot = SavedSession.slot(kind.name, id?.name.orEmpty())
@@ -152,6 +157,11 @@ data class LearningProgress(
 
     fun skill(concept: Concept, modality: Modality): SkillProgress? =
         skills[skillKey(concept, modality)]
+
+    fun bestRound(kinds: Int): Int = bestRounds[kinds] ?: 0
+
+    fun withRound(kinds: Int, right: Int): LearningProgress =
+        if (right <= bestRound(kinds)) this else copy(bestRounds = bestRounds + (kinds to right))
 
     fun recordAnswer(
         concept: Concept,

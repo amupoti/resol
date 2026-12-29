@@ -281,10 +281,10 @@ private fun ChoiceOptions(exercise: ChoiceExercise, ui: LessonUiState, viewModel
 /** Letters that fit in half a small phone. */
 private const val SHORT_ANSWER = 12
 
-private enum class OptionState { IDLE, SELECTED, RIGHT, WRONG }
+internal enum class OptionState { IDLE, SELECTED, RIGHT, WRONG }
 
 @Composable
-private fun OptionRow(
+internal fun OptionRow(
     text: String,
     state: OptionState,
     enabled: Boolean,
