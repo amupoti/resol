@@ -19,6 +19,9 @@ offline.
   many rounds as you like.
 - **One-minute rounds**: read as many chord symbols as you can, only from the lessons you have
   completed. They get harder as you go, and you compete only with your own record.
+- **Dictations**: you hear the tonic and then a progression, and say which chords it has. You can
+  compare how your answer sounds. They start with I, IV and V, and new chords come in with the
+  lessons you complete.
 - **Review**: concepts come back at growing intervals, from one day to two months; mistakes
   come back the next day.
 - **Catalan, Spanish and English**, chosen in Settings. Catalan is the default.

@@ -25,6 +25,9 @@ an estimate from reading the code.
   can move up; if not, it is not worth doing. Listening through the microphone is a
   possible alternative, but recognising chords that way is harder and can lag.
 
+- [ ] **7. Dictation of single chords** (medium). After the reference note, one chord sounds:
+  say its root and its type. Today's dictations are progressions inside a key.
+
 ## Reasons to come back
 
 In order of priority; the first two go well together. They reward practising and learning,

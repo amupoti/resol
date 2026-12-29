@@ -425,6 +425,10 @@ private data class ChangelogEntry(
 /** Newest first. Every version that is published adds its own. */
 private val changelogEntries = listOf(
     ChangelogEntry(
+        version = "v1.7.0",
+        changes = listOf(R.string.changelog_v170_dictation, R.string.changelog_v170_home),
+    ),
+    ChangelogEntry(
         version = "v1.6.0",
         changes = listOf(R.string.changelog_v160_staff),
     ),

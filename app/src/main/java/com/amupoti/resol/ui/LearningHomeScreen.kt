@@ -44,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -58,6 +59,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.amupoti.resol.R
 import com.amupoti.resol.data.LearningProgressRepository
 import com.amupoti.resol.learning.Curriculum
+import com.amupoti.resol.learning.Dictations
 import com.amupoti.resol.learning.Halfway
 import com.amupoti.resol.learning.LessonId
 import com.amupoti.resol.learning.LessonInfo
@@ -81,6 +83,7 @@ fun LearningHomeScreen(
     modifier: Modifier = Modifier,
     onOpenSettings: () -> Unit = {},
     onOpenRound: () -> Unit = {},
+    onOpenDictation: () -> Unit = {},
     today: () -> LocalDate = LocalDate::now,
 ) {
     val progress by repository.progress.collectAsStateWithLifecycle()
@@ -93,6 +96,7 @@ fun LearningHomeScreen(
     }
     val due = remember(progress, day, mode) { ReviewScheduler.queue(progress, day, mode).size }
     val kinds = remember(progress) { SpeedRounds.kinds(progress).size }
+    val dictation = remember(progress) { Dictations.suggested(progress) }
     val halfway = remember(progress) {
         Curriculum.lessons.mapNotNull { info -> progress.halfway(info.id)?.let { info.id to it } }.toMap()
     }
@@ -147,16 +151,23 @@ fun LearningHomeScreen(
         if (kinds > 0) {
             item {
                 val best = progress.bestRound(kinds)
-                ActionRow(
-                    title = stringResource(R.string.round_title),
-                    description = if (best > 0) {
-                        stringResource(R.string.round_best, best.toString())
+                PracticeTiles(
+                    round = if (best > 0) {
+                        stringResource(R.string.round_best_short, best.toString())
                     } else {
                         stringResource(R.string.round_invitation)
                     },
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                    onOpen = onOpenRound,
-                    modifier = inset.padding(top = 12.dp).testTag("round"),
+                    dictation = when {
+                        dictation == null -> stringResource(
+                            R.string.dictation_first, musicResource(Curriculum.info(LessonId.B02).name),
+                        )
+                        mode == PracticeMode.SILENT -> stringResource(R.string.dictation_needs_sound)
+                        else -> dictation.offers.joinToString("  ")
+                    },
+                    onOpenRound = onOpenRound,
+                    // Without the chords of a key there is nothing to choose from: their lesson comes first.
+                    onOpenDictation = { if (dictation == null) open(LessonId.B02) else onOpenDictation() },
+                    modifier = inset,
                 )
             }
         }
@@ -345,6 +356,57 @@ private fun PracticeModePicker(mode: PracticeMode, onModeChange: (PracticeMode) 
         ),
         style = MaterialTheme.typography.bodyMedium,
     )
+}
+
+/** Ways to practise apart from the lessons, side by side so that these stay in sight. */
+@Composable
+private fun PracticeTiles(
+    round: String,
+    dictation: String,
+    onOpenRound: () -> Unit,
+    onOpenDictation: () -> Unit,
+    modifier: Modifier,
+) {
+    Column(modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            stringResource(R.string.practice_section),
+            Modifier.padding(start = 4.dp).semantics { heading() },
+            style = MaterialTheme.typography.titleLarge,
+        )
+        val roundTile = @Composable { tile: Modifier ->
+            PracticeTile(stringResource(R.string.round_title), round, onOpenRound, tile.testTag("round"))
+        }
+        val dictationTile = @Composable { tile: Modifier ->
+            PracticeTile(
+                stringResource(R.string.dictation_title), dictation, onOpenDictation, tile.testTag("dictation"),
+            )
+        }
+        if (LocalDensity.current.fontScale > 1.3f) {
+            roundTile(Modifier.fillMaxWidth())
+            dictationTile(Modifier.fillMaxWidth())
+        } else {
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                roundTile(Modifier.weight(1f).fillMaxHeight())
+                dictationTile(Modifier.weight(1f).fillMaxHeight())
+            }
+        }
+    }
+}
+
+@Composable
+private fun PracticeTile(title: String, description: String, onOpen: () -> Unit, modifier: Modifier) {
+    Surface(
+        onClick = onOpen,
+        modifier = modifier,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = MaterialTheme.shapes.large,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(description, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
 }
 
 @Composable

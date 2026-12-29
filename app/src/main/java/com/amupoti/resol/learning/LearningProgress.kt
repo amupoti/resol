@@ -125,6 +125,8 @@ data class LearningProgress(
      * makes the round harder, so it starts a record of its own.
      */
     val bestRounds: Map<Int, Int> = emptyMap(),
+    /** Dictations right at the first try, by the name of their step. */
+    val dictations: Map<String, Int> = emptyMap(),
 ) {
     fun unfinished(kind: SessionKind, id: LessonId? = null): SavedSession? {
         val slot = SavedSession.slot(kind.name, id?.name.orEmpty())
@@ -162,6 +164,11 @@ data class LearningProgress(
 
     fun withRound(kinds: Int, right: Int): LearningProgress =
         if (right <= bestRound(kinds)) this else copy(bestRounds = bestRounds + (kinds to right))
+
+    fun dictationsRight(step: DictationStep): Int = dictations[step.name] ?: 0
+
+    fun withDictation(step: DictationStep): LearningProgress =
+        copy(dictations = dictations + (step.name to dictationsRight(step) + 1))
 
     fun recordAnswer(
         concept: Concept,

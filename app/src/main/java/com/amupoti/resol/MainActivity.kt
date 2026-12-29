@@ -32,6 +32,8 @@ import com.amupoti.resol.ui.AppTheme
 import com.amupoti.resol.ui.AppUiState
 import com.amupoti.resol.ui.AppViewModel
 import com.amupoti.resol.ui.AppViewModelFactory
+import com.amupoti.resol.ui.DictationScreen
+import com.amupoti.resol.ui.DictationViewModel
 import com.amupoti.resol.ui.LearningHomeScreen
 import com.amupoti.resol.ui.LessonScreen
 import com.amupoti.resol.ui.LessonViewModel
@@ -54,6 +56,9 @@ class MainActivity : ComponentActivity() {
     }
     private val roundViewModel: SpeedRoundViewModel by viewModels {
         viewModelFactory { initializer { SpeedRoundViewModel(progressRepository) } }
+    }
+    private val dictationViewModel: DictationViewModel by viewModels {
+        viewModelFactory { initializer { DictationViewModel(soundPlayer, progressRepository) } }
     }
     private val progressRepository get() =
         (application as ReSolApplication).progressRepository
@@ -87,6 +92,7 @@ class MainActivity : ComponentActivity() {
                         onPracticeModeChange = viewModel::setPracticeMode,
                         lessonViewModel = lessonViewModel,
                         roundViewModel = roundViewModel,
+                        dictationViewModel = dictationViewModel,
                         progress = progressRepository,
                         onThemePreferenceChange = viewModel::setThemePreference,
                     )
@@ -105,15 +111,18 @@ private fun ReSolApp(
     onPracticeModeChange: (PracticeMode) -> Unit,
     lessonViewModel: LessonViewModel,
     roundViewModel: SpeedRoundViewModel,
+    dictationViewModel: DictationViewModel,
     progress: LearningProgressRepository,
     onThemePreferenceChange: (ThemePreference) -> Unit,
 ) {
     var inSettings by rememberSaveable { mutableStateOf(false) }
     val lesson by lessonViewModel.state.collectAsStateWithLifecycle()
     val round by roundViewModel.state.collectAsStateWithLifecycle()
+    val dictation by dictationViewModel.state.collectAsStateWithLifecycle()
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         val open = lesson
         val openRound = round
+        val openDictation = dictation
         when {
             open != null -> {
                 BackHandler { lessonViewModel.close() }
@@ -122,6 +131,10 @@ private fun ReSolApp(
             openRound != null -> {
                 BackHandler { roundViewModel.close() }
                 SpeedRoundScreen(openRound, roundViewModel)
+            }
+            openDictation != null -> {
+                BackHandler { dictationViewModel.close() }
+                DictationScreen(openDictation, dictationViewModel)
             }
             inSettings -> {
                 BackHandler { inSettings = false }
@@ -146,6 +159,7 @@ private fun ReSolApp(
                 onOpenReview = { lessonViewModel.openReview(state.practiceMode) },
                 onOpenSettings = { inSettings = true },
                 onOpenRound = roundViewModel::open,
+                onOpenDictation = dictationViewModel::open,
             )
         }
     }

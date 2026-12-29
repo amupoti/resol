@@ -84,7 +84,7 @@ class SpeedRoundTest {
         assertEquals(4, repository.progress.value.bestRound(2))
         assertEquals("a round does not change what is learned", 0, repository.progress.value.skills.size)
         rule.onNodeWithText("Torna a les lliçons").performClick()
-        rule.onNodeWithText("El teu rècord amb aquests acords: 4").assertIsDisplayed()
+        rule.onNodeWithText("Rècord: 4").assertIsDisplayed()
     }
 
     @Test

@@ -45,6 +45,9 @@ Paths under `app/src/main/java/com/amupoti/resol/`.
     `ReviewScheduler`: what is due, and the review lesson.
   - `SpeedRound`: one-minute rounds. `SpeedRounds.TAUGHT` says which chords each lesson brings
     in; the clock is in `ui/SpeedRoundViewModel`. They do not count for mastery.
+  - `Dictation`: progressions to recognise by ear. `DictationStep` says which lessons bring in each
+    group of chords and its patterns. Three right at the first try lead to the next group
+    (stored in `LearningProgress.dictations`). They do not count for mastery.
   - `PracticeMode`: silent, with sound, at the piano.
 - `data/`: `LearningProgressRepository` (one JSON file, atomic writes, unreadable files
   set aside) and `SettingsRepository` (preferences). Export and import are in `ui/ProgressTransfer`.

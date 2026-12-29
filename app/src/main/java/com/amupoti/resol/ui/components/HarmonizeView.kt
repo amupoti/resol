@@ -43,34 +43,29 @@ fun HarmonizeView(
 ) {
     val chords = exercise.chords
     val chosen = exercise.melody.indices.map { harmony[it]?.let(chords::get) }
-    val columns = when {
-        LocalDensity.current.fontScale > 1.3f -> 2
-        exercise.melody.size > 4 -> 3
-        else -> 4
-    }
-    FlowRow(
-        Modifier.fillMaxWidth().selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        maxItemsInEachRow = columns,
-    ) {
-        exercise.melody.forEachIndexed { index, note ->
-            MelodySlot(
-                position = index + 1,
-                note = musicText("${note.name}"),
-                chord = chosen[index]?.let { musicText(it.symbol) },
-                state = when {
-                    playingStep != null -> if (playingStep == index) SlotState.LIT else SlotState.IDLE
-                    solved -> SlotState.RIGHT
-                    index in wrong -> SlotState.WRONG
-                    index == slot -> SlotState.LIT
-                    else -> SlotState.IDLE
-                },
-                enabled = !solved,
-                onClick = { onSelect(index) },
-                modifier = Modifier.weight(1f).testTag("slot_$index"),
-            )
-        }
+    SlotGrid(exercise.melody.size) { index, modifier ->
+        val note = musicText("${exercise.melody[index].name}")
+        val chord = chosen[index]?.let { musicText(it.symbol) }
+        ChordSlot(
+            top = note,
+            bottom = chord ?: "?",
+            description = if (chord == null) {
+                stringResource(R.string.harmonize_slot_empty, "${index + 1}", note)
+            } else {
+                stringResource(R.string.harmonize_slot, "${index + 1}", note, chord)
+            },
+            state = when {
+                playingStep != null -> if (playingStep == index) SlotState.LIT else SlotState.IDLE
+                solved -> SlotState.RIGHT
+                index in wrong -> SlotState.WRONG
+                index == slot -> SlotState.LIT
+                else -> SlotState.IDLE
+            },
+            enabled = !solved,
+            selected = !solved && index == slot,
+            onClick = { onSelect(index) },
+            modifier = modifier.testTag("slot_$index"),
+        )
     }
     PlayButton(
         text = stringResource(if (playingStep == null) R.string.harmonize_play else R.string.progression_stop),
@@ -107,17 +102,35 @@ fun HarmonizeOffers(exercise: HarmonizeExercise, chosen: Int?, onPlace: (Int) ->
     }
 }
 
-private enum class SlotState { IDLE, LIT, RIGHT, WRONG }
+/** Places to fill in, in order, in as many rows as they need. */
+@Composable
+internal fun SlotGrid(count: Int, slot: @Composable (Int, Modifier) -> Unit) {
+    val columns = when {
+        LocalDensity.current.fontScale > 1.3f -> 2
+        count > 4 -> 3
+        else -> 4
+    }
+    FlowRow(
+        Modifier.fillMaxWidth().selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        maxItemsInEachRow = columns,
+    ) { repeat(count) { slot(it, Modifier.weight(1f)) } }
+}
+
+internal enum class SlotState { IDLE, LIT, RIGHT, WRONG }
 
 @Composable
-private fun MelodySlot(
-    position: Int,
-    note: String,
-    chord: String?,
+internal fun ChordSlot(
+    top: String,
+    bottom: String,
+    description: String,
     state: SlotState,
     enabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier,
+    /** The one that gets the next chord, also when its colour says something else. */
+    selected: Boolean = state == SlotState.LIT,
 ) {
     val colors = MaterialTheme.colorScheme
     val (background, content) = when (state) {
@@ -126,28 +139,23 @@ private fun MelodySlot(
         SlotState.RIGHT -> colors.tertiaryContainer to colors.onTertiaryContainer
         SlotState.WRONG -> colors.errorContainer to colors.onErrorContainer
     }
-    val description = if (chord == null) {
-        stringResource(R.string.harmonize_slot_empty, "$position", note)
-    } else {
-        stringResource(R.string.harmonize_slot, "$position", note, chord)
-    }
     Surface(
         modifier = modifier
             .heightIn(min = 84.dp)
-            .selectable(state == SlotState.LIT, enabled = enabled, role = Role.Tab, onClick = onClick)
+            .selectable(selected, enabled = enabled, role = Role.Tab, onClick = onClick)
             .semantics(mergeDescendants = true) { contentDescription = description },
         shape = MaterialTheme.shapes.medium,
         color = background,
         contentColor = content,
-        border = BorderStroke(1.dp, if (state == SlotState.IDLE) colors.outline else content),
+        border = BorderStroke(if (selected) 3.dp else 1.dp, if (state == SlotState.IDLE) colors.outline else content),
     ) {
         Column(
             Modifier.padding(horizontal = 4.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
         ) {
-            Text(note, style = MaterialTheme.typography.headlineSmall)
-            Text(chord ?: "?", style = MaterialTheme.typography.titleMedium)
+            Text(top, style = MaterialTheme.typography.headlineSmall)
+            Text(bottom, style = MaterialTheme.typography.titleMedium)
         }
     }
 }
