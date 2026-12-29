@@ -1,5 +1,8 @@
 package com.amupoti.resol.data
 
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -14,6 +17,7 @@ import com.amupoti.resol.MainActivity
 import com.amupoti.resol.ReSolApplication
 import com.amupoti.resol.learning.LearningProgress
 import com.amupoti.resol.model.AppLanguage
+import com.amupoti.resol.model.ChordDisplay
 import com.amupoti.resol.model.NoteNaming
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -76,6 +80,24 @@ class LearningProgressPersistenceTest {
             }
         } finally {
             settings.saveNoteNaming(NoteNaming.LETTERS)
+        }
+    }
+
+    @Test
+    fun theChordsOfTheExplanationsChangeInSettings() {
+        val settings = SettingsRepository(app)
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use {
+                rule.onNodeWithContentDescription("Ajustos").performClick()
+                rule.onNodeWithTag("display_STAFF").performScrollTo().performClick()
+                rule.onNodeWithContentDescription("Torna a les lliçons").performClick()
+                rule.onNodeWithTag("recommended").performScrollTo().performClick()
+                rule.onAllNodesWithTag("staff").onFirst().assertExists()
+                rule.onAllNodesWithTag("piano").assertCountEquals(0)
+                assertEquals(ChordDisplay.STAFF, settings.chordDisplay())
+            }
+        } finally {
+            settings.saveChordDisplay(ChordDisplay.BOTH)
         }
     }
 

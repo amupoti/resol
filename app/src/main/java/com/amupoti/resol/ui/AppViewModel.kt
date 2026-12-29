@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import com.amupoti.resol.data.SettingsRepository
 import com.amupoti.resol.learning.PracticeMode
 import com.amupoti.resol.model.AppLanguage
+import com.amupoti.resol.model.ChordDisplay
 import com.amupoti.resol.model.NoteNaming
 import com.amupoti.resol.model.ThemePreference
 
@@ -12,6 +13,7 @@ data class AppUiState(
     val language: AppLanguage = AppLanguage.CATALAN,
     val practiceMode: PracticeMode = PracticeMode.SOUND,
     val noteNaming: NoteNaming = NoteNaming.LETTERS,
+    val chordDisplay: ChordDisplay = ChordDisplay.BOTH,
 )
 
 class AppViewModel(private val repository: SettingsRepository) : ViewModel() {
@@ -21,6 +23,7 @@ class AppViewModel(private val repository: SettingsRepository) : ViewModel() {
             language = repository.language(),
             practiceMode = repository.practiceMode(),
             noteNaming = repository.noteNaming(),
+            chordDisplay = repository.chordDisplay(),
         ),
     )
     val uiState: kotlinx.coroutines.flow.StateFlow<AppUiState> = _uiState
@@ -38,6 +41,11 @@ class AppViewModel(private val repository: SettingsRepository) : ViewModel() {
     fun setNoteNaming(naming: NoteNaming) {
         repository.saveNoteNaming(naming)
         _uiState.value = _uiState.value.copy(noteNaming = naming)
+    }
+
+    fun setChordDisplay(display: ChordDisplay) {
+        repository.saveChordDisplay(display)
+        _uiState.value = _uiState.value.copy(chordDisplay = display)
     }
 
     fun setLanguage(language: AppLanguage) {

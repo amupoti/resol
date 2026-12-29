@@ -53,6 +53,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.amupoti.resol.data.LearningProgressRepository
 import com.amupoti.resol.model.AppLanguage
+import com.amupoti.resol.model.ChordDisplay
 import com.amupoti.resol.model.NoteNaming
 import com.amupoti.resol.model.ThemePreference
 import com.amupoti.resol.ui.ProgressTransfer
@@ -66,6 +67,8 @@ fun SettingsScreen(
     onLanguageChange: (AppLanguage) -> Unit,
     noteNaming: NoteNaming,
     onNoteNamingChange: (NoteNaming) -> Unit,
+    chordDisplay: ChordDisplay,
+    onChordDisplayChange: (ChordDisplay) -> Unit,
     progress: LearningProgressRepository,
     onBack: () -> Unit,
 ) {
@@ -94,6 +97,22 @@ fun SettingsScreen(
             }
             Text(
                 noteNaming.fill(stringResource(R.string.note_naming_example)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+        }
+        Section(stringResource(R.string.chord_display)) {
+            Choice(ChordDisplay.entries, chordDisplay, onChordDisplayChange, { "display_$it" }) {
+                stringResource(
+                    when (it) {
+                        ChordDisplay.BOTH -> R.string.chord_display_both
+                        ChordDisplay.KEYBOARD -> R.string.chord_display_keyboard
+                        ChordDisplay.STAFF -> R.string.chord_display_staff
+                    },
+                )
+            }
+            Text(
+                stringResource(R.string.chord_display_note),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.secondary,
             )
@@ -403,7 +422,36 @@ private data class ChangelogEntry(
     val changes: List<Int>,
 )
 
+/** Newest first. Every version that is published adds its own. */
 private val changelogEntries = listOf(
+    ChangelogEntry(
+        version = "v1.6.0",
+        changes = listOf(R.string.changelog_v160_staff),
+    ),
+    ChangelogEntry(
+        version = "v1.5.0",
+        changes = listOf(R.string.changelog_v150_rounds),
+    ),
+    ChangelogEntry(
+        version = "v1.4.0",
+        changes = listOf(R.string.changelog_v140_practice),
+    ),
+    ChangelogEntry(
+        version = "v1.3.0",
+        changes = listOf(R.string.changelog_v130_songs),
+    ),
+    ChangelogEntry(
+        version = "v1.2.0",
+        changes = listOf(R.string.changelog_v120_progress, R.string.changelog_v120_order),
+    ),
+    ChangelogEntry(
+        version = "v1.1.0",
+        changes = listOf(R.string.changelog_v110_songs),
+    ),
+    ChangelogEntry(
+        version = "v1.0.1",
+        changes = listOf(R.string.changelog_v101_answers),
+    ),
     ChangelogEntry(
         version = "v1.0.0",
         changes = listOf(R.string.changelog_v100_initial_release),

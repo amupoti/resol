@@ -24,6 +24,7 @@ import com.amupoti.resol.data.LearningProgressRepository
 import com.amupoti.resol.data.SettingsRepository
 import com.amupoti.resol.learning.PracticeMode
 import com.amupoti.resol.model.AppLanguage
+import com.amupoti.resol.model.ChordDisplay
 import com.amupoti.resol.model.NoteNaming
 import com.amupoti.resol.model.ThemePreference
 import com.amupoti.resol.ui.AppLanguageController
@@ -37,6 +38,7 @@ import com.amupoti.resol.ui.LessonViewModel
 import com.amupoti.resol.ui.LocalNoteNaming
 import com.amupoti.resol.ui.SpeedRoundScreen
 import com.amupoti.resol.ui.SpeedRoundViewModel
+import com.amupoti.resol.ui.components.LocalChordDisplay
 
 class MainActivity : ComponentActivity() {
     private val viewModel: AppViewModel by viewModels {
@@ -68,10 +70,14 @@ class MainActivity : ComponentActivity() {
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             AppTheme(themePreference = state.themePreference) {
-                CompositionLocalProvider(LocalNoteNaming provides state.noteNaming) {
+                CompositionLocalProvider(
+                    LocalNoteNaming provides state.noteNaming,
+                    LocalChordDisplay provides state.chordDisplay,
+                ) {
                     ReSolApp(
                         state = state,
                         onNoteNamingChange = viewModel::setNoteNaming,
+                        onChordDisplayChange = viewModel::setChordDisplay,
                         onLanguageChange = { language ->
                             if (language != state.language) {
                                 viewModel.setLanguage(language)
@@ -94,6 +100,7 @@ class MainActivity : ComponentActivity() {
 private fun ReSolApp(
     state: AppUiState,
     onNoteNamingChange: (NoteNaming) -> Unit,
+    onChordDisplayChange: (ChordDisplay) -> Unit,
     onLanguageChange: (AppLanguage) -> Unit,
     onPracticeModeChange: (PracticeMode) -> Unit,
     lessonViewModel: LessonViewModel,
@@ -125,6 +132,8 @@ private fun ReSolApp(
                     onLanguageChange = onLanguageChange,
                     noteNaming = state.noteNaming,
                     onNoteNamingChange = onNoteNamingChange,
+                    chordDisplay = state.chordDisplay,
+                    onChordDisplayChange = onChordDisplayChange,
                     progress = progress,
                     onBack = { inSettings = false },
                 )

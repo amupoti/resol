@@ -3,6 +3,7 @@ package com.amupoti.resol.data
 import android.content.Context
 import com.amupoti.resol.learning.PracticeMode
 import com.amupoti.resol.model.AppLanguage
+import com.amupoti.resol.model.ChordDisplay
 import com.amupoti.resol.model.NoteNaming
 import com.amupoti.resol.model.ThemePreference
 
@@ -38,7 +39,15 @@ class SettingsRepository(context: Context) {
         preferences.edit().putString(NOTE_NAMING_KEY, naming.name).apply()
     }
 
+    fun chordDisplay(): ChordDisplay =
+        ChordDisplay.fromStoredValue(preferences.getString(CHORD_DISPLAY_KEY, null))
+
+    fun saveChordDisplay(display: ChordDisplay) {
+        preferences.edit().putString(CHORD_DISPLAY_KEY, display.name).apply()
+    }
+
     private companion object {
+        const val CHORD_DISPLAY_KEY = "chord_display"
         const val PRACTICE_MODE_KEY = "practice_mode"
         const val NOTE_NAMING_KEY = "note_naming"
         const val LANGUAGE_KEY = "language"

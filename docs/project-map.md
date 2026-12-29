@@ -51,7 +51,8 @@ Paths under `app/src/main/java/com/amupoti/resol/`.
 - `audio/`: `NoteSynthesizer`, `ProgressionTimeline` and `ChordPlayer` (focus, headphones).
 - `ui/`: `Theme` (colours and what each one means), home, `LessonScreen` (the activity) and
   `LessonDock` (hint, correction and main button; the answers stay fixed just above it), view models, language. `ui/components/`
-  has the piano, `LessonKey` (a lesson as a key of the path), `StepBar` (progress of a route or a lesson), note buttons, progressions and the circle of fifths.
+  has the piano, `StaffView` (a chord on a treble staff,
+  only in explanations; its geometry is in `StaffLayout`), `LessonKey` (a lesson as a key of the path), `StepBar` (progress of a route or a lesson), note buttons, progressions and the circle of fifths.
 - `MainActivity.kt`: navigation between home, settings and lesson. `ReSolApplication.kt`: the single player
   and the single progress repository.
 - `SettingsScreen.kt`, `AppUpdateChecker.kt`,
@@ -70,6 +71,7 @@ route B questions. A test checks that the three languages have the same keys.
 - `LessonId` and `Concept` names are stored with the progress: never rename them.
 - Changing the activities of a lesson: raise `CONTENT_VERSION` in its lessons file.
 - New fields in `LearningProgress` need a default value.
+- New version: add what changes to `changelogEntries` (`SettingsScreen.kt`), in three languages.
 - New chord type: add it to `ChordQuality`; the compiler asks for its name and hint.
 - New lesson: `LessonId`, `Curriculum`, its lessons file, texts in three languages and,
   for a new concept, a review question. Tests check all of them.

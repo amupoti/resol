@@ -29,6 +29,14 @@
     <string name="close">Tanca</string>
     <string name="changelog_item">- %1$s</string>
     <string name="changelog_v100_initial_release">67 lliçons, dels primers acords a l\'harmonia cromàtica, amb piano, so, repàs i tres idiomes.</string>
+    <string name="changelog_v101_answers">Les respostes queden sempre a la vista, a prop del polze.</string>
+    <string name="changelog_v110_songs">Cançons conegudes per analitzar, amb enllaç a YouTube.</string>
+    <string name="changelog_v120_progress">Es veu el progrés de cada tema i de cada lliçó.</string>
+    <string name="changelog_v120_order">Cada concepte s\'explica abans de fer-lo servir.</string>
+    <string name="changelog_v130_songs">Quatre cançons més.</string>
+    <string name="changelog_v140_practice">En acabar una lliçó pots continuar practicant amb preguntes noves.</string>
+    <string name="changelog_v150_rounds">Rondes d\'un minut per llegir acords de pressa.</string>
+    <string name="changelog_v160_staff">Els acords de les explicacions surten també en un pentagrama. A Ajustos pots triar què veus.</string>
     <string name="key_in_chord">nota de l\'acord</string>
     <string name="key_selected">seleccionada</string>
     <string name="key_extra">sobra</string>
@@ -137,6 +145,12 @@
     <string name="keys_help_bass_buttons">Aquí compta quina és la nota més greu.</string>
     <string name="note_naming">Nom de les notes</string>
     <string name="note_naming_example">Així es veuran les notes i els acords: {G}, {Bb}, {Am}, {C7}.</string>
+    <string name="chord_display">Acords a les explicacions</string>
+    <string name="chord_display_both">Tots dos</string>
+    <string name="chord_display_keyboard">Teclat</string>
+    <string name="chord_display_staff">Pentagrama</string>
+    <string name="chord_display_note">Als exercicis i a les progressions sempre surt el teclat.</string>
+    <string name="staff_description">Pentagrama en clau de sol amb les notes de l\'acord</string>
     <string name="path_finished">Tot el camí fet</string>
     <string name="path_finished_description">El repàs t\'anirà portant el que toqui. Pots repetir qualsevol lliçó.</string>
     <string name="route_progress" translatable="false">%1$s/%2$s</string>

@@ -23,6 +23,14 @@
     <string name="close">Cerrar</string>
     <string name="changelog_item">- %1$s</string>
     <string name="changelog_v100_initial_release">67 lecciones, de los primeros acordes a la armonía cromática, con piano, sonido, repaso y tres idiomas.</string>
+    <string name="changelog_v101_answers">Las respuestas quedan siempre a la vista, cerca del pulgar.</string>
+    <string name="changelog_v110_songs">Canciones conocidas para analizar, con enlace a YouTube.</string>
+    <string name="changelog_v120_progress">Se ve el progreso de cada tema y de cada lección.</string>
+    <string name="changelog_v120_order">Cada concepto se explica antes de usarlo.</string>
+    <string name="changelog_v130_songs">Cuatro canciones más.</string>
+    <string name="changelog_v140_practice">Al acabar una lección puedes seguir practicando con preguntas nuevas.</string>
+    <string name="changelog_v150_rounds">Rondas de un minuto para leer acordes deprisa.</string>
+    <string name="changelog_v160_staff">Los acordes de las explicaciones salen también en un pentagrama. En Ajustes puedes elegir qué ves.</string>
     <string name="key_in_chord">nota del acorde</string>
     <string name="key_selected">seleccionada</string>
     <string name="key_extra">sobra</string>
@@ -131,6 +139,12 @@
     <string name="keys_help_bass_buttons">Aquí importa cuál es la nota más grave.</string>
     <string name="note_naming">Nombre de las notas</string>
     <string name="note_naming_example">Así se verán las notas y los acordes: {G}, {Bb}, {Am}, {C7}.</string>
+    <string name="chord_display">Acordes en las explicaciones</string>
+    <string name="chord_display_both">Los dos</string>
+    <string name="chord_display_keyboard">Teclado</string>
+    <string name="chord_display_staff">Pentagrama</string>
+    <string name="chord_display_note">En los ejercicios y en las progresiones siempre sale el teclado.</string>
+    <string name="staff_description">Pentagrama en clave de sol con las notas del acorde</string>
     <string name="path_finished">Todo el camino hecho</string>
     <string name="path_finished_description">El repaso te irá trayendo lo que toque. Puedes repetir cualquier lección.</string>
     <string name="route_circle">Círculo de quintas</string>

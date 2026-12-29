@@ -48,6 +48,7 @@ import com.amupoti.resol.learning.Modality
 import com.amupoti.resol.learning.Outcome
 import com.amupoti.resol.learning.PracticeMode
 import com.amupoti.resol.model.AppLanguage
+import com.amupoti.resol.model.ChordDisplay
 import com.amupoti.resol.model.NoteNaming
 import com.amupoti.resol.model.ThemePreference
 import com.amupoti.resol.music.ChordBuilder
@@ -102,6 +103,7 @@ class AccessibilityTest {
             at(LessonId.K07) { it is HarmonizeExercise }.apply { listOf(0, 3, 1, 1).forEach(::placeChord); check() },
             at(LessonId.K02) { it is ChoiceExercise && it.progression != null },
             at(LessonId.L02) { it is ChoiceExercise },
+            at(LessonId.A03) { it is Explanation && it.chords.isNotEmpty() },
         )
         var scene by mutableIntStateOf(0)
         rule.setContent {
@@ -122,7 +124,7 @@ class AccessibilityTest {
                                 LearningHomeScreen(home, PracticeMode.SOUND, {}, { _, _ -> }, {})
                             } else if (scene > lessons.size) {
                                 SettingsScreen(
-                                    ThemePreference.SYSTEM, {}, AppLanguage.CATALAN, {}, naming, {}, home, {},
+                                    ThemePreference.SYSTEM, {}, AppLanguage.CATALAN, {}, naming, {}, ChordDisplay.BOTH, {}, home, {},
                                 )
                             } else {
                                 val viewModel = lessons[scene - 1]
