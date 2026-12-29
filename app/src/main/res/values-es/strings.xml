@@ -53,6 +53,9 @@
     <string name="lesson_finished">Lección completada</string>
     <string name="lesson_summary">Has resuelto %1$s ejercicios y %2$s los has acertado a la primera, sin pistas.</string>
     <string name="lesson_back_home">Volver a las lecciones</string>
+    <string name="lesson_practice">Seguir practicando</string>
+    <string name="lesson_practice_description">Si quieres más, puedes seguir con preguntas nuevas del mismo tema, tantas rondas como quieras.</string>
+    <string name="practice_finished">Ronda completada</string>
     <string name="lesson_start">Empezar</string>
     <string name="lesson_resume">Continúa donde lo dejaste</string>
     <string name="progress_unreadable">No se ha podido leer el progreso guardado. Hemos guardado una copia y empezado de nuevo.</string>

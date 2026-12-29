@@ -14,6 +14,8 @@ offline.
   23 songs, each with a YouTube link.
 - **Three modes**: silent (on the go), with sound (includes ear training) and at the piano
   (adds practice that you assess yourself).
+- **Extra practice**: when a lesson ends, go on with new questions on the same topic for as
+  many rounds as you like.
 - **Review**: concepts come back at growing intervals, from one day to two months; mistakes
   come back the next day.
 - **Catalan, Spanish and English**, chosen in Settings. Catalan is the default.

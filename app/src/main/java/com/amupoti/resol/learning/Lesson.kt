@@ -174,6 +174,9 @@ enum class SessionKind {
 
     /** Questions about what is due today, from any lesson. */
     REVIEW,
+
+    /** More questions like those of a lesson just finished, without its explanations. */
+    PRACTICE,
 }
 
 data class Lesson(

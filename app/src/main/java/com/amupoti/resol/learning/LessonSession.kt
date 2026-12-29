@@ -126,6 +126,23 @@ data class LessonSession(
         return copy(results = results + (exercise.id to currentResult.copy(skipped = true)))
     }
 
+    /**
+     * Another round about the same as this finished lesson. Of the given seeds it takes the
+     * one that repeats the fewest questions. Null in a review, or if this mode leaves out
+     * everything there is to ask.
+     */
+    fun practice(mode: PracticeMode, seeds: List<Long>): LessonSession? {
+        val id = lesson.id?.takeIf { finished && offersPractice(mode) } ?: return null
+        val asked = exercises.map { it.key }.toSet()
+        return seeds.map { start(id, it, SessionKind.PRACTICE) }
+            .minBy { round -> round.exercises.count { it.key in asked } }
+            .adapt(mode)
+    }
+
+    /** Listening left pending goes on asking only about listening, so it offers no practice. */
+    fun offersPractice(mode: PracticeMode): Boolean =
+        lesson.kind in setOf(SessionKind.LESSON, SessionKind.PRACTICE) && exercises.any(mode::includes)
+
     companion object {
         fun start(id: LessonId, seed: Long, kind: SessionKind = SessionKind.LESSON) =
             LessonSession(Lessons.create(id, seed, kind), seed)

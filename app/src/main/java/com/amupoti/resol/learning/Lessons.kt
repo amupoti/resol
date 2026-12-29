@@ -34,6 +34,7 @@ object Lessons {
                 SessionKind.LESSON -> activities
                 SessionKind.EAR ->
                     activities.filter { it is Exercise && it.modality == Modality.EAR }
+                SessionKind.PRACTICE -> activities.filterIsInstance<Exercise>()
                 SessionKind.REVIEW -> error("A review does not belong to a lesson")
             },
         )

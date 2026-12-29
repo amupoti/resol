@@ -39,7 +39,8 @@ Paths under `app/src/main/java/com/amupoti/resol/`.
     types of `LessonMaker` and `Circle-`, `Scale-`, `Voice-` and `ChromaticQuestions`.
   - `SongQuestions`: known songs with their key, chords and YouTube link (route L). See `docs/songs.md`.
   - `Harmonization`: rules and solutions of the exercise with many right answers (K07).
-  - `LessonSession`: one run, with save and restore. `AnswerEvaluator`: corrections.
+  - `LessonSession`: one run, with save and restore, and the extra rounds after a lesson
+    (`SessionKind.PRACTICE`: they count for mastery, but are not saved to resume). `AnswerEvaluator`: corrections.
   - `LearningProgress`: mastery by concept and modality (theory or ear).
     `ReviewScheduler`: what is due, and the review lesson.
   - `PracticeMode`: silent, with sound, at the piano.

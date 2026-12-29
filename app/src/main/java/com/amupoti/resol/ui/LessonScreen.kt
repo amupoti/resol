@@ -462,12 +462,18 @@ private val ANSWER_RANGE = 60..83
 
 @Composable
 private fun Summary(ui: LessonUiState) {
-    val isReview = ui.session.lesson.kind == SessionKind.REVIEW
+    val kind = ui.session.lesson.kind
     val total = ui.session.exerciseCount.toString()
     val firstTry = ui.session.firstTryCount.toString()
     Heading(
         AnnotatedString(
-            stringResource(if (isReview) R.string.review_finished else R.string.lesson_finished),
+            stringResource(
+                when (kind) {
+                    SessionKind.REVIEW -> R.string.review_finished
+                    SessionKind.PRACTICE -> R.string.practice_finished
+                    else -> R.string.lesson_finished
+                },
+            ),
         ),
     )
     Surface(
@@ -488,8 +494,14 @@ private fun Summary(ui: LessonUiState) {
             )
         }
     }
-    if (ui.session.earSkipped && !isReview) {
+    if (ui.session.earSkipped && kind in setOf(SessionKind.LESSON, SessionKind.EAR)) {
         Text(stringResource(R.string.lesson_ear_pending), style = MaterialTheme.typography.bodyLarge)
+    }
+    if (ui.canPractice) {
+        Text(
+            stringResource(R.string.lesson_practice_description),
+            style = MaterialTheme.typography.bodyLarge,
+        )
     }
 }
 

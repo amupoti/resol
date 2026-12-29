@@ -126,6 +126,10 @@ data class LearningProgress(
         return session?.takeIf { it.slot == slot } ?: paused[slot]
     }
 
+    /** Extra practice is not kept to resume: its answers count, but there is nothing to finish. */
+    fun withSession(session: LessonSession): LearningProgress =
+        if (session.lesson.kind == SessionKind.PRACTICE) this else withSession(session.save())
+
     /** Opening another lesson keeps the one that was halfway. */
     fun withSession(current: SavedSession): LearningProgress {
         val before = session?.takeIf { it.slot != current.slot && it.started }
@@ -161,6 +165,7 @@ data class LearningProgress(
 
     fun recordCompletion(session: LessonSession): LearningProgress {
         val id = session.lesson.id ?: return this
+        if (session.lesson.kind == SessionKind.PRACTICE) return this
         if (session.lesson.kind == SessionKind.EAR) {
             val before = lesson(id) ?: return this
             val after = before.copy(earPending = session.earSkipped)

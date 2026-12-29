@@ -59,6 +59,9 @@
     <string name="lesson_finished">Lliçó completada</string>
     <string name="lesson_summary">Has resolt %1$s exercicis i %2$s els has encertat a la primera, sense pistes.</string>
     <string name="lesson_back_home">Torna a les lliçons</string>
+    <string name="lesson_practice">Continua practicant</string>
+    <string name="lesson_practice_description">Si en vols més, pots continuar amb preguntes noves del mateix tema, tantes rondes com vulguis.</string>
+    <string name="practice_finished">Ronda completada</string>
     <string name="lesson_start">Comença</string>
     <string name="lesson_resume">Continua on ho vas deixar</string>
     <string name="progress_unreadable">No s\'ha pogut llegir el progrés desat. N\'hem guardat una còpia i hem començat de nou.</string>

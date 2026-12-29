@@ -28,12 +28,6 @@ an estimate from reading the code.
   can move up; if not, it is not worth doing. Listening through the microphone is a
   possible alternative, but recognising chords that way is harder and can lag.
 
-- [ ] **8. More chords after a lesson** (effort and priority not set). Asked for by Marcel on
-  2026-12-29. When a lesson ends, offer to keep practising with more chords of the same kind,
-  for as long as you like. Today the only way is to repeat the whole lesson. It differs from 1,
-  where you pick the concepts yourself, and from 3, which only repeats what went wrong, but
-  the three could share the same short session.
-
 ## Reasons to come back
 
 In order of priority; the first two go well together. They reward practising and learning,

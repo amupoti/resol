@@ -53,6 +53,9 @@
     <string name="lesson_finished">Lesson completed</string>
     <string name="lesson_summary">You solved %1$s exercises and got %2$s right first time, without hints.</string>
     <string name="lesson_back_home">Back to lessons</string>
+    <string name="lesson_practice">Keep practising</string>
+    <string name="lesson_practice_description">If you want more, you can go on with new questions on the same topic, for as many rounds as you like.</string>
+    <string name="practice_finished">Round completed</string>
     <string name="lesson_start">Start</string>
     <string name="lesson_resume">Pick up where you left off</string>
     <string name="progress_unreadable">Your saved progress could not be read. We kept a copy and started again.</string>

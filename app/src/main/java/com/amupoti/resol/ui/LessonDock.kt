@@ -1,5 +1,6 @@
 package com.amupoti.resol.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -19,6 +20,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -152,6 +154,26 @@ private fun Actions(ui: LessonUiState, viewModel: LessonViewModel, onExit: () ->
         }
     }
     val padding = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp)
+    if (ui.canPractice) {
+        Column(padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedButton(
+                onClick = { viewModel.practice() },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("practice"),
+                shape = MaterialTheme.shapes.medium,
+                // The default grey looks like a disabled button.
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = LocalContentColor.current),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+            ) {
+                Text(
+                    stringResource(R.string.lesson_practice),
+                    style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            primary(Modifier.fillMaxWidth())
+        }
+        return
+    }
     // Side by side the main button would be squeezed by long or enlarged texts.
     if ((canSkip && canHint) || LocalDensity.current.fontScale > 1.3f) {
         Column(padding) {

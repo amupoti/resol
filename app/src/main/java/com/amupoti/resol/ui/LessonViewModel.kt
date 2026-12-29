@@ -30,6 +30,8 @@ data class LessonUiState(
     val hintShown: Boolean = false,
     /** Buttons with note names instead of piano keys; kept for the whole lesson. */
     val notesAsButtons: Boolean = false,
+    /** At the end of a lesson: whether there is more to practise in this mode. */
+    val canPractice: Boolean = false,
 ) {
     val answer: Answer?
         get() = when (val activity = session.current) {
@@ -76,6 +78,11 @@ class LessonViewModel(
             ?: return
         this.mode = mode
         moveTo(session.resume(mode))
+    }
+
+    /** After a lesson, a round of new questions like its own; as many times as wanted. */
+    fun practice(seeds: List<Long> = List(PRACTICE_SEEDS) { Random.nextLong() }) {
+        _state.value?.session?.practice(mode, seeds)?.let(::moveTo)
     }
 
     fun skipEar() = _state.value?.let { moveTo(it.session.skipEar(mode)) }
@@ -128,7 +135,7 @@ class LessonViewModel(
         if (feedback == null) return@update ui
         val exercise = session.current as Exercise
         repository.update { progress ->
-            val saved = progress.copy(session = session.save())
+            val saved = progress.withSession(session)
             if (session.currentResult.attempts > 1) return@update saved
             saved.recordAnswer(exercise.concept, exercise.modality, session.firstOutcome, today())
         }
@@ -149,7 +156,7 @@ class LessonViewModel(
 
     fun showHint() = update { ui ->
         val session = ui.session.useHint()
-        repository.update { it.copy(session = session.save()) }
+        repository.update { it.withSession(session) }
         ui.copy(session = session, hintShown = true)
     }
 
@@ -165,14 +172,21 @@ class LessonViewModel(
             if (session.finished) {
                 it.recordCompletion(session).copy(session = null)
             } else {
-                it.withSession(session.save())
+                it.withSession(session)
             }
         }
-        _state.value =
-            LessonUiState(session, notesAsButtons = _state.value?.notesAsButtons ?: false)
+        _state.value = LessonUiState(
+            session,
+            notesAsButtons = _state.value?.notesAsButtons ?: false,
+            canPractice = session.finished && session.offersPractice(mode),
+        )
     }
 
     private inline fun update(change: (LessonUiState) -> LessonUiState) {
         _state.value = _state.value?.let(change)
+    }
+
+    private companion object {
+        const val PRACTICE_SEEDS = 8
     }
 }

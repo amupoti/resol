@@ -71,7 +71,7 @@ class LearningJourneyTest {
         rule.onNodeWithTag("option_$index").performScrollTo().performClick()
 
     /** Goes on to the end; [mistake] makes the first choice question wrong once. */
-    private fun answerEverything(mistake: Boolean = false) {
+    private fun answerEverything(mistake: Boolean = false, leave: Boolean = true) {
         var pending = mistake
         while (true) {
             val session = session()
@@ -106,7 +106,7 @@ class LearningJourneyTest {
             assertTrue("$session", session().canContinue)
             tapPrimary()
         }
-        tapPrimary()
+        if (leave) tapPrimary()
     }
 
     private fun openLesson(id: LessonId) {
@@ -176,6 +176,28 @@ class LearningJourneyTest {
         rule.onNodeWithText("1/10").assertExists()
         rule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("open_A03"))
         rule.onNode(hasTestTag("open_A03") and hasText("Pas 2 de $total")).assertIsDisplayed()
+    }
+
+    /** As many rounds as wanted; none of them counts as doing the lesson again. */
+    @Test
+    fun practiceGoesOnAfterALesson() {
+        start("ca", PracticeMode.SOUND)
+        openLesson(LessonId.A02)
+        answerEverything(leave = false)
+        val completed = repository.progress.value.lessons
+        repeat(2) {
+            rule.onNodeWithText("Continua practicant").assertIsDisplayed().performClick()
+            assertEquals(SessionKind.PRACTICE, session().lesson.kind)
+            assertEquals(LessonId.A02, session().lesson.id)
+            answerEverything(mistake = it == 0, leave = false)
+            rule.onNodeWithText("Ronda completada").assertIsDisplayed()
+        }
+        val progress = repository.progress.value
+        assertEquals(completed, progress.lessons)
+        assertEquals(null, progress.session)
+        assertTrue(progress.skills.values.any { it.pendingMistake })
+        tapPrimary()
+        rule.onNodeWithTag("recommended").assertIsDisplayed()
     }
 
     private fun lessonCorrectionAndReview(language: String, reviewTitle: String) {
